@@ -34,7 +34,7 @@ query MyNewsletterSubscription {
     isActive
     createdAt
     updatedAt
-    userId
+    userUniqueId
   }
 }`
 
@@ -42,7 +42,7 @@ export const MY_PROFILE = `
 query MyProfile {
   myNewsletterSubscription {
     uniqueId
-    userId
+    userUniqueId
   }
   me {
     uniqueId
@@ -81,7 +81,7 @@ export const MY_PROFILE_PARTIAL = `
 query MyProfilePartial {
   myNewsletterSubscription {
     uniqueId
-    userId
+    userUniqueId
   }
   me {
     uniqueId
@@ -194,13 +194,12 @@ export const GET_PAGE_VIEWS = `
 query GetPageViews($pagination: PaginationInput, $filter: PageViewFilterInput) {
   getPageViews(pagination: $pagination, filter: $filter) {
     data {
-      id
       path
       referrer
       userAgent
       country
       sessionId
-      userId
+      userUniqueId
       createdAt
     }
     total

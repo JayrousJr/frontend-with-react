@@ -11,11 +11,7 @@ import {
 // Types
 
 export type CampaignStatus =
-  | "DRAFT"
-  | "SCHEDULED"
-  | "SENDING"
-  | "SENT"
-  | "FAILED"
+  "DRAFT" | "SCHEDULED" | "SENDING" | "SENT" | "FAILED"
 
 export type Campaign = {
   uniqueId: string

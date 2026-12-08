@@ -50,7 +50,7 @@ export type Profile = {
 
 export type NewsletterSubscription = {
   uniqueId: string
-  userId: number
+  userUniqueId: string
 }
 
 export type Session = {

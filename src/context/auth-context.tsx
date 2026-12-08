@@ -35,6 +35,36 @@ type AuthContextValue = {
 
 const AuthContext = React.createContext<AuthContextValue | undefined>(undefined)
 
+/**
+ * The session is restored once per page load. StrictMode runs effects twice in
+ * development, and a second refresh with the same cookie would fail: the first
+ * one already rotated the token. It would also cost a second hit against the
+ * backend's rate limit on /auth/refresh.
+ */
+let sessionRestore: Promise<User | null> | null = null
+
+function restoreSession(): Promise<User | null> {
+  sessionRestore ??= (async () => {
+    try {
+      if (import.meta.env.VITE_AUTH_STRATEGY === "session") {
+        await api.get("/auth/me")
+      } else {
+        // The refresh token is an HttpOnly cookie the browser attaches
+        // itself, so there is nothing to read or send from JS. A 401 here
+        // means there is no session, or it expired.
+        const { data } = await api.post<{ accessToken: string }>(
+          "/auth/refresh"
+        )
+        setAccessToken(data.accessToken)
+      }
+      return await fetchMe()
+    } catch {
+      return null
+    }
+  })()
+  return sessionRestore
+}
+
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [isLoading, setIsLoading] = React.useState(true)
   const [user, setUser] = React.useState<User | null>(null)
@@ -50,29 +80,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, [user?.preferredLocale])
 
   React.useEffect(() => {
-    async function validateSession() {
-      try {
-        if (import.meta.env.VITE_AUTH_STRATEGY === "session") {
-          await api.get("/auth/me")
-          setUser(await fetchMe())
-        } else {
-          // The refresh token is an HttpOnly cookie the browser attaches
-          // itself — there is nothing to read or send from JS. A 401 here
-          // simply means no (or an expired) session.
-          const { data } = await api.post<{ accessToken: string }>(
-            "/auth/refresh"
-          )
-          setAccessToken(data.accessToken)
-          setUser(await fetchMe())
-        }
-      } catch {
-        // No valid session — user stays unauthenticated
-      } finally {
-        setIsLoading(false)
-      }
-    }
-
-    void validateSession()
+    void restoreSession().then((restored) => {
+      setUser(restored)
+      setIsLoading(false)
+    })
   }, [])
 
   const login = React.useCallback(async (accessToken: string) => {

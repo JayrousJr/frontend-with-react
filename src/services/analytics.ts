@@ -12,13 +12,12 @@ export type VisitorStat = {
 }
 
 export type PageView = {
-  id: number
   path: string
   referrer: string | null
   userAgent: string | null
   country: string | null
   sessionId: string | null
-  userId: number | null
+  userUniqueId: string | null
   createdAt: string
 }
 
@@ -83,7 +82,7 @@ type TrackPageViewInput = {
 }
 
 export async function trackPageView(input: TrackPageViewInput): Promise<void> {
-  await gql<{ trackPageView: { id: number } }, { input: TrackPageViewInput }>(
+  await gql<{ trackPageView: { path: string } }, { input: TrackPageViewInput }>(
     TRACK_PAGE_VIEW,
     { input }
   )

@@ -249,7 +249,6 @@ mutation DeleteFile($uniqueId: String!) {
 export const TRACK_PAGE_VIEW = `
 mutation TrackPageView($input: TrackPageViewInput!) {
   trackPageView(input: $input) {
-    id
     path
     referrer
     sessionId

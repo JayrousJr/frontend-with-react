@@ -118,7 +118,7 @@ const VisitorsPage = () => {
       id: "visitor",
       header: t("visitorsPage.visitor"),
       cell: ({ row }) =>
-        row.original.userId ? (
+        row.original.userUniqueId ? (
           <Badge variant="secondary">{t("visitorsPage.registered")}</Badge>
         ) : (
           <Badge variant="outline">{t("visitorsPage.anonymous")}</Badge>
