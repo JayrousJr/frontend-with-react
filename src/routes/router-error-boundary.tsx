@@ -1,42 +1,41 @@
 import { useEffect } from "react"
+import { useTranslation } from "react-i18next"
+import { Button } from "@/components/ui/button"
+import { StatusPage } from "@/components/status-page"
 import ForbiddenPage from "@/pages/errors/forbidden"
 import NotFoundPage from "@/pages/errors/not-found"
 import { reportError } from "@/lib/error-reporting"
 import { isRouteErrorResponse, useRouteError } from "react-router"
 
 function ChunkLoadError() {
+  const { t } = useTranslation()
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center gap-4">
-      <h1 className="text-2xl font-semibold">Update available</h1>
-      <p className="text-muted-foreground">
-        A new version of this app is available. Please reload.
-      </p>
-      <button
-        className="rounded-md bg-primary px-4 py-2 text-primary-foreground"
-        onClick={() => window.location.reload()}
-      >
-        Reload page
-      </button>
-    </div>
+    <StatusPage
+      code={t("errors.update.code")}
+      title={t("errors.update.title")}
+      message={t("errors.update.message")}
+      action={
+        <Button onClick={() => window.location.reload()}>
+          {t("errors.update.action")}
+        </Button>
+      }
+    />
   )
 }
 
 function GenericError({ status }: { status?: number }) {
+  const { t } = useTranslation()
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center gap-4">
-      <h1 className="text-2xl font-semibold">
-        {status ?? "Something went wrong"}
-      </h1>
-      <p className="text-muted-foreground">
-        An unexpected error occurred. Please try again.
-      </p>
-      <a
-        href="/"
-        className="rounded-md bg-primary px-4 py-2 text-primary-foreground"
-      >
-        Go home
-      </a>
-    </div>
+    <StatusPage
+      code={status ? String(status) : t("errors.generic.code")}
+      title={t("errors.generic.title")}
+      message={t("errors.generic.message")}
+      action={
+        <Button asChild>
+          <a href="/">{t("errors.go_home")}</a>
+        </Button>
+      }
+    />
   )
 }
 

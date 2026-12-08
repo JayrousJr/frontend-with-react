@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react"
 import { Link, useNavigate } from "react-router"
+import { StatusPage } from "@/components/status-page"
 import LoadingPage from "@/components/loading-page"
 import { Button } from "@/components/ui/button"
 import { useAuth } from "@/context/auth-context"
@@ -39,15 +40,16 @@ const OauthCallback = () => {
 
   if (failed) {
     return (
-      <div className="flex min-h-svh flex-col items-center justify-center gap-4 p-6">
-        <h1 className="text-2xl font-semibold">{t("auth.oauth_failed")}</h1>
-        <p className="text-muted-foreground">
-          {t("auth.oauth_failed_message")}
-        </p>
-        <Button asChild>
-          <Link to={ROUTES.LOGIN}>{t("auth.login")}</Link>
-        </Button>
-      </div>
+      <StatusPage
+        code="OAuth"
+        title={t("auth.oauth_failed")}
+        message={t("auth.oauth_failed_message")}
+        action={
+          <Button asChild>
+            <Link to={ROUTES.LOGIN}>{t("auth.back_to_login")}</Link>
+          </Button>
+        }
+      />
     )
   }
 

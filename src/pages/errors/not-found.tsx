@@ -1,6 +1,9 @@
 import { useEffect, useState } from "react"
 import { Link, useLocation, useNavigate } from "react-router"
+import { useTranslation } from "react-i18next"
 import LoadingPage from "@/components/loading-page"
+import { StatusPage } from "@/components/status-page"
+import { Button } from "@/components/ui/button"
 import { Seo } from "@/components/seo"
 import { ROUTES } from "@/routes/routeConstants"
 import { resolveRedirect } from "@/services/content"
@@ -9,6 +12,7 @@ const NotFoundPage = () => {
   const { pathname } = useLocation()
   const navigate = useNavigate()
   const [checking, setChecking] = useState(true)
+  const { t } = useTranslation()
 
   useEffect(() => {
     let active = true
@@ -34,20 +38,20 @@ const NotFoundPage = () => {
   if (checking) return <LoadingPage />
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center gap-4">
+    <>
       {/* Soft 404s must never be indexed. */}
       <Seo title="404" noindex />
-      <h1 className="text-4xl font-bold">404</h1>
-      <p className="text-muted-foreground">
-        The page you&apos;re looking for doesn&apos;t exist.
-      </p>
-      <Link
-        to={ROUTES.HOME}
-        className="rounded-md bg-primary px-4 py-2 text-primary-foreground"
-      >
-        Go home
-      </Link>
-    </div>
+      <StatusPage
+        code="404"
+        title={t("errors.not_found.title")}
+        message={t("errors.not_found.message")}
+        action={
+          <Button asChild>
+            <Link to={ROUTES.HOME}>{t("errors.go_home")}</Link>
+          </Button>
+        }
+      />
+    </>
   )
 }
 

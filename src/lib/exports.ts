@@ -1,28 +1,13 @@
-import type { NavItemType } from "@/components/ui/navigation-menu"
 import {
-  BookOpen,
   Computer,
-  FileText,
-  FlaskConical,
   FrameIcon,
   GalleryVerticalEndIcon,
   Github,
-  GlobeIcon,
-  HelpCircle,
-  LayoutDashboard,
   Linkedin,
-  Lock,
-  MessageCircle,
-  Palette,
-  PlugIcon,
-  Rocket,
   ScrollText,
   SendIcon,
   Settings2Icon,
-  ShieldCheck,
-  TableProperties,
   TerminalSquareIcon,
-  Twitter,
   Video,
 } from "lucide-react"
 import { ROUTES } from "@/routes/routeConstants"
@@ -33,175 +18,17 @@ export const logo = "../logo.png"
 export const userImg = "../user.png"
 export const APP_NAME = import.meta.env.VITE_APP_NAME as string
 
-// Everything below down to `teams` is placeholder content for the landing
-// page (nav links, footer links, team names) describing this template
-// itself — replace or remove it before shipping a real product.
-export const productLinks: NavItemType[] = [
+export const REPO_URL = "https://github.com/JayrousJr/frontend-with-react"
+
+// Footer social links. Replace with your own before shipping a real product.
+export const footerSocialLinks = [
+  { name: "GitHub", url: REPO_URL, icon: Github },
   {
-    title: "Authentication",
-    href: "#",
-    description:
-      "JWT or session auth with automatic token refresh, wired in from the start.",
-    icon: Lock,
-  },
-  {
-    title: "Role & Permission Access",
-    href: "#",
-    description:
-      "Route guards and component HOCs for coarse roles and fine-grained permissions.",
-    icon: ShieldCheck,
-  },
-  {
-    title: "Dashboard Layout",
-    href: "#",
-    description:
-      "A responsive shell with navigation, theming, and route-level progress feedback.",
-    icon: LayoutDashboard,
-  },
-  {
-    title: "Data Tables",
-    href: "#",
-    icon: TableProperties,
-  },
-  {
-    title: "Internationalization",
-    href: "#",
-    icon: GlobeIcon,
-  },
-  {
-    title: "GraphQL Data Layer",
-    href: "#",
-    icon: PlugIcon,
-  },
-  {
-    title: "Theming",
-    href: "#",
-    icon: Palette,
-  },
-  {
-    title: "Testing",
-    href: "#",
-    icon: FlaskConical,
+    name: "LinkedIn",
+    url: "https://www.linkedin.com/in/joshua-jayrousjr",
+    icon: Linkedin,
   },
 ]
-
-export const companyLinks: NavItemType[] = [
-  {
-    title: "Getting Started",
-    href: "#",
-    description:
-      "Clone the template, set your environment variables, and start the dev server.",
-    icon: Rocket,
-  },
-  {
-    title: "Documentation",
-    href: "#",
-    description:
-      "Architecture, routing, and auth conventions used throughout the template.",
-    icon: BookOpen,
-  },
-  {
-    title: "GitHub Repository",
-    href: "#",
-    icon: Github,
-  },
-  {
-    title: "Changelog",
-    href: "#",
-    icon: ScrollText,
-  },
-  {
-    title: "License",
-    href: "#",
-    icon: FileText,
-  },
-  {
-    title: "Report an Issue",
-    href: "#",
-    icon: HelpCircle,
-  },
-  {
-    title: "Discussions",
-    href: "#",
-    icon: MessageCircle,
-  },
-]
-
-export const footerDetails = {
-  foterLinks: [
-    {
-      linkTitle: "Template",
-      linkDetails: [
-        { name: "Features", url: "#" },
-        {
-          name: "Data Tables",
-          url: "#",
-        },
-        {
-          name: "Theming",
-          url: "#",
-        },
-      ],
-    },
-    {
-      linkTitle: "Resources",
-      linkDetails: [
-        { name: "Getting Started", url: "#" },
-        {
-          name: "Documentation",
-          url: "#",
-        },
-        {
-          name: "Changelog",
-          url: "#",
-        },
-        {
-          name: "GitHub Repository",
-          url: "https://github.com/JayrousJr/frontend-with-react",
-        },
-      ],
-    },
-    {
-      linkTitle: "Community",
-      linkDetails: [
-        { name: "Discussions", url: "#" },
-        {
-          name: "Report an Issue",
-          url: "#",
-        },
-        {
-          name: "License",
-          url: "#",
-        },
-      ],
-    },
-  ],
-  footerSocialMedia: [
-    {
-      name: "github",
-      active: true,
-      url: "https://github.com/JayrousJr/frontend-with-react",
-      icon: Github,
-      color: "text-primary",
-    },
-    {
-      name: "twitter",
-      active: true,
-      url: "#",
-      icon: Twitter,
-      color: "text-blue-600",
-    },
-    {
-      name: "linkedin",
-      active: true,
-      url: "https://www.linkedin.com/in/joshua-jayrousjr",
-      icon: Linkedin,
-      color: "text-primary",
-    },
-  ],
-  footerParagraph:
-    "A production-ready React, Vite, and TypeScript frontend template — authentication, RBAC, and dashboards built in, so you can start on your product instead of your boilerplate.",
-}
 
 // App sidebar
 export const teams = [

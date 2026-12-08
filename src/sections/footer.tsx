@@ -1,17 +1,40 @@
+import { Link } from "react-router"
+import { useTranslation } from "react-i18next"
+import { toast } from "sonner"
+
 import { Button } from "@/components/ui/button"
 import { useAuth } from "@/context/auth-context"
-import { APP_NAME, footerDetails, logo } from "@/lib/exports"
-import { cn } from "@/lib/utils"
+import { APP_NAME, REPO_URL, footerSocialLinks, logo } from "@/lib/exports"
 import { ROUTES } from "@/routes/routeConstants"
 import { subscribeToNewsletter } from "@/services/account"
-import { useTranslation } from "react-i18next"
-import { Link } from "react-router"
-import { toast } from "sonner"
 
 const Footer = () => {
   const { isAuthenticated } = useAuth()
   const { t } = useTranslation()
-  const handleNewsLetterSubscription = async () => {
+
+  const groups = [
+    {
+      title: t("footer.groups.product"),
+      links: [
+        { label: t("nav.blog"), to: ROUTES.BLOG },
+        { label: t("auth.signup"), to: ROUTES.REGISTER },
+        { label: t("auth.login"), to: ROUTES.LOGIN },
+      ],
+    },
+    {
+      title: t("footer.groups.source"),
+      links: [
+        { label: t("footer.links.repository"), to: REPO_URL },
+        { label: t("footer.links.issues"), to: `${REPO_URL}/issues` },
+        {
+          label: t("footer.links.license"),
+          to: `${REPO_URL}/blob/main/LICENSE`,
+        },
+      ],
+    },
+  ]
+
+  async function subscribe() {
     try {
       const res = await subscribeToNewsletter()
       toast.success(res.subscribeToNewsletter?.message)
@@ -19,73 +42,74 @@ const Footer = () => {
       toast.error(error instanceof Error ? error.message : t("general_error"))
     }
   }
+
   return (
-    <div className="px-4 pt-20">
-      <footer className="mx-auto w-full overflow-hidden px-4 pt-8">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 md:gap-12 lg:grid-cols-6">
-          <div className="space-y-6 lg:col-span-3">
-            <Link to={ROUTES.HOME} className="flex items-center gap-4">
-              <img src={logo} className="w-12" />{" "}
-              <span className="text-2xl font-black">{APP_NAME}</span>
-            </Link>
-            <p className="max-w-96 text-sm/6">
-              {footerDetails.footerParagraph}
-            </p>
-            <div className="order-1 flex gap-5 md:order-2 md:gap-6">
-              {footerDetails.footerSocialMedia
-                .filter((item) => item.active)
-                .map((media) => (
-                  <Link
-                    key={media.name}
-                    to={media.url}
-                    className="hover:text-muted-foreground"
-                  >
-                    <media.icon className={cn("h-6 w-6", media.color)} />
-                  </Link>
-                ))}
-            </div>
-            <div className={cn(isAuthenticated ? "block" : "hidden")}>
-              <Button onClick={handleNewsLetterSubscription}>
-                {t("footer.newsletter_subscription")}
+    <footer className="mt-24 border-t">
+      <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
+        <div className="flex flex-col items-start gap-4">
+          <Link to={ROUTES.HOME} className="flex items-center gap-2">
+            <img src={logo} alt="" className="size-7" />
+            <span className="font-mono text-sm font-semibold">{APP_NAME}</span>
+          </Link>
+          <p className="max-w-sm text-sm text-muted-foreground">
+            {t("footer.about")}
+          </p>
+          <div className="flex gap-1">
+            {footerSocialLinks.map((s) => (
+              <Button key={s.name} variant="ghost" size="icon-sm" asChild>
+                <a href={s.url} target="_blank" rel="noreferrer">
+                  <s.icon />
+                  <span className="sr-only">{s.name}</span>
+                </a>
               </Button>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-2 items-start gap-8 md:grid-cols-3 md:gap-12 lg:col-span-3 lg:gap-28">
-            {footerDetails.foterLinks.map((item) => (
-              <div key={item.linkTitle}>
-                <h3 className="mb-4 font-semibold md:mb-6">{item.linkTitle}</h3>
-
-                <ul className="space-y-3 text-sm text-white/70 md:space-y-4">
-                  {item.linkDetails.map((link) => (
-                    <li key={link.name}>
-                      <a
-                        href={link.url}
-                        className="text-primary hover:text-muted-foreground"
-                        target="_blank"
-                      >
-                        {link.name}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
             ))}
           </div>
+          {isAuthenticated && (
+            <Button variant="outline" size="sm" onClick={subscribe}>
+              {t("footer.newsletter_subscription")}
+            </Button>
+          )}
         </div>
 
-        <div className="mx-auto my-12 flex max-w-7xl items-center justify-between border-t border-border pt-4">
-          <p className="text-xs sm:text-sm">
-            ©
-            {t("footer.maker_message", {
-              year: new Date().getFullYear(),
-              company: APP_NAME,
-            })}{" "}
-          </p>
-          <p className="text-sm">{t("footer.right_reserved_message")}</p>
-        </div>
-      </footer>
-    </div>
+        {groups.map((group) => (
+          <div key={group.title}>
+            <h3 className="mb-4 font-mono text-xs tracking-wide text-muted-foreground uppercase">
+              {group.title}
+            </h3>
+            <ul className="space-y-2.5 text-sm">
+              {group.links.map((link) => (
+                <li key={link.to}>
+                  {link.to.startsWith("http") ? (
+                    <a
+                      href={link.to}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="hover:text-signal"
+                    >
+                      {link.label}
+                    </a>
+                  ) : (
+                    <Link to={link.to} className="hover:text-signal">
+                      {link.label}
+                    </Link>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+
+      <div className="border-t">
+        <p className="mx-auto w-full max-w-6xl px-4 py-5 text-xs text-muted-foreground">
+          ©{" "}
+          {t("footer.copyright", {
+            year: new Date().getFullYear(),
+            company: APP_NAME,
+          })}
+        </p>
+      </div>
+    </footer>
   )
 }
 

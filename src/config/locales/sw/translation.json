@@ -2,58 +2,102 @@
   "greeting_message": "Habari, hujambo?",
   "created_text": "Imeundwa {{time}}",
   "expires_text": "Inaisha muda {{time}}",
-  "general_error": "Hitilafu imetokea",
+  "general_error": "Kuna hitilafu imetokea. Tafadhali jaribu tena.",
   "more": "Zaidi",
   "and": "na",
   "home": {
     "hero": {
-      "eyebrow": "React + Vite + TypeScript",
-      "title": "Kiolezo cha mbele kilicho tayari kwa uzalishaji",
-      "subtitle": "Uthibitishaji, udhibiti wa ufikiaji kwa majukumu, dashibodi, na jedwali za data — tayari kutumika, ili uanze kwenye bidhaa yako badala ya msingi wa msimbo.",
-      "get_started": "Anza",
+      "eyebrow": "React 19 · Vite · TypeScript",
+      "title": "Kuingia, majukumu na ruhusa, tayari vimeunganishwa kwenye programu ya React.",
+      "subtitle": "Vipindi vya JWT au vidakuzi, vizuizi vya njia kwa majukumu na ruhusa, na dashibodi ya msimamizi kwa watumiaji, maudhui na majarida. Iunganishe na API yako na utumie muda wako kwenye sehemu ambazo ni za bidhaa yako pekee.",
+      "get_started": "Fungua akaunti",
       "sign_in": "Ingia",
       "go_to_dashboard": "Nenda kwenye dashibodi"
     },
+    "demo": {
+      "title": "Watumiaji",
+      "viewing_as": "Unaangalia kama",
+      "roles": {
+        "admin": "Msimamizi",
+        "manager": "Meneja",
+        "user": "Mtumiaji"
+      },
+      "edit": "Hariri mtumiaji",
+      "delete": "Futa mtumiaji",
+      "no_delete": "Hakuna users.delete, kwa hiyo kitufe cha kufuta hakionyeshwi.",
+      "caption": "Paneli hii inatumia jedwali na kichaguzi vya kiolezo chenyewe. Badilisha jukumu uone kila moja linapata vitufe gani."
+    },
+    "code": {
+      "copy": "Nakili",
+      "copied": "Imenakiliwa"
+    },
     "features": {
-      "title": "Kila kitu tayari kimeunganishwa",
-      "subtitle": "Vipengele vyote ambavyo programu ya dashibodi inahitaji, tayari vimewekwa tangu mwanzo.",
+      "title": "Jinsi sehemu kuu zinavyofanya kazi",
+      "subtitle": "Sehemu nne za kiolezo, kila moja pamoja na msimbo ambao ungeandika kuitumia.",
+      "route_guards": {
+        "title": "Linda kurasa nzima",
+        "description": "Funika njia kwa ProtectedRoute, RoleRoute au PermissionRoute. Watumiaji wasio na ruhusa wanapelekwa kwenye ukurasa wa 403, na hakuna anayeona skrini isiyo sahihi wakati kipindi kinapakia."
+      },
+      "hocs": {
+        "title": "Ficha kitufe kimoja",
+        "description": "withPermission na withRole havionyeshi chochote mtumiaji asipokuwa na ruhusa. Vitumie kwa vitufe na paneli; tumia vizuizi vya njia kwa kurasa."
+      },
       "auth": {
-        "title": "Uthibitishaji",
-        "description": "Uthibitishaji wa JWT au session wenye upyaji wa tokeni kiotomatiki, tayari kutumika."
+        "title": "Chagua njia ya uthibitishaji",
+        "description": "Weka VITE_AUTH_STRATEGY kuwa jwt au session. Kwa jwt, programu inafanya upya tokeni inapopakia. Kwa session, inatuma vidakuzi na kuuliza /auth/me nani ameingia."
       },
-      "rbac": {
-        "title": "Ufikiaji kwa majukumu na ruhusa",
-        "description": "Vizuizi vya njia na HOC za vipengele kwa majukumu makuu na ruhusa maalum."
-      },
-      "dashboards": {
-        "title": "Muundo wa dashibodi",
-        "description": "Muundo unaojirekebisha wenye uongozaji, mandhari, na maoni ya maendeleo kwenye kila njia."
-      },
-      "i18n": {
-        "title": "Tafsiri za lugha nyingi",
-        "description": "Msaada wa lugha nyingi kwa kutumia i18next, ulioratibiwa na lugha ya mtumiaji aliyeingia."
-      },
-      "data_tables": {
-        "title": "Jedwali za data",
-        "description": "Jedwali zenye upangaji, kurasa, na uchujaji, tayari kuunganishwa na sehemu yoyote ya orodha."
-      },
-      "performance": {
-        "title": "Imejengwa kwa kasi",
-        "description": "Vite, njia zinazopakiwa polepole, na kurasa zilizogawanywa huweka programu ikiwa na kasi kila wakati."
+      "data": {
+        "title": "Tumia lango moja la GraphQL",
+        "description": "Kila eneo lina faili yake ya huduma yenye aina. Kila ombi linabeba kichwa cha uthibitishaji na lugha ya mtumiaji, ili backend ijibu kwa Kiingereza au Kiswahili."
       }
     },
-    "cta": {
-      "title": "Anza kujenga leo",
-      "subtitle": "Nakili kiolezo, weka mazingira yako, na uko tayari — msingi tayari umeshakamilika.",
-      "get_started": "Fungua akaunti",
-      "sign_in": "Ingia"
+    "extras": {
+      "title": "Pia vimejumuishwa",
+      "data_tables": {
+        "title": "Jedwali za data",
+        "description": "Utafutaji, vichujio na kurasa, vinavyoendeshwa na vigezo vya URL."
+      },
+      "selects": {
+        "title": "Vichaguzi vya kutafuta",
+        "description": "Combobox moja kwa kila kichaguzi, na inafanya kazi hata ndani ya madirisha ya mazungumzo."
+      },
+      "uploads": {
+        "title": "Kupakia faili",
+        "description": "Buruta na uachie, mstari wa maendeleo, ukaguzi wa ukubwa na aina."
+      },
+      "newsletter": {
+        "title": "Jarida",
+        "description": "Andika kampeni, zipangie ratiba na ufuatilie kila mpokeaji."
+      },
+      "analytics": {
+        "title": "Takwimu za wageni",
+        "description": "Matazamo ya kila siku na wageni wa kipekee kwa kila njia, pamoja na kumbukumbu kamili."
+      },
+      "blog": {
+        "title": "Blogu na SEO",
+        "description": "Machapisho yenye sehemu za meta, URL za kanuni na uelekezaji wa 301."
+      },
+      "themes": {
+        "title": "Angavu na meusi",
+        "description": "Inafuata mpangilio wa mfumo, na kuna kitufe cha kubadili juu ya ukurasa."
+      },
+      "languages": {
+        "title": "Kiingereza na Kiswahili",
+        "description": "Ongeza lugha nyingine kwa kutafsiri faili moja la JSON na kulisajili kwenye i18n.ts."
+      }
+    },
+    "setup": {
+      "title": "Iendeshe kwenye kompyuta yako",
+      "subtitle": "Programu inatarajia kiolezo cha backend cha NestJS kwenye localhost:3000. Kama chako kiko mahali pengine, badilisha URL mbili kwenye .env.",
+      "repo": "Tazama msimbo kwenye GitHub",
+      "terminal": "terminal"
     }
   },
   "auth": {
     "login_message": "Karibu tena",
     "login_sub_message": "Ingia kwenye {{company}}",
     "signup_message": "Fungua akaunti yako",
-    "signup_sub_message": "Jaza taarifa hapa chini kufungua akaunti yako",
+    "signup_sub_message": "Jaza taarifa zako ili uanze.",
     "name": "Jina",
     "email": "Barua pepe",
     "password": "Nenosiri",
@@ -63,75 +107,98 @@
     "have_account": "Una akaunti tayari?",
     "signup": "Jisajili",
     "login": "Ingia",
-    "terms_message": "Kwa kubofya endelea, unakubaliana na",
+    "terms_message": "Kwa kuendelea, unakubali",
     "social_login_message": "Au endelea na",
     "logging": "Inaingia...",
-    "creating": "Inafungua Akaunti...",
+    "creating": "Inafungua akaunti...",
     "terms": "Masharti ya Huduma",
     "policy": "Sera ya Faragha",
-    "passwords_no_match": "Manenosiri hayafanani",
-    "register_failed": "Usajili umeshindikana",
+    "passwords_no_match": "Manenosiri hayalingani.",
+    "register_failed": "Hatukuweza kufungua akaunti yako.",
     "email_verification_title": "Angalia barua pepe yako",
-    "email_verification_message": "Tumetuma kiungo cha uthibitisho kwenye anwani yako ya barua pepe. Tafadhali thibitisha akaunti yako kabla ya kuingia.",
-    "logout_message": "Umetoka kikamilifu.",
+    "email_verification_message": "Tumetuma kiungo cha uthibitisho kwenye barua pepe yako. Kifungue kabla ya kuingia.",
+    "logout_message": "Umetoka.",
     "continue_with_google": "Endelea na Google",
     "oauth_failed": "Kuingia kumeshindikana",
-    "oauth_failed_message": "Hatukuweza kukamilisha kuingia kupitia mtoa huduma wako. Tafadhali jaribu tena."
+    "oauth_failed_message": "Hatukuweza kukamilisha kuingia kupitia mtoa huduma wako. Tafadhali jaribu tena.",
+    "back_to_login": "Rudi kwenye kuingia",
+    "panel": {
+      "title": "Akaunti moja kwa dashibodi nzima.",
+      "users": "Simamia watumiaji, majukumu na ruhusa",
+      "content": "Chapisha makala na uhakikishe URL za zamani zinaendelea kufanya kazi",
+      "newsletter": "Tuma majarida na uone nani ameyapokea"
+    },
+    "forgot": {
+      "title": "Weka upya nenosiri lako",
+      "description": "Weka barua pepe uliyojisajili nayo na tutakutumia kiungo cha kuweka upya.",
+      "submit": "Tuma kiungo",
+      "sent": "Kama kuna akaunti yenye barua pepe hiyo, kiungo cha kuweka upya kinakuja.",
+      "error": "Hatukuweza kutuma barua pepe ya kuweka upya. Tafadhali jaribu tena."
+    },
+    "reset": {
+      "title": "Chagua nenosiri jipya",
+      "description": "Utaingia kwa nenosiri hili kuanzia sasa.",
+      "submit": "Hifadhi nenosiri jipya",
+      "invalid_title": "Kiungo hiki hakifanyi kazi",
+      "invalid_message": "Huenda muda wake umeisha au kimeshatumika. Omba kipya.",
+      "request_new": "Omba kiungo kipya",
+      "expired": "Kiungo hiki si sahihi au muda wake umeisha. Omba kipya."
+    }
   },
   "profile": {
     "dashboard": "Dashibodi",
     "logout": "Toka",
     "notification": "Arifa",
     "account": "Akaunti",
-    "my_profile": "Wasifu Wangu",
+    "my_profile": "Wasifu wangu",
     "session": "Vipindi",
-    "role": "Wajibu",
+    "role": "Jukumu",
     "permission": "Ruhusa",
     "name": "Jina",
     "first_name": "Jina la kwanza",
     "last_name": "Jina la ukoo",
     "email": "Barua pepe",
-    "avatar": "Picha Yangu",
-    "locale": "Mfumo wa Lugha Unaopendelewa",
+    "avatar": "Picha",
+    "locale": "Lugha unayopendelea",
     "language": "Lugha",
     "password": "Nenosiri",
     "settings": "Mipangilio",
-    "loading_profile_text": "Inapakia Wasifu...",
-    "personal_profile": "Taarifa Binafsi",
-    "settings_message": "Simamia mipangilio na mapendeleo ya akaunti yako.",
-    "personal_profile_text": "Sasisha picha yako na taarifa zako binafsi hapa.",
-    "other_Settings": "Mipangilio Mingine",
-    "other_Settings_text": "Weka mapendeleo yako binafsi hapa"
+    "loading_profile_text": "Inapakia wasifu wako...",
+    "personal_profile": "Taarifa binafsi",
+    "settings_message": "Taarifa za akaunti yako, usalama na mapendeleo.",
+    "personal_profile_text": "Picha yako, jina na barua pepe.",
+    "other_Settings": "Mapendeleo",
+    "other_Settings_text": "Lugha na mipangilio mingine binafsi."
   },
   "notification": {
     "news_letter": "Jarida",
-    "news_letter_message": "Pokea taarifa za bidhaa, matangazo, na vidokezo kupitia barua pepe.",
-    "email_notification_message": "Pata arifa kuhusu shughuli za akaunti na tahadhari za usalama.",
-    "email_notification": "Arifa za Barua Pepe",
-    "push_notifiction": "Arifa za Papo kwa Papo",
-    "push_notifiction_message": "Pokea arifa za wakati halisi kwenye kivinjari chako.",
-    "notification_mesage": "Simamia jinsi unavyopokea masasisho na mawasiliano."
+    "news_letter_message": "Habari za bidhaa na matangazo kwa barua pepe.",
+    "email_notification_message": "Barua pepe kuhusu kuingia na shughuli nyingine za akaunti.",
+    "email_notification": "Arifa za barua pepe",
+    "push_notifiction": "Arifa za kivinjari",
+    "push_notifiction_message": "Arifa kwenye kivinjari chako programu ikiwa wazi.",
+    "notification_mesage": "Chagua ujumbe upi unapata na wapi."
   },
   "password": {
-    "change_password_message": "Badilisha nenosiri lako ili kuweka akaunti yako salama.",
-    "current_password": "Nenosiri la Sasa",
-    "new_password": "Nenosiri Jipya",
-    "confirm_passsword": "Thibitisha Nenosiri",
-    "password_match_error": "Uthibitisho wa nenosiri haulingani"
+    "change_password_message": "Utahitaji nenosiri lako la sasa ili kuweka jipya.",
+    "current_password": "Nenosiri la sasa",
+    "new_password": "Nenosiri jipya",
+    "confirm_passsword": "Thibitisha nenosiri jipya",
+    "password_match_error": "Manenosiri mapya hayalingani."
   },
   "role_permission": {
-    "role_text": "Wajibu uliopewa unaamua kiwango chako cha msingi cha ufikiaji. Wajibu husimamiwa na wasimamizi.",
-    "permission_text": "Ruhusa zote ulizopewa — kutoka kwa wajibu wako na ruhusa zozote za moja kwa moja. Hizi ndizo huamua ni vitendo gani unavyoweza kufanya.",
-    "no_permission": "Hakuna Ruhusa Iliyowekwa",
-    "direct_permission": "Ruhusa za moja kwa moja (zaidi ya wajibu)"
+    "role_text": "Jukumu lako linaweka kiwango chako cha msingi cha ufikiaji. Wasimamizi pekee wanaweza kulibadilisha.",
+    "permission_text": "Kila kitu unachoruhusiwa kufanya, kutoka kwa jukumu lako pamoja na ruhusa ulizopewa moja kwa moja.",
+    "no_permission": "Hakuna ruhusa uliyopewa",
+    "direct_permission": "Ulizopewa moja kwa moja (juu ya jukumu lako)"
   },
   "session": {
-    "session_text": "Simamia vipindi vyako vinavyoendelea. Batilisha kipindi chochote usichokitambua.",
+    "session_text": "Vifaa vilivyoingia kwenye akaunti yako. Batilisha chochote usichokitambua.",
     "loading_sessions": "Inapakia vipindi...",
-    "active_sessions": "Vipindi Vinavyoendelea",
+    "active_sessions": "Vipindi vinavyoendelea",
     "no_sessions": "Hakuna vipindi vinavyoendelea",
-    "session_unkown_browser": "Kivinjari Kisichojulikana",
-    "revoke_session_message": "Kipindi Kimebatilishwa Kikamilifu"
+    "session_unkown_browser": "Kivinjari kisichojulikana",
+    "revoke_session_message": "Kipindi kimebatilishwa."
   },
   "time": {
     "justNow": "Sasa hivi",
@@ -156,78 +223,78 @@
     "in_month_other": "baada ya miezi {{count}}",
     "in_year_one": "baada ya mwaka {{count}}",
     "in_year_other": "baada ya miaka {{count}}",
-    "invalid_date": "Tarehe Batili"
+    "invalid_date": "Tarehe batili"
   },
   "rbac": {
-    "title": "Wajibu na Ruhusa",
-    "subtitle": "Simamia wajibu na uangalie kila ruhusa inayotolewa na mfumo",
-    "roles_tab": "Wajibu",
+    "title": "Majukumu na ruhusa",
+    "subtitle": "Unda majukumu na uone kila ruhusa ambayo backend inafafanua.",
+    "roles_tab": "Majukumu",
     "permissions_tab": "Ruhusa",
-    "roles_text": "Wajibu hukusanya ruhusa na hupewa watumiaji",
-    "permissions_text": "Ruhusa zote zinazotolewa na mfumo, zimepangwa kwa kikundi",
-    "permissions_forbidden": "Huna ruhusa ya kuona orodha ya ruhusa",
-    "new_role": "Wajibu Mpya",
-    "edit_role": "Hariri Wajibu",
-    "delete_role": "Futa Wajibu",
-    "delete_role_confirm": "Hii itafuta kabisa wajibu \"{{name}}\". Watumiaji wenye wajibu huu watapoteza ruhusa zake.",
-    "role_dialog_text": "Weka jina la wajibu, maelezo na ruhusa unazotoa",
+    "roles_text": "Jukumu ni kundi la ruhusa lenye jina unalowapa watumiaji.",
+    "permissions_text": "Kila ruhusa ambayo backend inafafanua, zimepangwa kwa eneo.",
+    "permissions_forbidden": "Huna ruhusa ya kuona orodha ya ruhusa.",
+    "new_role": "Jukumu jipya",
+    "edit_role": "Hariri jukumu",
+    "delete_role": "Futa jukumu",
+    "delete_role_confirm": "Futa jukumu \"{{name}}\"? Watumiaji walio nalo watapoteza ruhusa zake. Hili haliwezi kurudishwa.",
+    "role_dialog_text": "Lipe jukumu jina, lieleze na uchague ruhusa zake.",
     "name": "Jina",
     "description": "Maelezo",
     "status": "Hali",
     "actions": "Vitendo",
-    "active": "Inatumika",
-    "inactive": "Haitumiki",
+    "active": "Linatumika",
+    "inactive": "Halitumiki",
     "delete": "Futa",
-    "no_roles": "Hakuna wajibu uliopatikana",
+    "no_roles": "Hakuna majukumu bado",
     "no_permissions": "Hakuna ruhusa zilizopatikana",
-    "assign_role": "Weka Wajibu",
-    "assign_role_text": "Badilisha wajibu wa mtumiaji huyu",
-    "direct_permissions": "Ruhusa za Moja kwa Moja",
-    "direct_permissions_text": "Ruhusa za ziada juu ya zile za wajibu",
-    "effective_permissions": "Ruhusa Halisi",
-    "effective_permissions_text": "Kila kitu mtumiaji huyu anaweza kufanya — ruhusa za wajibu pamoja na za moja kwa moja"
+    "assign_role": "Weka jukumu",
+    "assign_role_text": "Badilisha jukumu la mtumiaji huyu.",
+    "direct_permissions": "Ruhusa za moja kwa moja",
+    "direct_permissions_text": "Ruhusa za ziada juu ya zile ambazo jukumu linatoa.",
+    "effective_permissions": "Ruhusa halisi",
+    "effective_permissions_text": "Kila kitu mtumiaji huyu anaweza kufanya: ruhusa za jukumu pamoja na za moja kwa moja."
   },
   "usersPage": {
     "title": "Watumiaji",
-    "subtitle": "Simamia akaunti za watumiaji, wajibu na ruhusa zao",
-    "total": "Watumiaji {{count}} kwa jumla",
+    "subtitle": "Akaunti, majukumu yao na ruhusa zao.",
+    "total": "Watumiaji {{count}}",
     "name": "Jina",
     "email": "Barua pepe",
-    "role": "Wajibu",
+    "role": "Jukumu",
     "status": "Hali",
     "verified": "Imethibitishwa",
     "unverified": "Haijathibitishwa",
     "no_users": "Hakuna watumiaji waliopatikana",
     "search_placeholder": "Tafuta kwa barua pepe...",
-    "delete_user": "Futa Mtumiaji",
-    "delete_user_confirm": "Hii itafuta kabisa {{name}} na haiwezi kurejeshwa.",
-    "details_title": "Taarifa za Akaunti",
+    "delete_user": "Futa mtumiaji",
+    "delete_user_confirm": "Futa {{name}}? Hili haliwezi kurudishwa.",
+    "details_title": "Taarifa za akaunti",
     "page_of": "Ukurasa {{page}} kati ya {{total}}",
     "previous": "Iliyopita",
     "next": "Ifuatayo"
   },
   "campaignsPage": {
-    "title": "Kampeni za Jarida",
-    "subtitle": "Andika, panga ratiba na tuma kampeni za barua pepe kwa waliojisajili kwenye jarida",
-    "total": "Kampeni {{count}} kwa jumla",
-    "new_campaign": "Kampeni Mpya",
-    "edit_campaign": "Hariri Kampeni",
-    "dialog_text": "Andika kichwa cha barua pepe pamoja na maudhui ya HTML na maandishi",
+    "title": "Kampeni za jarida",
+    "subtitle": "Andika, panga na tuma barua pepe kwa waliojisajili.",
+    "total": "Kampeni {{count}}",
+    "new_campaign": "Kampeni mpya",
+    "edit_campaign": "Hariri kampeni",
+    "dialog_text": "Andika kichwa pamoja na toleo la HTML na la maandishi matupu la barua pepe.",
     "subject": "Kichwa",
     "body_html": "Maudhui ya HTML",
-    "body_text": "Maudhui ya Maandishi",
+    "body_text": "Maudhui ya maandishi matupu",
     "status": "Hali",
     "recipients": "Wapokeaji",
     "scheduled_at": "Imepangwa",
     "sent_at": "Imetumwa",
-    "no_campaigns": "Hakuna kampeni zilizopatikana",
+    "no_campaigns": "Hakuna kampeni bado",
     "search_placeholder": "Tafuta kwa kichwa...",
-    "send_now": "Tuma Sasa",
-    "send_confirm": "Hii itatuma \"{{subject}}\" kwa kila aliyejisajili kwenye jarida.",
-    "schedule": "Panga Ratiba",
-    "schedule_text": "Chagua wakati \"{{subject}}\" itakapotumwa",
-    "delete_campaign": "Futa Kampeni",
-    "delete_confirm": "Hii itafuta kabisa kampeni \"{{subject}}\".",
+    "send_now": "Tuma sasa",
+    "send_confirm": "Tuma \"{{subject}}\" kwa kila aliyejisajili sasa hivi?",
+    "schedule": "Panga ratiba",
+    "schedule_text": "Chagua wakati wa kutuma \"{{subject}}\".",
+    "delete_campaign": "Futa kampeni",
+    "delete_confirm": "Futa kampeni \"{{subject}}\"? Hili haliwezi kurudishwa.",
     "total_recipients": "Wapokeaji {{count}}",
     "statuses": {
       "draft": "Rasimu",
@@ -243,19 +310,19 @@
     "recipients_title": "Wapokeaji",
     "recipient": "Mpokeaji",
     "email": "Barua pepe",
-    "delivery_status": "Hali ya Utumaji",
+    "delivery_status": "Hali ya utumaji",
     "error": "Hitilafu",
     "recipient_statuses": {
       "pending": "Inasubiri",
-      "queued": "Kwenye Foleni",
+      "queued": "Kwenye foleni",
       "sent": "Imetumwa",
       "failed": "Imeshindikana"
     }
   },
   "subscribersPage": {
-    "title": "Waliojisajili kwenye Jarida",
-    "subtitle": "Kila mtu aliyejisajili kwenye jarida",
-    "total": "Waliojisajili {{count}} kwa jumla",
+    "title": "Waliojisajili kwenye jarida",
+    "subtitle": "Kila mtu aliyejisajili kwenye jarida.",
+    "total": "Waliojisajili {{count}}",
     "name": "Jina",
     "email": "Barua pepe",
     "status": "Hali",
@@ -263,17 +330,17 @@
     "search_placeholder": "Tafuta kwa barua pepe..."
   },
   "visitorsPage": {
-    "title": "Uchambuzi wa Wageni",
-    "subtitle": "Muhtasari wa trafiki na kumbukumbu kamili ya kurasa zilizotazamwa",
-    "stats_tab": "Takwimu za Kila Siku",
-    "views_tab": "Kurasa Zilizotazamwa",
-    "stats_text": "Matazamo na wageni wa kipekee kwa kila ukurasa kwa siku",
+    "title": "Takwimu za wageni",
+    "subtitle": "Jumla za kila siku na kumbukumbu kamili ya matazamo.",
+    "stats_tab": "Takwimu za kila siku",
+    "views_tab": "Matazamo ya kurasa",
+    "stats_text": "Matazamo na wageni wa kipekee kwa kila njia, kwa siku.",
     "views_text": "Matazamo {{count}} yamerekodiwa",
     "date": "Tarehe",
     "time": "Muda",
     "path": "Ukurasa",
     "views": "Matazamo",
-    "unique_visitors": "Wageni wa Kipekee",
+    "unique_visitors": "Wageni wa kipekee",
     "referrer": "Chanzo",
     "country": "Nchi",
     "visitor": "Mgeni",
@@ -285,29 +352,38 @@
   "dataTable": {
     "search": "Tafuta...",
     "clear": "Ondoa",
-    "all_option": "Zote — {{label}}",
+    "all_option": "{{label}}: zote",
     "results_one": "Tokeo {{count}}",
     "results_other": "Matokeo {{count}}",
-    "no_results": "Hakuna matokeo yaliyopatikana",
+    "no_results": "Hakuna kinacholingana",
     "rows_per_page": "Safu kwa ukurasa"
   },
   "actions": {
-    "save": "Hifadhi Mabadiliko",
+    "save": "Hifadhi mabadiliko",
     "saving": "Inahifadhi...",
     "send": "Tuma",
     "sending": "Inatuma...",
     "cancel": "Ghairi",
     "upload": "Pakia",
-    "click_to_upload": "Bofya Kupakia",
+    "click_to_upload": "Bofya kupakia",
     "uploading": "Inapakia...",
     "loading": "Inapakia...",
     "update": "Sasisha",
     "updating": "Inasasisha..."
   },
   "footer": {
-    "maker_message": "{{year}} Imejengwa na {{company}}",
-    "right_reserved_message": "Haki zote zimehifadhiwa",
-    "newsletter_subscription": "Jiandikishe kwa jarida letu"
+    "about": "Kiolezo cha React, Vite na TypeScript chenye kuingia, majukumu, ruhusa na dashibodi ya msimamizi. Ni chanzo huria chini ya leseni ya MIT.",
+    "groups": {
+      "product": "Programu",
+      "source": "Chanzo"
+    },
+    "links": {
+      "repository": "Hazina",
+      "issues": "Ripoti hitilafu",
+      "license": "Leseni"
+    },
+    "copyright": "{{year}} {{company}}",
+    "newsletter_subscription": "Jiandikishe kwa jarida"
   },
   "dashboards": {
     "navMain": {
@@ -317,23 +393,23 @@
         "home": "Nyumbani",
         "users": "Watumiaji",
         "history": "Historia",
-        "analytics": "Uchambuzi"
+        "analytics": "Takwimu"
       },
       "settings": {
         "title": "Mipangilio",
-        "system_settings": "Mipangilio ya Mfumo",
-        "my_account": "Akaunti Yangu"
+        "system_settings": "Mipangilio ya mfumo",
+        "my_account": "Akaunti yangu"
       },
       "role_permissions": {
-        "title": "Wajibu na Ruhusa",
-        "roles": "Wajibu",
+        "title": "Majukumu na ruhusa",
+        "roles": "Majukumu",
         "permissions": "Ruhusa"
       },
       "newsletter": {
         "title": "Jarida",
         "campaigns": "Kampeni",
         "subscribers": "Waliojisajili",
-        "visitors": "Uchambuzi wa Wageni"
+        "visitors": "Takwimu za wageni"
       },
       "content": {
         "title": "Maudhui",
@@ -344,70 +420,73 @@
     "subMain": {
       "title": "Idara",
       "action": {
-        "view": "Tazama",
-        "save": "Hifadhi",
-        "delete": "Futa"
+        "view": "Tazama mradi",
+        "share": "Shiriki mradi",
+        "save": "Hifadhi mradi",
+        "delete": "Futa mradi"
       },
       "multimedia": "Multimedia",
       "software": "Programu",
-      "design": "Muundo wa Michoro"
-    }
+      "design": "Usanifu wa michoro"
+    },
+    "teams": "Timu",
+    "add_team": "Ongeza timu"
   },
   "notifications": {
     "title": "Arifa",
     "aria_label": "Fungua arifa",
-    "mark_all_read": "Weka zote zimesomwa",
-    "empty": "Hakuna arifa bado",
-    "welcome_title": "Karibu, {{firstName}}!",
-    "welcome_message": "Akaunti yako imethibitishwa na iko tayari kutumika.",
+    "mark_all_read": "Weka zote kuwa zimesomwa",
+    "empty": "Hakuna jipya",
+    "welcome_title": "Karibu, {{firstName}}",
+    "welcome_message": "Barua pepe yako imethibitishwa, kwa hiyo akaunti yako iko tayari.",
     "campaign_sent_title": "Kampeni imetumwa",
-    "campaign_sent_message": "\"{{subject}}\" imewasilishwa kwa wanachama wako.",
+    "campaign_sent_message": "\"{{subject}}\" imetumwa kwa waliojisajili.",
     "campaign_failed_title": "Kampeni imeshindikana",
-    "campaign_failed_message": "\"{{subject}}\" haikuweza kutumwa. Kagua kampeni na ujaribu tena."
+    "campaign_failed_message": "\"{{subject}}\" haikutumwa. Kagua kampeni na ujaribu tena."
   },
   "validation": {
-    "required": "Sehemu hii inahitajika",
+    "required": "Inahitajika",
     "email": "Weka anwani sahihi ya barua pepe",
-    "password_min": "Nenosiri lazima liwe na angalau herufi {{count}}"
+    "password_min": "Angalau herufi {{count}}"
   },
   "upload": {
-    "hint": "Bofya kupakia au buruta na uachie",
-    "image_hint": "SVG, PNG au JPG · kikomo {{size}}",
-    "uploading_percent": "Inapakia · {{percent}}%",
+    "hint": "Bofya kupakia au buruta faili hapa",
+    "image_hint": "SVG, PNG au JPG, hadi {{size}}",
+    "uploading_percent": "Inapakia, {{percent}}%",
     "failed": "Upakiaji umeshindikana",
     "too_large": "Faili ni kubwa kuliko {{size}}",
-    "invalid_type": "Aina ya faili haikubaliki",
+    "invalid_type": "Aina hii ya faili haikubaliki",
     "remove": "Ondoa faili",
     "cancel": "Ghairi upakiaji",
-    "retry": "Jaribu tena kupakia"
+    "retry": "Jaribu tena"
   },
   "blog": {
     "title": "Blogu",
-    "subtitle": "Makala na masasisho ya hivi karibuni.",
+    "subtitle": "Makala na taarifa za matoleo.",
     "empty": "Hakuna machapisho bado."
   },
   "content": {
     "title": "Maudhui",
-    "subtitle": "Machapisho yanayoonekana hadharani na kuorodheshwa na injini za utafutaji.",
+    "subtitle": "Machapisho kwenye tovuti ya umma. Yaliyochapishwa yanaweza kuorodheshwa na injini za utafutaji.",
     "new_post": "Chapisho jipya",
     "edit_post": "Hariri chapisho",
-    "editor_hint": "HTML ya maudhui husafishwa wakati wa kuhifadhi.",
+    "editor_hint": "HTML ya maudhui husafishwa unapohifadhi.",
     "excerpt": "Muhtasari",
     "body": "Maudhui (HTML)",
     "save_draft": "Hifadhi rasimu",
     "publish": "Chapisha",
-    "seo_panel": "Muonekano wa utafutaji",
-    "seo_hint": "Jinsi ukurasa huu unavyoonekana kwenye matokeo. Sehemu tupu hutumia kichwa na muhtasari.",
+    "seo_panel": "Hakikisho la utafutaji",
+    "seo_hint": "Jinsi chapisho hili linavyoonekana kwenye matokeo ya utafutaji. Sehemu tupu hutumia kichwa na muhtasari.",
     "meta_title": "Kichwa cha meta",
     "meta_description": "Maelezo ya meta",
     "canonical": "URL ya kanuni",
-    "canonical_hint": "Acha wazi isipokuwa ukurasa huu unarudia mwingine",
-    "noindex": "haiorodheshwi",
-    "noindex_label": "Usiorodheshe kwenye injini za utafutaji",
+    "canonical_hint": "Acha wazi isipokuwa chapisho hili linarudia ukurasa mwingine",
+    "noindex": "noindex",
+    "noindex_label": "Ficha kutoka kwa injini za utafutaji (noindex)",
     "untitled": "Bila kichwa",
     "no_description": "Hakuna maelezo bado",
-    "slug_hint": "Hutengenezwa kutoka kichwa ikiwa wazi",
-    "search_placeholder": "Tafuta machapisho…",
+    "slug_hint": "Hutengenezwa kutoka kwenye kichwa ukiacha wazi",
+    "search_placeholder": "Tafuta machapisho...",
     "columns": {
       "title": "Kichwa",
       "slug": "Kitambulisho",
@@ -418,12 +497,47 @@
   },
   "redirects": {
     "title": "Uelekezaji",
-    "subtitle": "301 ili URL zilizobadilishwa zibaki na nafasi yake. Mabadiliko ya kitambulisho huongeza haya kiotomatiki.",
+    "subtitle": "Uelekezaji wa kudumu (301) kutoka URL za zamani kwenda mpya, ili viungo na nafasi kwenye utafutaji viendelee kufanya kazi. Ukibadilisha kitambulisho cha chapisho, mmoja unaongezwa kwako.",
     "from": "Kutoka njia",
     "to": "Kwenda njia",
     "hits": "Matumizi",
     "add": "Ongeza uelekezaji",
     "delete": "Futa",
     "empty": "Hakuna uelekezaji bado"
+  },
+  "nav": {
+    "blog": "Blogu",
+    "github": "GitHub",
+    "toggle_theme": "Badili kati ya mandhari angavu na meusi",
+    "open_menu": "Fungua menyu"
+  },
+  "errors": {
+    "go_home": "Nenda ukurasa wa mwanzo",
+    "not_found": {
+      "title": "Ukurasa haupatikani",
+      "message": "Hakuna kitu kwenye anwani hii. Huenda kimehamishwa, au kiungo kina kosa."
+    },
+    "forbidden": {
+      "title": "Huwezi kufungua ukurasa huu",
+      "message": "Akaunti yako haina ruhusa ambayo ukurasa huu unahitaji. Muulize msimamizi kama unadhani unapaswa kuwa nayo.",
+      "action": "Rudi kwenye dashibodi"
+    },
+    "update": {
+      "code": "Sasisho",
+      "title": "Toleo jipya limetoka",
+      "message": "Programu imesasishwa wakati kichupo hiki kikiwa wazi. Pakia upya upate toleo jipya.",
+      "action": "Pakia upya"
+    },
+    "generic": {
+      "code": "Hitilafu",
+      "title": "Kuna kitu kimeharibika",
+      "message": "Ukurasa umepata hitilafu ambayo hatukutarajia. Kupakia upya mara nyingi hutatua tatizo."
+    }
+  },
+  "dashboardHome": {
+    "greeting": "Habari, {{name}}",
+    "role_line_one": "Umeingia kama {{role}} ukiwa na ruhusa {{count}}.",
+    "role_line_other": "Umeingia kama {{role}} ukiwa na ruhusa {{count}}.",
+    "shortcuts": "Nenda kwenye"
   }
 }

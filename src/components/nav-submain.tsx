@@ -57,16 +57,16 @@ export function NavSubmain() {
               >
                 <DropdownMenuItem>
                   <FolderIcon />
-                  <span>View Project</span>
+                  <span>{t("dashboards.subMain.action.view")}</span>
                 </DropdownMenuItem>
                 <DropdownMenuItem>
                   <ArrowRightIcon />
-                  <span>Share Project</span>
+                  <span>{t("dashboards.subMain.action.share")}</span>
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem variant="destructive">
                   <Trash2Icon />
-                  <span>Delete Project</span>
+                  <span>{t("dashboards.subMain.action.delete")}</span>
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -75,7 +75,7 @@ export function NavSubmain() {
         <SidebarMenuItem>
           <SidebarMenuButton className="text-sidebar-foreground/70">
             <MoreHorizontalIcon className="text-sidebar-foreground/70" />
-            <span>More</span>
+            <span>{t("more")}</span>
           </SidebarMenuButton>
         </SidebarMenuItem>
       </SidebarMenu>

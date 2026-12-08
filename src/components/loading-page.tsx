@@ -1,3 +1,4 @@
+import i18n from "@/config/i18n"
 import { cn } from "@/lib/utils"
 
 interface LoadingProps {
@@ -20,14 +21,14 @@ export function Loading({
   const spinner = (
     <div
       className={cn(
-        "border-gray-00 animate-spin rounded-full border-2 border-t-blue-500",
+        "animate-spin rounded-full border-2 border-border border-t-signal",
         sizeClasses[size],
         className
       )}
       role="status"
-      aria-label="Loading"
+      aria-label={i18n.t("actions.loading")}
     >
-      <span className="sr-only">Loading...</span>
+      <span className="sr-only">{i18n.t("actions.loading")}</span>
     </div>
   )
 

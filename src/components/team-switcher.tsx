@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { useTranslation } from "react-i18next"
 
 import { ComboboxSelect } from "@/components/ui/combobox-select"
 import { Button } from "@/components/ui/button"
@@ -15,6 +16,7 @@ import { teams } from "@/lib/exports"
 
 export function TeamSwitcher() {
   const { isMobile } = useSidebar()
+  const { t } = useTranslation()
   const [activeTeam, setActiveTeam] = React.useState(teams[0])
 
   const options = React.useMemo(
@@ -39,11 +41,11 @@ export function TeamSwitcher() {
     <SidebarMenu>
       <SidebarMenuItem>
         <ComboboxSelect
-          aria-label="Teams"
+          aria-label={t("dashboards.teams")}
           options={options}
           value={activeTeam.name}
           onValueChange={(name) => {
-            const team = teams.find((t) => t.name === name)
+            const team = teams.find((item) => item.name === name)
             if (team) setActiveTeam(team)
           }}
           searchable={teams.length > 5}
@@ -73,7 +75,7 @@ export function TeamSwitcher() {
               <div className="flex size-6 items-center justify-center rounded-md border bg-transparent">
                 <PlusIcon className="size-4" />
               </div>
-              Add team
+              {t("dashboards.add_team")}
             </Button>
           }
         />

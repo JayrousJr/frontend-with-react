@@ -1,59 +1,109 @@
 {
   "greeting_message": "Hi, how are you?",
-  "created_text": "Created {{time}}  ",
-  "expires_text": "Expires {{time}} ",
-  "general_error": "An error has occured",
+  "created_text": "Created {{time}}",
+  "expires_text": "Expires {{time}}",
+  "general_error": "Something went wrong. Please try again.",
   "more": "More",
   "and": "and",
+  "nav": {
+    "blog": "Blog",
+    "github": "GitHub",
+    "toggle_theme": "Switch between light and dark theme",
+    "open_menu": "Open menu"
+  },
   "home": {
     "hero": {
-      "eyebrow": "React + Vite + TypeScript",
-      "title": "A production-ready frontend template",
-      "subtitle": "Authentication, role-based access control, dashboards, and data tables — wired up and ready, so you can start on your product instead of your boilerplate.",
-      "get_started": "Get started",
+      "eyebrow": "React 19 · Vite · TypeScript",
+      "title": "Login, roles and permissions, already wired into a React app.",
+      "subtitle": "JWT or cookie sessions, route guards for roles and permissions, and an admin dashboard for users, content and newsletters. Point it at your API and spend your time on the parts only your product has.",
+      "get_started": "Create an account",
       "sign_in": "Sign in",
       "go_to_dashboard": "Go to dashboard"
     },
+    "demo": {
+      "title": "Users",
+      "viewing_as": "Viewing as",
+      "roles": {
+        "admin": "Admin",
+        "manager": "Manager",
+        "user": "User"
+      },
+      "edit": "Edit user",
+      "delete": "Delete user",
+      "no_delete": "No users.delete, so the delete button isn't rendered.",
+      "caption": "This panel uses the template's own table and select components. Change the role to see which buttons each one gets."
+    },
+    "code": {
+      "copy": "Copy",
+      "copied": "Copied"
+    },
     "features": {
-      "title": "Everything already wired up",
-      "subtitle": "The pieces every dashboard app needs, built in from the start.",
+      "title": "How the main pieces work",
+      "subtitle": "Four parts of the template, each next to the code you would write to use it.",
+      "route_guards": {
+        "title": "Guard whole pages",
+        "description": "Wrap routes in ProtectedRoute, RoleRoute or PermissionRoute. Users without access land on the 403 page, and nobody sees the wrong screen flash by while the session loads."
+      },
+      "hocs": {
+        "title": "Hide single buttons",
+        "description": "withPermission and withRole render nothing when the user lacks access. Use them for buttons and panels; use the route guards for pages."
+      },
       "auth": {
-        "title": "Authentication",
-        "description": "JWT or session-based auth with automatic token refresh, out of the box."
+        "title": "Pick an auth strategy",
+        "description": "Set VITE_AUTH_STRATEGY to jwt or session. In jwt mode the app refreshes the token on load. In session mode it sends cookies and asks /auth/me who is signed in."
       },
-      "rbac": {
-        "title": "Role & permission based access",
-        "description": "Route guards and component HOCs for coarse roles and fine-grained permissions."
-      },
-      "dashboards": {
-        "title": "Dashboard layout",
-        "description": "A responsive shell with navigation, theming, and progress feedback on every route."
-      },
-      "i18n": {
-        "title": "Internationalization",
-        "description": "Multi-language support powered by i18next, synced with the signed-in user's locale."
-      },
-      "data_tables": {
-        "title": "Data tables",
-        "description": "Sortable, paginated, filterable tables ready to plug into any list endpoint."
-      },
-      "performance": {
-        "title": "Built for speed",
-        "description": "Vite, lazy-loaded routes, and code-split pages keep the app fast by default."
+      "data": {
+        "title": "Call one GraphQL gateway",
+        "description": "Each domain has a typed service file. Every request carries the auth header and the user's language, so the backend can reply in English or Swahili."
       }
     },
-    "cta": {
-      "title": "Start building today",
-      "subtitle": "Clone the template, set your environment variables, and you're off — the scaffolding is done.",
-      "get_started": "Create an account",
-      "sign_in": "Sign in"
+    "extras": {
+      "title": "Also included",
+      "data_tables": {
+        "title": "Data tables",
+        "description": "Search, filters and pagination, driven by URL query params."
+      },
+      "selects": {
+        "title": "Searchable selects",
+        "description": "One combobox for every select, and it still works inside dialogs."
+      },
+      "uploads": {
+        "title": "File uploads",
+        "description": "Drag and drop, a progress bar, size and type checks."
+      },
+      "newsletter": {
+        "title": "Newsletter",
+        "description": "Write campaigns, schedule them and track each recipient."
+      },
+      "analytics": {
+        "title": "Visitor analytics",
+        "description": "Daily views and unique visitors per path, plus the raw log."
+      },
+      "blog": {
+        "title": "Blog and SEO",
+        "description": "Posts with meta fields, canonical URLs and 301 redirects."
+      },
+      "themes": {
+        "title": "Light and dark",
+        "description": "Follows the system setting, with a toggle in the header."
+      },
+      "languages": {
+        "title": "English and Swahili",
+        "description": "Add another by translating one JSON file and registering it in i18n.ts."
+      }
+    },
+    "setup": {
+      "title": "Run it locally",
+      "subtitle": "The app expects the NestJS backend template on localhost:3000. If yours runs somewhere else, change the two URLs in .env.",
+      "repo": "View the source on GitHub",
+      "terminal": "terminal"
     }
   },
   "auth": {
-    "login_message": "Welcome again ",
-    "login_sub_message": "Login at {{company}}",
+    "login_message": "Welcome back",
+    "login_sub_message": "Sign in to {{company}}",
     "signup_message": "Create your account",
-    "signup_sub_message": " Fill details below to create your account",
+    "signup_sub_message": "Fill in your details to get started.",
     "name": "Name",
     "email": "Email",
     "password": "Password",
@@ -62,76 +112,99 @@
     "have_no_account": "Don't have an account?",
     "have_account": "Already have an account?",
     "signup": "Sign up",
-    "login": "Log in",
-    "terms_message": "By clicking continue, you agree to our ",
+    "login": "Sign in",
+    "terms_message": "By continuing, you agree to our",
     "social_login_message": "Or continue with",
-    "logging": "Logging...",
-    "creating": "Creating Account...",
+    "logging": "Signing in...",
+    "creating": "Creating account...",
     "terms": "Terms of Service",
     "policy": "Privacy Policy",
-    "passwords_no_match": "Passwords do not match",
-    "register_failed": "Registration failed",
+    "passwords_no_match": "The passwords don't match.",
+    "register_failed": "We couldn't create your account.",
     "email_verification_title": "Check your email",
-    "email_verification_message": " We've sent a verification link to your email address. Please verify your account before logging in.",
-    "logout_message": "You are logged Out successiful",
+    "email_verification_message": "We sent a verification link to your email address. Open it before you sign in.",
+    "logout_message": "You're signed out.",
     "continue_with_google": "Continue with Google",
     "oauth_failed": "Sign-in failed",
-    "oauth_failed_message": "We couldn't complete the sign-in with your provider. Please try again."
+    "oauth_failed_message": "We couldn't finish signing you in with your provider. Please try again.",
+    "back_to_login": "Back to sign in",
+    "panel": {
+      "title": "One account for the whole dashboard.",
+      "users": "Manage users, roles and permissions",
+      "content": "Publish posts and keep old URLs working",
+      "newsletter": "Send newsletters and see who received them"
+    },
+    "forgot": {
+      "title": "Reset your password",
+      "description": "Enter the email you signed up with and we'll send you a reset link.",
+      "submit": "Send reset link",
+      "sent": "If an account uses that email, a reset link is on its way.",
+      "error": "We couldn't send the reset email. Please try again."
+    },
+    "reset": {
+      "title": "Choose a new password",
+      "description": "You'll sign in with this password from now on.",
+      "submit": "Save new password",
+      "invalid_title": "This reset link doesn't work",
+      "invalid_message": "It may have expired or already been used. Request a new one.",
+      "request_new": "Request a new link",
+      "expired": "This reset link is invalid or has expired. Request a new one."
+    }
   },
   "profile": {
     "dashboard": "Dashboard",
-    "logout": "Log out",
-    "notification": "Notification",
+    "logout": "Sign out",
+    "notification": "Notifications",
     "account": "Account",
-    "my_profile": "My Profile",
+    "my_profile": "My profile",
     "session": "Sessions",
     "role": "Role",
-    "permission": "Permission",
+    "permission": "Permissions",
     "name": "Name",
     "first_name": "First name",
     "last_name": "Last name",
     "email": "Email",
-    "avatar": "My Photo",
-    "locale": "Preferred Locale",
+    "avatar": "Photo",
+    "locale": "Preferred language",
     "language": "Language",
     "password": "Password",
     "settings": "Settings",
-    "loading_profile_text": "Loading Profile...",
-    "personal_profile": "Personal Information",
-    "settings_message": "Manage your account settings and preferences.",
-    "personal_profile_text": "Update your photo and personal details here.",
-    "other_Settings": "Other Settings",
-    "other_Settings_text": "Set your personal preferences  here"
+    "loading_profile_text": "Loading your profile...",
+    "personal_profile": "Personal details",
+    "settings_message": "Your account details, security and preferences.",
+    "personal_profile_text": "Your photo, name and email.",
+    "other_Settings": "Preferences",
+    "other_Settings_text": "Language and other personal settings."
   },
   "notification": {
     "news_letter": "Newsletter",
-    "news_letter_message": "Receive product updates, announcements, and tips via email.",
-    "email_notification_message": " Get notified about account activity and security alerts.",
-    "email_notification": "Email Notification",
-    "push_notifiction": "Push Notification",
-    "push_notifiction_message": " Receive rea -time notifications in your browser.",
-    "notification_mesage": "Manage how you receive updates and communications."
+    "news_letter_message": "Product updates and announcements by email.",
+    "email_notification_message": "Emails about sign-ins and other account activity.",
+    "email_notification": "Email notifications",
+    "push_notifiction": "Push notifications",
+    "push_notifiction_message": "Notifications in your browser while the app is open.",
+    "notification_mesage": "Choose which messages you get and where."
   },
   "password": {
-    "change_password_message": "Change your password to keep your account secure.",
-    "current_password": "Current Password",
-    "new_password": "New Password",
-    "confirm_passsword": "Confirm Password",
-    "password_match_error": "Password confirmation do not match"
+    "change_password_message": "You'll need your current password to set a new one.",
+    "current_password": "Current password",
+    "new_password": "New password",
+    "confirm_passsword": "Confirm new password",
+    "password_match_error": "The new passwords don't match."
   },
   "role_permission": {
-    "role_text": "Your assigned role determines your base level of access. Roles are managed by administrators.",
-    "permission_text": "All permissions granted to you — from your role and any direct grants. These determine what actions you can perform.",
-    "no_permission": "No permission Assigned",
-    "direct_permission": "Direct grants (in addition to role)"
+    "role_text": "Your role sets your basic level of access. Only administrators can change it.",
+    "permission_text": "Everything you're allowed to do, from your role plus any permissions granted to you directly.",
+    "no_permission": "No permissions assigned",
+    "direct_permission": "Granted directly (on top of your role)"
   },
   "session": {
-    "session_text": "Manage your active sessions. Revoke any session you don't recognize.",
+    "session_text": "Devices that are signed in to your account. Revoke any you don't recognize.",
     "loading_sessions": "Loading sessions...",
-    "active_sessions": "Active Sessions",
+    "active_sessions": "Active sessions",
     "no_sessions": "No active sessions",
-    "session_unkown_browser": "Unknown Browser",
-    "revoke_session_message": "Session Revoked Successiful"
+    "session_unkown_browser": "Unknown browser",
+    "revoke_session_message": "Session revoked."
   },
   "time": {
     "justNow": "Just now",
@@ -156,21 +229,21 @@
     "in_month_other": "in {{count}} months",
     "in_year_one": "in {{count}} year",
     "in_year_other": "in {{count}} years",
-    "invalid_date": "Invalid Date"
+    "invalid_date": "Invalid date"
   },
   "rbac": {
-    "title": "Roles & Permissions",
-    "subtitle": "Manage roles and browse every permission the system provides",
+    "title": "Roles and permissions",
+    "subtitle": "Create roles and see every permission the backend defines.",
     "roles_tab": "Roles",
     "permissions_tab": "Permissions",
-    "roles_text": "Roles bundle permissions and are assigned to users",
-    "permissions_text": "All permissions the backend provides, grouped by domain",
-    "permissions_forbidden": "You do not have permission to view the permission catalog",
-    "new_role": "New Role",
-    "edit_role": "Edit Role",
-    "delete_role": "Delete Role",
-    "delete_role_confirm": "This will permanently delete the role \"{{name}}\". Users holding it will lose its permissions.",
-    "role_dialog_text": "Set the role name, description and the permissions it grants",
+    "roles_text": "A role is a named set of permissions you assign to users.",
+    "permissions_text": "Every permission the backend defines, grouped by area.",
+    "permissions_forbidden": "You don't have permission to see the permission list.",
+    "new_role": "New role",
+    "edit_role": "Edit role",
+    "delete_role": "Delete role",
+    "delete_role_confirm": "Delete the role \"{{name}}\"? Users who have it lose its permissions. This can't be undone.",
+    "role_dialog_text": "Name the role, describe it and pick its permissions.",
     "name": "Name",
     "description": "Description",
     "status": "Status",
@@ -178,19 +251,19 @@
     "active": "Active",
     "inactive": "Inactive",
     "delete": "Delete",
-    "no_roles": "No roles found",
+    "no_roles": "No roles yet",
     "no_permissions": "No permissions found",
-    "assign_role": "Assign Role",
-    "assign_role_text": "Change the role this user holds",
-    "direct_permissions": "Direct Permissions",
-    "direct_permissions_text": "Extra grants on top of the role's permissions",
-    "effective_permissions": "Effective Permissions",
-    "effective_permissions_text": "Everything this user can do — role permissions plus direct grants"
+    "assign_role": "Assign role",
+    "assign_role_text": "Change which role this user has.",
+    "direct_permissions": "Direct permissions",
+    "direct_permissions_text": "Extra permissions on top of the ones the role gives.",
+    "effective_permissions": "Effective permissions",
+    "effective_permissions_text": "Everything this user can do: the role's permissions plus direct ones."
   },
   "usersPage": {
     "title": "Users",
-    "subtitle": "Manage user accounts, their roles and permissions",
-    "total": "{{count}} users in total",
+    "subtitle": "Accounts, their roles and their permissions.",
+    "total": "{{count}} users",
     "name": "Name",
     "email": "Email",
     "role": "Role",
@@ -199,35 +272,35 @@
     "unverified": "Unverified",
     "no_users": "No users found",
     "search_placeholder": "Search by email...",
-    "delete_user": "Delete User",
-    "delete_user_confirm": "This will permanently delete {{name}} and cannot be undone.",
-    "details_title": "Account Details",
+    "delete_user": "Delete user",
+    "delete_user_confirm": "Delete {{name}}? This can't be undone.",
+    "details_title": "Account details",
     "page_of": "Page {{page}} of {{total}}",
     "previous": "Previous",
     "next": "Next"
   },
   "campaignsPage": {
-    "title": "Newsletter Campaigns",
-    "subtitle": "Compose, schedule and send email campaigns to newsletter subscribers",
-    "total": "{{count}} campaigns in total",
-    "new_campaign": "New Campaign",
-    "edit_campaign": "Edit Campaign",
-    "dialog_text": "Write the subject and both HTML and plain-text bodies of the email",
+    "title": "Newsletter campaigns",
+    "subtitle": "Write, schedule and send emails to your subscribers.",
+    "total": "{{count}} campaigns",
+    "new_campaign": "New campaign",
+    "edit_campaign": "Edit campaign",
+    "dialog_text": "Write the subject plus an HTML and a plain-text version of the email.",
     "subject": "Subject",
-    "body_html": "HTML Body",
-    "body_text": "Plain-text Body",
+    "body_html": "HTML body",
+    "body_text": "Plain-text body",
     "status": "Status",
     "recipients": "Recipients",
     "scheduled_at": "Scheduled",
     "sent_at": "Sent",
-    "no_campaigns": "No campaigns found",
+    "no_campaigns": "No campaigns yet",
     "search_placeholder": "Search by subject...",
-    "send_now": "Send Now",
-    "send_confirm": "This will send \"{{subject}}\" to every active newsletter subscriber.",
+    "send_now": "Send now",
+    "send_confirm": "Send \"{{subject}}\" to every active subscriber now?",
     "schedule": "Schedule",
-    "schedule_text": "Pick when \"{{subject}}\" should be sent",
-    "delete_campaign": "Delete Campaign",
-    "delete_confirm": "This will permanently delete the campaign \"{{subject}}\".",
+    "schedule_text": "Pick when to send \"{{subject}}\".",
+    "delete_campaign": "Delete campaign",
+    "delete_confirm": "Delete the campaign \"{{subject}}\"? This can't be undone.",
     "total_recipients": "{{count}} recipients",
     "statuses": {
       "draft": "Draft",
@@ -243,7 +316,7 @@
     "recipients_title": "Recipients",
     "recipient": "Recipient",
     "email": "Email",
-    "delivery_status": "Delivery Status",
+    "delivery_status": "Delivery status",
     "error": "Error",
     "recipient_statuses": {
       "pending": "Pending",
@@ -253,9 +326,9 @@
     }
   },
   "subscribersPage": {
-    "title": "Newsletter Subscribers",
-    "subtitle": "Everyone who has subscribed to the newsletter",
-    "total": "{{count}} subscribers in total",
+    "title": "Newsletter subscribers",
+    "subtitle": "Everyone who signed up for the newsletter.",
+    "total": "{{count}} subscribers",
     "name": "Name",
     "email": "Email",
     "status": "Status",
@@ -263,17 +336,17 @@
     "search_placeholder": "Search by email..."
   },
   "visitorsPage": {
-    "title": "Visitor Analytics",
-    "subtitle": "Traffic overview and the raw page-view log",
-    "stats_tab": "Daily Stats",
-    "views_tab": "Page Views",
-    "stats_text": "Views and unique visitors per path per day",
+    "title": "Visitor analytics",
+    "subtitle": "Daily totals and the raw page-view log.",
+    "stats_tab": "Daily stats",
+    "views_tab": "Page views",
+    "stats_text": "Views and unique visitors for each path, per day.",
     "views_text": "{{count}} page views recorded",
     "date": "Date",
     "time": "Time",
     "path": "Path",
     "views": "Views",
-    "unique_visitors": "Unique Visitors",
+    "unique_visitors": "Unique visitors",
     "referrer": "Referrer",
     "country": "Country",
     "visitor": "Visitor",
@@ -285,31 +358,71 @@
   "dataTable": {
     "search": "Search...",
     "clear": "Clear",
-    "all_option": "All — {{label}}",
+    "all_option": "{{label}}: all",
     "results_one": "{{count}} result",
     "results_other": "{{count}} results",
-    "no_results": "No results found",
+    "no_results": "Nothing matches",
     "rows_per_page": "Rows per page"
   },
   "actions": {
-    "save": "Save Changes",
+    "save": "Save changes",
     "saving": "Saving...",
     "send": "Send",
     "sending": "Sending...",
     "cancel": "Cancel",
     "upload": "Upload",
-    "click_to_upload": "Click to Upload",
+    "click_to_upload": "Click to upload",
     "uploading": "Uploading...",
     "loading": "Loading...",
     "update": "Update",
     "updating": "Updating..."
   },
   "footer": {
-    "maker_message": "{{year}} Built by {{company}}",
-    "right_reserved_message": "All rights reserved",
-    "newsletter_subscription": "Subscribe to our news letter"
+    "about": "A React, Vite and TypeScript starter with sign-in, roles, permissions and an admin dashboard. Open source under the MIT license.",
+    "groups": {
+      "product": "App",
+      "source": "Source"
+    },
+    "links": {
+      "repository": "Repository",
+      "issues": "Report a bug",
+      "license": "License"
+    },
+    "copyright": "{{year}} {{company}}",
+    "newsletter_subscription": "Subscribe to the newsletter"
+  },
+  "errors": {
+    "go_home": "Go to the home page",
+    "not_found": {
+      "title": "Page not found",
+      "message": "Nothing lives at this address. It may have moved, or the link has a typo."
+    },
+    "forbidden": {
+      "title": "You can't open this page",
+      "message": "Your account doesn't have the permission this page needs. Ask an administrator if you think it should.",
+      "action": "Back to the dashboard"
+    },
+    "update": {
+      "code": "Update",
+      "title": "A new version is out",
+      "message": "The app was updated while this tab was open. Reload to get the new version.",
+      "action": "Reload"
+    },
+    "generic": {
+      "code": "Error",
+      "title": "Something broke",
+      "message": "The page hit an error we didn't expect. Reloading usually fixes it."
+    }
+  },
+  "dashboardHome": {
+    "greeting": "Hello, {{name}}",
+    "role_line_one": "You're signed in as {{role}} with {{count}} permission.",
+    "role_line_other": "You're signed in as {{role}} with {{count}} permissions.",
+    "shortcuts": "Go to"
   },
   "dashboards": {
+    "teams": "Teams",
+    "add_team": "Add team",
     "navMain": {
       "title": "Platform",
       "dashboard": {
@@ -321,11 +434,11 @@
       },
       "settings": {
         "title": "Settings",
-        "system_settings": "System Settings",
-        "my_account": "My Account"
+        "system_settings": "System settings",
+        "my_account": "My account"
       },
       "role_permissions": {
-        "title": "Roles & Permissions",
+        "title": "Roles and permissions",
         "roles": "Roles",
         "permissions": "Permissions"
       },
@@ -333,7 +446,7 @@
         "title": "Newsletter",
         "campaigns": "Campaigns",
         "subscribers": "Subscribers",
-        "visitors": "Visitor Analytics"
+        "visitors": "Visitor analytics"
       },
       "content": {
         "title": "Content",
@@ -344,81 +457,82 @@
     "subMain": {
       "title": "Departments",
       "action": {
-        "view": "View ",
-        "save": "Save ",
-        "delete": "Delete "
+        "view": "View project",
+        "share": "Share project",
+        "save": "Save project",
+        "delete": "Delete project"
       },
       "multimedia": "Multimedia",
       "software": "Software",
-      "design": "Graphics Design"
+      "design": "Graphic design"
     }
   },
   "notifications": {
     "title": "Notifications",
     "aria_label": "Open notifications",
-    "mark_all_read": "Mark all read",
-    "empty": "No notifications yet",
-    "welcome_title": "Welcome, {{firstName}}!",
-    "welcome_message": "Your account is verified and ready to use.",
+    "mark_all_read": "Mark all as read",
+    "empty": "Nothing new",
+    "welcome_title": "Welcome, {{firstName}}",
+    "welcome_message": "Your email is verified, so your account is ready.",
     "campaign_sent_title": "Campaign sent",
-    "campaign_sent_message": "\"{{subject}}\" was delivered to your subscribers.",
+    "campaign_sent_message": "\"{{subject}}\" went out to your subscribers.",
     "campaign_failed_title": "Campaign failed",
-    "campaign_failed_message": "\"{{subject}}\" could not be sent. Check the campaign and try again."
+    "campaign_failed_message": "\"{{subject}}\" wasn't sent. Check the campaign and try again."
   },
   "validation": {
-    "required": "This field is required",
+    "required": "Required",
     "email": "Enter a valid email address",
-    "password_min": "Password must be at least {{count}} characters"
+    "password_min": "At least {{count}} characters"
   },
   "upload": {
-    "hint": "Click to upload or drag and drop",
-    "image_hint": "SVG, PNG or JPG · max {{size}}",
-    "uploading_percent": "Uploading · {{percent}}%",
+    "hint": "Click to upload or drag a file here",
+    "image_hint": "SVG, PNG or JPG, up to {{size}}",
+    "uploading_percent": "Uploading, {{percent}}%",
     "failed": "Upload failed",
-    "too_large": "File is larger than {{size}}",
-    "invalid_type": "Unsupported file type",
+    "too_large": "The file is larger than {{size}}",
+    "invalid_type": "This file type isn't supported",
     "remove": "Remove file",
     "cancel": "Cancel upload",
-    "retry": "Retry upload"
+    "retry": "Try again"
   },
   "blog": {
     "title": "Blog",
-    "subtitle": "Latest articles and updates.",
-    "empty": "No posts published yet."
+    "subtitle": "Articles and release notes.",
+    "empty": "No posts yet."
   },
   "content": {
     "title": "Content",
-    "subtitle": "Posts published to the public site and indexed by search engines.",
+    "subtitle": "Posts on the public site. Published posts can be indexed by search engines.",
     "new_post": "New post",
     "edit_post": "Edit post",
-    "editor_hint": "Body HTML is sanitized on save.",
+    "editor_hint": "The HTML body is sanitized when you save.",
     "excerpt": "Excerpt",
     "body": "Body (HTML)",
     "save_draft": "Save draft",
     "publish": "Publish",
-    "seo_panel": "Search appearance",
-    "seo_hint": "How this page looks in results. Empty fields fall back to the title and excerpt.",
+    "seo_panel": "Search preview",
+    "seo_hint": "How this post shows up in search results. Empty fields fall back to the title and excerpt.",
     "meta_title": "Meta title",
     "meta_description": "Meta description",
     "canonical": "Canonical URL",
-    "canonical_hint": "Leave empty unless this duplicates another page",
+    "canonical_hint": "Leave empty unless this post duplicates another page",
     "noindex": "noindex",
-    "noindex_label": "Exclude from search engines (noindex)",
+    "noindex_label": "Hide from search engines (noindex)",
     "untitled": "Untitled",
     "no_description": "No description yet",
-    "slug_hint": "Generated from the title when empty",
-    "search_placeholder": "Search posts…",
+    "slug_hint": "Made from the title if you leave it empty",
+    "search_placeholder": "Search posts...",
     "columns": {
       "title": "Title",
       "slug": "Slug",
       "status": "Status",
-      "locale": "Locale",
+      "locale": "Language",
       "published": "Published"
     }
   },
   "redirects": {
     "title": "Redirects",
-    "subtitle": "301s so renamed URLs keep the ranking they earned. Slug changes add these automatically.",
+    "subtitle": "Permanent (301) redirects from old URLs to new ones, so links and search rankings keep working. Changing a post's slug adds one for you.",
     "from": "From path",
     "to": "To path",
     "hits": "Hits",

@@ -1,3 +1,15 @@
+import { useTranslation } from "react-i18next"
+import {
+  Form,
+  Link,
+  redirect,
+  useActionData,
+  useNavigation,
+  useSearchParams,
+  type ActionFunctionArgs,
+} from "react-router"
+
+import { AuthShell } from "@/components/auth-shell"
 import { Button } from "@/components/ui/button"
 import {
   Card,
@@ -13,18 +25,9 @@ import {
   FieldLabel,
 } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
-import { cn } from "@/lib/utils"
+import i18n from "@/config/i18n"
 import { ROUTES } from "@/routes/routeConstants"
 import { resetPassword } from "@/services/auth"
-import {
-  Form,
-  Link,
-  redirect,
-  useActionData,
-  useNavigation,
-  useSearchParams,
-  type ActionFunctionArgs,
-} from "react-router"
 
 export async function action({ request }: ActionFunctionArgs) {
   const formData = await request.formData()
@@ -33,18 +36,19 @@ export async function action({ request }: ActionFunctionArgs) {
   const confirmPassword = formData.get("confirmPassword") as string
 
   if (password !== confirmPassword) {
-    return { error: "Passwords do not match." }
+    return { error: i18n.t("auth.passwords_no_match") }
   }
 
   try {
     await resetPassword(token, password)
     return redirect(ROUTES.LOGIN)
   } catch {
-    return { error: "Invalid or expired reset link. Request a new one." }
+    return { error: i18n.t("auth.reset.expired") }
   }
 }
 
 const ResetPasswordPage = () => {
+  const { t } = useTranslation()
   const actionData = useActionData<typeof action>()
   const navigation = useNavigation()
   const [searchParams] = useSearchParams()
@@ -54,91 +58,78 @@ const ResetPasswordPage = () => {
 
   if (!token) {
     return (
-      <div className="flex min-h-svh w-full items-center justify-center p-6 md:p-10">
-        <div className="w-full max-w-sm">
-          <div className={cn("flex flex-col gap-6")}>
-            <Card>
-              <CardHeader>
-                <CardTitle>Invalid reset link</CardTitle>
-                <CardDescription>
-                  This link is invalid or has expired. Please request a new
-                  password reset.
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <Link to={ROUTES.FORGOT_PASSWORD}>
-                  <Button className="w-full">Request new link</Button>
-                </Link>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-      </div>
+      <AuthShell>
+        <Card>
+          <CardHeader>
+            <CardTitle>{t("auth.reset.invalid_title")}</CardTitle>
+            <CardDescription>{t("auth.reset.invalid_message")}</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Button asChild className="w-full">
+              <Link to={ROUTES.FORGOT_PASSWORD}>
+                {t("auth.reset.request_new")}
+              </Link>
+            </Button>
+          </CardContent>
+        </Card>
+      </AuthShell>
     )
   }
 
   return (
-    <div className="flex min-h-svh w-full items-center justify-center p-6 md:p-10">
-      <div className="w-full max-w-sm">
-        <div className={cn("flex flex-col gap-6")}>
-          <Card>
-            <CardHeader>
-              <CardTitle>Set new password</CardTitle>
-              <CardDescription>Enter your new password below.</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <Form method="post">
-                <input type="hidden" name="token" value={token} />
-                <FieldGroup>
-                  <Field>
-                    <FieldLabel htmlFor="password">New Password</FieldLabel>
-                    <Input
-                      id="password"
-                      name="password"
-                      type="password"
-                      required
-                    />
-                    <FieldDescription>
-                      Must be at least 8 characters long.
-                    </FieldDescription>
-                  </Field>
-                  <Field>
-                    <FieldLabel htmlFor="confirmPassword">
-                      Confirm Password
-                    </FieldLabel>
-                    <Input
-                      id="confirmPassword"
-                      name="confirmPassword"
-                      type="password"
-                      required
-                    />
-                  </Field>
-                  {actionData?.error && (
-                    <p className="text-sm text-destructive">
-                      {actionData.error}
-                    </p>
-                  )}
-                  <Field>
-                    <Button type="submit" disabled={isSubmitting}>
-                      {isSubmitting ? "Saving..." : "Reset password"}
-                    </Button>
-                    <FieldDescription className="text-center">
-                      Remember your password?{" "}
-                      <Link
-                        to={ROUTES.LOGIN}
-                        className="underline underline-offset-4"
-                      >
-                        Log In
-                      </Link>
-                    </FieldDescription>
-                  </Field>
-                </FieldGroup>
-              </Form>
-            </CardContent>
-          </Card>
-        </div>
-      </div>
-    </div>
+    <AuthShell>
+      <Card>
+        <CardHeader>
+          <CardTitle>{t("auth.reset.title")}</CardTitle>
+          <CardDescription>{t("auth.reset.description")}</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <Form method="post">
+            <input type="hidden" name="token" value={token} />
+            <FieldGroup>
+              <Field>
+                <FieldLabel htmlFor="password">
+                  {t("password.new_password")}
+                </FieldLabel>
+                <Input
+                  id="password"
+                  name="password"
+                  type="password"
+                  autoComplete="new-password"
+                  required
+                />
+                <FieldDescription>
+                  {t("validation.password_min", { count: 8 })}
+                </FieldDescription>
+              </Field>
+              <Field>
+                <FieldLabel htmlFor="confirmPassword">
+                  {t("auth.confirm_password")}
+                </FieldLabel>
+                <Input
+                  id="confirmPassword"
+                  name="confirmPassword"
+                  type="password"
+                  autoComplete="new-password"
+                  required
+                />
+              </Field>
+              {actionData?.error && (
+                <p className="text-sm text-destructive">{actionData.error}</p>
+              )}
+              <Field>
+                <Button type="submit" disabled={isSubmitting}>
+                  {isSubmitting ? t("actions.saving") : t("auth.reset.submit")}
+                </Button>
+              </Field>
+            </FieldGroup>
+          </Form>
+        </CardContent>
+      </Card>
+      <FieldDescription className="mt-6 text-center">
+        <Link to={ROUTES.LOGIN}>{t("auth.back_to_login")}</Link>
+      </FieldDescription>
+    </AuthShell>
   )
 }
 

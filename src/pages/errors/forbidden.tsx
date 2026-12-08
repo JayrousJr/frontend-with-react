@@ -1,20 +1,23 @@
 import { Link } from "react-router"
+import { useTranslation } from "react-i18next"
+
+import { StatusPage } from "@/components/status-page"
+import { Button } from "@/components/ui/button"
 import { ROUTES } from "@/routes/routeConstants"
 
 const ForbiddenPage = () => {
+  const { t } = useTranslation()
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center gap-4">
-      <h1 className="text-4xl font-bold">403</h1>
-      <p className="text-muted-foreground">
-        You don&apos;t have permission to view this page.
-      </p>
-      <Link
-        to={ROUTES.DASHBOARD}
-        className="rounded-md bg-primary px-4 py-2 text-primary-foreground"
-      >
-        Go home
-      </Link>
-    </div>
+    <StatusPage
+      code="403"
+      title={t("errors.forbidden.title")}
+      message={t("errors.forbidden.message")}
+      action={
+        <Button asChild>
+          <Link to={ROUTES.DASHBOARD}>{t("errors.forbidden.action")}</Link>
+        </Button>
+      }
+    />
   )
 }
 

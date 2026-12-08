@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next"
 import { RouteSeo } from "@/components/seo"
 import { AppSidebar } from "@/components/app-sidebar"
 import LanguageSwitcher from "@/components/languageSwitcher"
@@ -34,11 +35,12 @@ const DashboardLayout = () => {
     return { href, label }
   })
   const { theme, setTheme } = useTheme()
+  const { t } = useTranslation()
   return (
     <div className="min-h-screen">
       <div
         className={cn(
-          "fixed top-0 right-0 left-0 z-50 h-1 bg-primary transition-all duration-300",
+          "fixed top-0 right-0 left-0 z-50 h-0.5 bg-signal transition-opacity duration-300",
           isLoading ? "opacity-100" : "opacity-0"
         )}
       />
@@ -88,7 +90,7 @@ const DashboardLayout = () => {
               >
                 <Sun className="h-[1.2rem] w-[1.2rem] scale-0 rotate-0 transition-all dark:scale-100 dark:-rotate-90" />
                 <Moon className="absolute h-[1.2rem] w-[1.2rem] scale-100 rotate-90 transition-all dark:scale-0 dark:rotate-0" />
-                <span className="sr-only">Toggle theme</span>
+                <span className="sr-only">{t("nav.toggle_theme")}</span>
               </Button>
             </div>
           </header>

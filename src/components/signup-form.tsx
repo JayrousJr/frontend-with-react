@@ -26,10 +26,10 @@ import {
 } from "@/lib/validations/auth"
 import { ROUTES } from "@/routes/routeConstants"
 import { cn } from "@/lib/utils"
-import { logo } from "@/lib/exports"
 import { API_URL } from "@/lib/api-url"
 import { toast } from "sonner"
 import { useTranslation } from "react-i18next"
+import { AuthSidePanel } from "@/components/auth-side-panel"
 
 export function SignupForm({ ...props }: React.ComponentProps<typeof Card>) {
   const [success, setSuccess] = useState(false)
@@ -87,7 +87,7 @@ export function SignupForm({ ...props }: React.ComponentProps<typeof Card>) {
           <form className="p-6 md:p-8" onSubmit={form.handleSubmit(onSubmit)}>
             <FieldGroup>
               <div className="flex flex-col items-center gap-2 text-center">
-                <h1 className="text-2xl font-bold">
+                <h1 className="text-2xl font-semibold">
                   {t("auth.signup_message")}
                 </h1>
                 <p className="text-sm text-balance text-muted-foreground">
@@ -169,15 +169,7 @@ export function SignupForm({ ...props }: React.ComponentProps<typeof Card>) {
               </FieldDescription>
             </FieldGroup>
           </form>
-          <div className="relative hidden bg-muted md:block">
-            <Link to={ROUTES.HOME}>
-              <img
-                src={logo}
-                alt="Image"
-                className="absolute inset-0 h-full w-full object-cover dark:brightness-[0.2] dark:grayscale"
-              />
-            </Link>
-          </div>
+          <AuthSidePanel />
         </CardContent>
       </Card>
       <FieldDescription className="px-6 text-center">

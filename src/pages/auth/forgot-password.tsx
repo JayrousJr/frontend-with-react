@@ -1,3 +1,13 @@
+import { useTranslation } from "react-i18next"
+import {
+  Form,
+  Link,
+  useActionData,
+  useNavigation,
+  type ActionFunctionArgs,
+} from "react-router"
+
+import { AuthShell } from "@/components/auth-shell"
 import { Button } from "@/components/ui/button"
 import {
   Card,
@@ -13,16 +23,9 @@ import {
   FieldLabel,
 } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
-import { cn } from "@/lib/utils"
+import i18n from "@/config/i18n"
 import { ROUTES } from "@/routes/routeConstants"
 import { requestPasswordReset } from "@/services/auth"
-import {
-  Form,
-  Link,
-  useActionData,
-  useNavigation,
-  type ActionFunctionArgs,
-} from "react-router"
 
 export async function action({ request }: ActionFunctionArgs) {
   const formData = await request.formData()
@@ -32,46 +35,41 @@ export async function action({ request }: ActionFunctionArgs) {
     await requestPasswordReset(email)
     return { success: true }
   } catch {
-    return { success: false, error: "Could not send reset email. Try again." }
+    return { success: false, error: i18n.t("auth.forgot.error") }
   }
 }
 
 const ForgotPasswordPage = () => {
+  const { t } = useTranslation()
   const actionData = useActionData<typeof action>()
   const navigation = useNavigation()
   const isSubmitting = navigation.state === "submitting"
 
-  if (actionData?.success) {
-    return (
-      <div className="flex min-h-svh w-full justify-center p-6 md:p-10">
-        <div className="w-full max-w-sm">
-          <div>Check your email for a password reset link.</div>
-        </div>
-      </div>
-    )
-  }
-
   return (
-    <div className="flex min-h-svh w-full items-center justify-center p-6 md:p-10">
-      <div className="w-full max-w-sm">
-        <div className={cn("flex flex-col gap-6")}>
-          <Card>
+    <AuthShell>
+      <Card>
+        {actionData?.success ? (
+          <CardHeader>
+            <CardTitle>{t("auth.email_verification_title")}</CardTitle>
+            <CardDescription>{t("auth.forgot.sent")}</CardDescription>
+          </CardHeader>
+        ) : (
+          <>
             <CardHeader>
-              <CardTitle>Forgot Password</CardTitle>
-              <CardDescription>
-                Enter your email email below to reset password.
-              </CardDescription>
+              <CardTitle>{t("auth.forgot.title")}</CardTitle>
+              <CardDescription>{t("auth.forgot.description")}</CardDescription>
             </CardHeader>
             <CardContent>
               <Form method="post">
                 <FieldGroup>
                   <Field>
-                    <FieldLabel htmlFor="email">Email</FieldLabel>
+                    <FieldLabel htmlFor="email">{t("auth.email")}</FieldLabel>
                     <Input
                       id="email"
                       name="email"
                       type="email"
-                      placeholder="user@example.com"
+                      placeholder="you@example.com"
+                      autoComplete="email"
                       required
                     />
                     {actionData?.error && (
@@ -82,25 +80,21 @@ const ForgotPasswordPage = () => {
                   </Field>
                   <Field>
                     <Button type="submit" disabled={isSubmitting}>
-                      {isSubmitting ? "Sending..." : "Send reset link"}
+                      {isSubmitting
+                        ? t("actions.sending")
+                        : t("auth.forgot.submit")}
                     </Button>
-                    <FieldDescription className="text-center">
-                      Not sure what to do?{" "}
-                      <Link
-                        to={ROUTES.LOGIN}
-                        className="underline underline-offset-4"
-                      >
-                        Log In
-                      </Link>
-                    </FieldDescription>
                   </Field>
                 </FieldGroup>
               </Form>
             </CardContent>
-          </Card>
-        </div>
-      </div>
-    </div>
+          </>
+        )}
+      </Card>
+      <FieldDescription className="mt-6 text-center">
+        <Link to={ROUTES.LOGIN}>{t("auth.back_to_login")}</Link>
+      </FieldDescription>
+    </AuthShell>
   )
 }
 
