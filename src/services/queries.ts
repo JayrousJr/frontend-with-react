@@ -27,23 +27,8 @@ query MySessions {
   }
 }`
 
-export const MY_NEWSLETTER_SUBSCRIPTION = `
-query MyNewsletterSubscription {
-  myNewsletterSubscription {
-    uniqueId
-    isActive
-    createdAt
-    updatedAt
-    userUniqueId
-  }
-}`
-
 export const MY_PROFILE = `
 query MyProfile {
-  myNewsletterSubscription {
-    uniqueId
-    userUniqueId
-  }
   me {
     uniqueId
     isActive
@@ -79,10 +64,6 @@ query MyProfile {
 
 export const MY_PROFILE_PARTIAL = `
 query MyProfilePartial {
-  myNewsletterSubscription {
-    uniqueId
-    userUniqueId
-  }
   me {
     uniqueId
     isActive
@@ -99,24 +80,6 @@ query MyProfilePartial {
       uniqueId
       size
       uri
-    }
-  }
-}`
-
-export const VISITOR_STATS = `
-query GetVisitorStats($pagination: PaginationInput, $filter: VisitorStatFilterInput) {
-  getVisitorStats(pagination: $pagination, filter: $filter) {
-    total
-    page
-    limit
-    totalPages
-    hasNextPage
-    hasPrevPage
-    data {
-      date
-      path
-      viewCount
-      uniqueVisitorCount
     }
   }
 }`
@@ -190,27 +153,6 @@ query GetRoles($pagination: PaginationInput, $filter: RoleFilterInput, $orderBy:
   }
 }`
 
-export const GET_PAGE_VIEWS = `
-query GetPageViews($pagination: PaginationInput, $filter: PageViewFilterInput) {
-  getPageViews(pagination: $pagination, filter: $filter) {
-    data {
-      path
-      referrer
-      userAgent
-      country
-      sessionId
-      userUniqueId
-      createdAt
-    }
-    total
-    page
-    limit
-    totalPages
-    hasNextPage
-    hasPrevPage
-  }
-}`
-
 export const GET_FILES = `
 query GetFiles($pagination: PaginationInput, $filter: FileFilterInput, $orderBy: FileOrderInput) {
   getFiles(pagination: $pagination, filter: $filter, orderBy: $orderBy) {
@@ -235,89 +177,6 @@ query GetFile($uniqueId: String!) {
     mimeType
     size
     uri
-  }
-}`
-
-export const GET_CAMPAIGNS = `
-query GetCampaigns($pagination: PaginationInput, $filter: CampaignFilterInput, $orderBy: CampaignOrderInput) {
-  getCampaigns(pagination: $pagination, filter: $filter, orderBy: $orderBy) {
-    data {
-      uniqueId
-      isActive
-      createdAt
-      updatedAt
-      subject
-      bodyHtml
-      bodyText
-      status
-      scheduledAt
-      sentAt
-      recipientCount
-    }
-    total
-    page
-    limit
-    totalPages
-    hasNextPage
-    hasPrevPage
-  }
-}`
-
-export const GET_CAMPAIGN = `
-query GetCampaign($uniqueId: String!) {
-  getCampaign(uniqueId: $uniqueId) {
-    uniqueId
-    isActive
-    createdAt
-    updatedAt
-    subject
-    bodyHtml
-    bodyText
-    status
-    scheduledAt
-    sentAt
-    recipientCount
-  }
-}`
-
-export const GET_CAMPAIGN_RECIPIENTS = `
-query GetCampaignRecipients($campaignUniqueId: String!, $pagination: PaginationInput, $filter: CampaignRecipientFilterInput) {
-  getCampaignRecipients(campaignUniqueId: $campaignUniqueId, pagination: $pagination, filter: $filter) {
-    data {
-      uniqueId
-      status
-      sentAt
-      error
-      subscriberEmail
-      subscriberFirstName
-      subscriberLastName
-    }
-    total
-    page
-    limit
-    totalPages
-    hasNextPage
-    hasPrevPage
-  }
-}`
-
-export const GET_NEWSLETTER_SUBSCRIBERS = `
-query GetNewsletterSubscribers($pagination: PaginationInput, $filter: NewsletterSubscriberFilterInput) {
-  getNewsletterSubscribers(pagination: $pagination, filter: $filter) {
-    data {
-      uniqueId
-      isActive
-      createdAt
-      email
-      firstName
-      lastName
-    }
-    total
-    page
-    limit
-    totalPages
-    hasNextPage
-    hasPrevPage
   }
 }`
 
@@ -359,80 +218,5 @@ query GetMyNotifications($pagination: PaginationInput, $filter: NotificationFilt
     hasNextPage
     hasPrevPage
     unreadCount
-  }
-}`
-
-//  Content (SEO / blog)
-
-const POST_FIELDS = `
-  uniqueId
-  slug
-  title
-  excerpt
-  bodyHtml
-  status
-  locale
-  translationKey
-  publishedAt
-  metaTitle
-  metaDescription
-  canonicalUrl
-  noIndex
-  coverImage
-  createdAt
-  updatedAt
-`
-
-export const GET_PUBLISHED_POSTS = `
-query GetPublishedPosts($locale: String, $pagination: PaginationInput) {
-  getPublishedPosts(locale: $locale, pagination: $pagination) {
-    data { ${POST_FIELDS} }
-    total
-    page
-    limit
-    totalPages
-    hasNextPage
-    hasPrevPage
-  }
-}`
-
-export const GET_POST_BY_SLUG = `
-query GetPostBySlug($slug: String!, $locale: String) {
-  getPostBySlug(slug: $slug, locale: $locale) { ${POST_FIELDS} }
-}`
-
-export const GET_POSTS = `
-query GetPosts($filter: PostFilterInput, $pagination: PaginationInput) {
-  getPosts(filter: $filter, pagination: $pagination) {
-    data { ${POST_FIELDS} }
-    total
-    page
-    limit
-    totalPages
-    hasNextPage
-    hasPrevPage
-  }
-}`
-
-export const GET_POST = `
-query GetPost($uniqueId: String!) {
-  getPost(uniqueId: $uniqueId) { ${POST_FIELDS} }
-}`
-
-export const RESOLVE_REDIRECT = `
-query ResolveRedirect($path: String!) {
-  resolveRedirect(path: $path) { toPath statusCode }
-}`
-
-export const GET_REDIRECTS = `
-query GetRedirects($pagination: PaginationInput) {
-  getRedirects(pagination: $pagination) {
-    data { uniqueId fromPath toPath statusCode hitCount createdAt }
-    total
-    page
-    limit
-    totalPages
-    hasNextPage
-    hasPrevPage
   }
 }`

@@ -1,6 +1,6 @@
-# React Frontend Template
+# HRMS frontend
 
-A React 19, Vite and TypeScript starter with sign-in, roles, permissions and an admin dashboard. It is the frontend half of the [NestJS GraphQL backend template](../backend/nestjs-graphql-template); clone both and run them side by side.
+The React 19, Vite and TypeScript client for the HRMS. It talks to the Rust backend in `../backend` over GraphQL, with REST only for sign-in cookies and files.
 
 ## Stack
 
@@ -38,9 +38,7 @@ The app needs the backend template running (its README covers setup). Point the 
 | `VITE_API_URL`       | REST base URL, used for auth and file upload/download                                                  |
 | `VITE_GRAPHQL_URL`   | GraphQL gateway endpoint                                                                               |
 | `VITE_AUTH_STRATEGY` | `"jwt"` or `"session"`. Decides how the session is restored and how requests send credentials          |
-| `VITE_APP_NAME`      | Name shown in the header, footer and page titles                                                       |
 | `VITE_SENTRY_DSN`    | Optional. Turns on Sentry error reporting. The SDK is loaded lazily, so leaving it empty costs nothing |
-| `VITE_SITE_URL`      | The site's public origin. Required in production for canonical and Open Graph URLs (see SEO)           |
 
 ## Scripts
 
@@ -54,7 +52,6 @@ The app needs the backend template running (its README covers setup). Point the 
 | `pnpm test`       | Run the Vitest suite once                      |
 | `pnpm test:watch` | Run Vitest in watch mode                       |
 | `pnpm preview`    | Serve the production build locally             |
-| `pnpm prerender`  | Render public routes to static HTML (see SEO)  |
 
 ## Routing
 
@@ -116,7 +113,7 @@ The admin role skips every permission check, exactly like the backend's `Permiss
 - `"session"`: `GET /auth/me`, sending cookies.
 - `"jwt"`: `POST /auth/refresh`. The browser sends the HttpOnly refresh-token cookie the backend set at sign-in.
 
-In jwt mode the access token lives in memory only (`src/services/api.ts`), and the refresh token is an `HttpOnly; SameSite=Strict` cookie. JavaScript can read neither, so a script injected through XSS can't steal a long-lived credential. After a reload there is no token in memory, and `AuthProvider` swaps the cookie for a new access token. HTML written by users still has to be sanitized before rendering; `campaign-details.tsx` and `blog-post.tsx` run it through `DOMPurify.sanitize`.
+In jwt mode the access token lives in memory only (`src/services/api.ts`), and the refresh token is an `HttpOnly; SameSite=Strict` cookie. JavaScript can read neither, so a script injected through XSS can't steal a long-lived credential. After a reload there is no token in memory, and `AuthProvider` swaps the cookie for a new access token.
 
 `useAuth()` returns `{ isLoading, isAuthenticated, user, login, logout, refreshUser }`.
 
@@ -130,7 +127,7 @@ In jwt mode the access token lives in memory only (`src/services/api.ts`), and t
 
 GraphQL requests go through `gql()` in `src/services/api.ts`. It adds the auth and `x-lang` headers, and it throws `GraphQLRequestError` when the server answers `200` but the body has an `errors` array. REST calls (auth, file upload and download) use the `api` axios instance, which shares the same request interceptor.
 
-GraphQL documents are kept in `src/services/queries.ts` and `src/services/mutations.ts`. Each domain has a service file (`users.ts`, `campaigns.ts` and so on) with typed functions around `gql()`. Add new domains the same way instead of calling `gql` from components or loaders.
+GraphQL documents are kept in `src/services/queries.ts` and `src/services/mutations.ts`. Each domain has a service file (`users.ts`, `settings.ts` and so on) with typed functions around `gql()`. Add new domains the same way instead of calling `gql` from components or loaders.
 
 ## Forms
 
@@ -182,42 +179,11 @@ The 403, 404, crash and "new version" screens share `src/components/status-page.
 
 All visible text, including aria-labels and error messages from route actions, goes through i18next. Outside components, use `i18n.t`. Keep `src/config/locales/en/translation.json` and `sw/translation.json` on the same keys.
 
-## SEO
+## Settings
 
-Public pages are set up for search engines. Everything behind sign-in is excluded.
+The system name, default language, timezone, currency, date format and sign-in rules come from the backend's settings, not from `.env`. `SettingsProvider` (`src/context/settings-context.tsx`) loads them with `getPublicSettings` before sign-in, and the date and currency helpers in `src/lib/format.ts` follow them. Administrators change them at `/system-settings`; users without `settings.manage` see the page read-only.
 
-### Metadata per route
-
-SEO settings sit on the route, next to its loader and guards:
-
-```tsx
-{
-  path: ROUTES.BLOG,
-  loader: async () => ({ posts: await fetchPublishedPosts() }),
-  handle: { seo: { title: "Blog", description: "Latest articles." } },
-}
-```
-
-`handle.seo` is either a plain object or a function of the loader data. The `/blog/:slug` route uses a function to build the title, canonical URL, OG image and Article JSON-LD from the post. `RouteSeo` is rendered once per layout and merges the `seo` handles of all matched routes, with the deepest one winning, so a page can override its layout. The `/auth/*` and `ProtectedRoute` groups set `noindex` for everything under them, so no dashboard page ends up in search results.
-
-`Seo` writes the tags directly to `<head>` instead of rendering them as JSX. React 19 can hoist `<title>` and `<meta>` itself, but lazy routes suspend and remount, and that left old tags behind: one production build ended up with four `<title>` elements. Updating each tag in place by selector keeps exactly one of each.
-
-The tags it writes: title, description, canonical, robots, Open Graph and Twitter cards, `hreflang` alternates with `x-default`, and JSON-LD (`organizationJsonLd`, `websiteJsonLd`, `articleJsonLd` and `breadcrumbJsonLd` in `src/lib/seo.ts`).
-
-### Prerendering
-
-This is a client-rendered SPA, so every route starts as the same empty `index.html`. Googlebot runs JavaScript. The crawlers behind link previews on Facebook, X, LinkedIn, WhatsApp and Slack don't, so without prerendering every shared link shows the generic site tags. `pnpm prerender` opens the public routes in headless Chrome and saves the resulting HTML into `dist/`:
-
-```bash
-pnpm build
-PRERENDER_ROUTES=/,/blog,/blog/my-post pnpm prerender
-```
-
-The prerender server uses port 4173 (change it with `PRERENDER_PORT`). Route loaders call the API during rendering, and that origin is already in the backend's `CORS_ORIGINS`. Only public routes need prerendering, since signed-in pages are noindex anyway.
-
-`robots.txt` and `sitemap.xml` are generated by the backend from live content (see its README). `public/robots.txt` is a fallback, and `nginx.conf` has an optional block that serves both from the site's own domain.
-
-Set `VITE_SITE_URL` in production. Canonical and OG URLs must be absolute, and the fallback (the current page origin) gives the wrong value during prerendering.
+The sign-up link and page appear only when self-registration is on, and the Google button only when Google sign-in is on and the server has Google credentials.
 
 ## Live notifications
 

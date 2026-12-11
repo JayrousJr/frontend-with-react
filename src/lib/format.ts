@@ -1,56 +1,101 @@
 import i18n from "@/config/i18n"
+
 /**
- * Format a date to a readable string (e.g., "Jan 15, 2024")
+ * How dates and amounts are shown. SettingsProvider sets these from the
+ * organisation's settings; the values here apply until it does.
  */
-export function formatDate(date: string | Date | null | undefined): string {
-  if (!date) return "N/A"
-
-  const d = typeof date === "string" ? new Date(date) : date
-
-  if (isNaN(d.getTime())) return "Invalid Date"
-
-  return d.toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "short",
-    day: "numeric",
-  })
+export type DisplaySettings = {
+  timezone: string
+  currency: string
+  /** One of the backend's date formats: dd/MM/yyyy, MM/dd/yyyy, yyyy-MM-dd, dd MMM yyyy */
+  dateFormat: string
 }
 
-/**
- * Format a date to a long format (e.g., "January 15, 2024")
- */
+let display: DisplaySettings = {
+  timezone: "Africa/Dar_es_Salaam",
+  currency: "TZS",
+  dateFormat: "dd/MM/yyyy",
+}
+
+export function setDisplaySettings(next: DisplaySettings): void {
+  display = next
+}
+
+function toDate(date: string | Date | null | undefined): Date | null {
+  if (!date) return null
+  const d = typeof date === "string" ? new Date(date) : date
+  return isNaN(d.getTime()) ? null : d
+}
+
+function locale(): string {
+  return i18n.language || "en"
+}
+
+/** Year, month and day as seen in the organisation's timezone. */
+function dateParts(d: Date) {
+  const parts = new Intl.DateTimeFormat(locale(), {
+    timeZone: display.timezone,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(d)
+  const part = (type: Intl.DateTimeFormatPartTypes) =>
+    parts.find((p) => p.type === type)?.value ?? ""
+  const monthName = new Intl.DateTimeFormat(locale(), {
+    timeZone: display.timezone,
+    month: "short",
+  }).format(d)
+  return {
+    yyyy: part("year"),
+    MM: part("month"),
+    dd: part("day"),
+    MMM: monthName,
+  }
+}
+
+/** A date in the configured format and timezone, e.g. "15/01/2026". */
+export function formatDate(date: string | Date | null | undefined): string {
+  if (!date) return "N/A"
+  const d = toDate(date)
+  if (!d) return "Invalid Date"
+  const p = dateParts(d)
+  return display.dateFormat.replace(
+    /yyyy|MMM|MM|dd/g,
+    (token) => p[token as keyof typeof p]
+  )
+}
+
+/** A long date in the configured timezone, e.g. "15 January 2026". */
 export function formatDateLong(date: string | Date | null | undefined): string {
   if (!date) return "N/A"
-
-  const d = typeof date === "string" ? new Date(date) : date
-
-  if (isNaN(d.getTime())) return "Invalid Date"
-
-  return d.toLocaleDateString("en-US", {
+  const d = toDate(date)
+  if (!d) return "Invalid Date"
+  return d.toLocaleDateString(locale(), {
+    timeZone: display.timezone,
     year: "numeric",
     month: "long",
     day: "numeric",
   })
 }
 
-/**
- * Format a date with time (e.g., "Jan 15, 2024, 3:30 PM")
- */
+/** Time of day in the configured timezone, 24-hour, e.g. "15:30". */
+export function formatTime(date: string | Date | null | undefined): string {
+  if (!date) return "N/A"
+  const d = toDate(date)
+  if (!d) return "Invalid Time"
+  return d.toLocaleTimeString(locale(), {
+    timeZone: display.timezone,
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  })
+}
+
+/** Date and time, e.g. "15/01/2026 15:30". */
 export function formatDateTime(date: string | Date | null | undefined): string {
   if (!date) return "N/A"
-
-  const d = typeof date === "string" ? new Date(date) : date
-
-  if (isNaN(d.getTime())) return "Invalid Date"
-
-  return d.toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "short",
-    day: "numeric",
-    hour: "numeric",
-    minute: "2-digit",
-    hour12: true,
-  })
+  if (!toDate(date)) return "Invalid Date"
+  return `${formatDate(date)} ${formatTime(date)}`
 }
 
 /**
@@ -95,115 +140,51 @@ export function formatRelativeTime(
   }
 }
 
-/**
- * Format date to time only (e.g., "3:30 PM")
- */
-export function formatTime(date: string | Date | null | undefined): string {
-  if (!date) return "N/A"
-
-  const d = typeof date === "string" ? new Date(date) : date
-
-  if (isNaN(d.getTime())) return "Invalid Time"
-
-  return d.toLocaleTimeString("en-US", {
-    hour: "numeric",
-    minute: "2-digit",
-    hour12: true,
-  })
-}
-
 // CURRENCY FORMATTING
 
-/**
- * Format number as Tanzanian Shillings (TZS)
- */
+function toAmount(amount: number | string | null | undefined): number {
+  if (amount === null || amount === undefined) return 0
+  const n = typeof amount === "string" ? parseFloat(amount) : amount
+  return isNaN(n) ? 0 : n
+}
+
+/** An amount in the configured currency, e.g. "TSh 1,250,000". */
 export function formatCurrency(
   amount: number | string | null | undefined,
-  currency: "TZS" | "USD" | "EUR" = "TZS"
+  currency: string = display.currency
 ): string {
-  if (amount === null || amount === undefined) return "TZS 0"
-
-  const numAmount = typeof amount === "string" ? parseFloat(amount) : amount
-
-  if (isNaN(numAmount)) return "TZS 0"
-
-  const currencySymbols = {
-    TZS: "TZS",
-    USD: "$",
-    EUR: "€",
-  }
-
-  const formatted = numAmount.toLocaleString("en-US", {
-    minimumFractionDigits: 0,
+  return new Intl.NumberFormat(locale(), {
+    style: "currency",
+    currency,
     maximumFractionDigits: 2,
-  })
-
-  return `${currencySymbols[currency]} ${formatted}`
+  }).format(toAmount(amount))
 }
 
-/**
- * Format currency with full precision (always 2 decimal places)
- */
+/** Like formatCurrency, always with two decimal places. */
 export function formatCurrencyPrecise(
   amount: number | string | null | undefined,
-  currency: "TZS" | "USD" | "EUR" = "TZS"
+  currency: string = display.currency
 ): string {
-  if (amount === null || amount === undefined) return "TZS 0.00"
-
-  const numAmount = typeof amount === "string" ? parseFloat(amount) : amount
-
-  if (isNaN(numAmount)) return "TZS 0.00"
-
-  const currencySymbols = {
-    TZS: "TZS",
-    USD: "$",
-    EUR: "€",
-  }
-
-  const formatted = numAmount.toLocaleString("en-US", {
-    minimumFractionDigits: 0,
-    maximumFractionDigits: 0,
-  })
-
-  return `${currencySymbols[currency]} ${formatted}`
+  return new Intl.NumberFormat(locale(), {
+    style: "currency",
+    currency,
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(toAmount(amount))
 }
 
-/**
- * Format currency in compact form (e.g., "1.2K", "3.5M")
- */
+/** Short form for large amounts, e.g. "TSh 1.2M". */
 export function formatCurrencyCompact(
   amount: number | string | null | undefined,
-  currency: "TZS" | "USD" | "EUR" = "TZS"
+  currency: string = display.currency
 ): string {
-  if (amount === null || amount === undefined) return "TZS 0"
-
-  const numAmount = typeof amount === "string" ? parseFloat(amount) : amount
-
-  if (isNaN(numAmount)) return "TZS 0"
-
-  const currencySymbols = {
-    TZS: "TZS",
-    USD: "$",
-    EUR: "€",
-  }
-
-  const absAmount = Math.abs(numAmount)
-
-  let formatted: string
-  if (absAmount >= 1000000000) {
-    formatted = (numAmount / 1000000000).toFixed(1) + "B"
-  } else if (absAmount >= 1000000) {
-    formatted = (numAmount / 1000000).toFixed(1) + "M"
-  } else if (absAmount >= 1000) {
-    formatted = (numAmount / 1000).toFixed(1) + "K"
-  } else {
-    formatted = numAmount.toFixed(0)
-  }
-
-  return `${currencySymbols[currency]} ${formatted}`
+  return new Intl.NumberFormat(locale(), {
+    style: "currency",
+    currency,
+    notation: "compact",
+    maximumFractionDigits: 1,
+  }).format(toAmount(amount))
 }
-
-// NUMBER FORMATTING
 
 /**
  * Format number with thousand separators

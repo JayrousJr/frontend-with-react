@@ -3,8 +3,6 @@ import LoadingPage from "@/components/loading-page"
 import { useAuth } from "@/context/auth-context"
 import AuthLayout from "@/layouts/auth-layout"
 import DashboardLayout from "@/layouts/dashboard-layout"
-import LandingLayout from "@/layouts/landing-layout"
-import Home from "@/pages/guests/home"
 import { createBrowserRouter, Navigate } from "react-router"
 import { ROUTES, AUTH_ROUTES } from "./routeConstants"
 import ProtectedRoute from "./protected-route"
@@ -12,96 +10,30 @@ import PublicOnlyRoute from "./public-only-route"
 import PermissionRoute from "./permission-route"
 import RouterErrorBoundary from "./router-error-boundary"
 import { fetchUser, fetchUsers } from "@/services/users"
-import {
-  fetchCampaign,
-  fetchCampaigns,
-  type CampaignStatus,
-} from "@/services/campaigns"
-import { fetchPageViews, fetchVisitorStats } from "@/services/analytics"
-import { fetchNewsletterSubscribers } from "@/services/newsletter"
-import {
-  fetchPost,
-  fetchPostBySlug,
-  fetchPosts,
-  fetchPublishedPosts,
-  fetchRedirects,
-} from "@/services/content"
-import { articleJsonLd, organizationJsonLd, websiteJsonLd } from "@/lib/seo"
-import type { Post } from "@/services/content"
 import { PERMISSIONS } from "@/lib/permissions"
+import { fetchSettings } from "@/services/settings"
+import i18n from "@/config/i18n"
 
 async function lazyPage(importFn: () => Promise<{ default: ComponentType }>) {
   const mod = await importFn()
   return { Component: mod.default }
 }
 
-/** Root index: the landing page is visible to everyone, logged in or not. */
+/** The root sends people to their dashboard, or to sign in. */
 // eslint-disable-next-line react-refresh/only-export-components
 function RootIndex() {
-  const { isLoading } = useAuth()
+  const { isLoading, isAuthenticated } = useAuth()
   if (isLoading) return <LoadingPage />
-  return <Home />
+  return (
+    <Navigate to={isAuthenticated ? ROUTES.DASHBOARD : ROUTES.LOGIN} replace />
+  )
 }
 
 export const routes = createBrowserRouter([
-  /** Public routes */
   {
-    Component: LandingLayout,
+    index: true,
+    Component: RootIndex,
     errorElement: <RouterErrorBoundary />,
-    children: [
-      {
-        index: true,
-        Component: RootIndex,
-        handle: {
-          seo: {
-            title: undefined,
-            description:
-              "A production-ready React, Vite and TypeScript template with authentication, RBAC, dashboards and internationalization built in.",
-            jsonLd: [organizationJsonLd(), websiteJsonLd()],
-          },
-        },
-      },
-      {
-        path: ROUTES.BLOG,
-        loader: async () => ({ posts: await fetchPublishedPosts() }),
-        lazy: () => lazyPage(() => import("@/pages/guests/blog/blog-list")),
-        handle: {
-          seo: { title: "Blog", description: "Latest articles and updates." },
-        },
-      },
-      {
-        path: ROUTES.BLOG_POST,
-        loader: async ({ params }) => ({
-          post: await fetchPostBySlug(params.slug!),
-        }),
-        lazy: () => lazyPage(() => import("@/pages/guests/blog/blog-post")),
-        // Metadata comes from the post itself, so it is derived from loader data.
-        handle: {
-          seo: (data: unknown) => {
-            const post = (data as { post: Post } | undefined)?.post
-            if (!post) return {}
-            return {
-              title: post.metaTitle ?? post.title,
-              description: post.metaDescription ?? post.excerpt ?? undefined,
-              canonical: post.canonicalUrl ?? `/blog/${post.slug}`,
-              image: post.coverImage ?? undefined,
-              type: "article" as const,
-              noindex: post.noIndex,
-              publishedAt: post.publishedAt ?? undefined,
-              modifiedAt: post.updatedAt,
-              jsonLd: articleJsonLd({
-                title: post.title,
-                description: post.metaDescription ?? post.excerpt,
-                path: `/blog/${post.slug}`,
-                image: post.coverImage,
-                publishedAt: post.publishedAt,
-                modifiedAt: post.updatedAt,
-              }),
-            }
-          },
-        },
-      },
-    ],
   },
 
   /** OAuth landing — outside PublicOnlyRoute: it starts unauthenticated and
@@ -117,8 +49,6 @@ export const routes = createBrowserRouter([
     path: "auth",
     Component: PublicOnlyRoute,
     errorElement: <RouterErrorBoundary />,
-    // Sign-in flows must never appear in search results.
-    handle: { seo: { noindex: true } },
     children: [
       {
         Component: AuthLayout,
@@ -156,8 +86,6 @@ export const routes = createBrowserRouter([
   {
     Component: ProtectedRoute,
     errorElement: <RouterErrorBoundary />,
-    // Everything behind auth is noindex by default.
-    handle: { seo: { noindex: true } },
     children: [
       {
         Component: DashboardLayout,
@@ -226,156 +154,26 @@ export const routes = createBrowserRouter([
             ],
           },
 
-          /** Permission-gated: newsletter campaigns (backend requires campaigns.read) */
+          /** Permission-gated: system settings (backend requires settings.read) */
           {
             element: (
               <PermissionRoute
-                requiredPermissions={[PERMISSIONS.CAMPAIGNS.READ]}
+                requiredPermissions={[PERMISSIONS.SETTINGS.READ]}
               />
             ),
             children: [
               {
-                path: ROUTES.CAMPAIGNS,
-                loader: async ({ request }) => {
-                  const params = new URL(request.url).searchParams
-                  const page = Number(params.get("page") ?? "1")
-                  const limit = Number(params.get("limit") ?? "10")
-                  return {
-                    campaigns: await fetchCampaigns(
-                      { page, limit },
-                      {
-                        subject: params.get("q") || undefined,
-                        status:
-                          (params.get("status") as CampaignStatus) || undefined,
-                      }
-                    ),
-                  }
+                path: ROUTES.SYSTEM_SETTINGS,
+                handle: {
+                  title: () =>
+                    i18n.t("dashboards.navMain.settings.system_settings"),
                 },
+                loader: () => fetchSettings(),
                 lazy: () =>
                   lazyPage(
-                    () => import("@/pages/dashboard/campaigns/campaigns")
+                    () =>
+                      import("@/pages/dashboard/system-settings/system-settings")
                   ),
-              },
-              {
-                path: ROUTES.CAMPAIGN_DETAILS,
-                loader: async ({ params }) => {
-                  return { campaign: await fetchCampaign(params.uniqueId!) }
-                },
-                lazy: () =>
-                  lazyPage(
-                    () => import("@/pages/dashboard/campaigns/campaign-details")
-                  ),
-              },
-            ],
-          },
-
-          /** Permission-gated: newsletter subscriber list (backend requires newsletter.read) */
-          {
-            element: (
-              <PermissionRoute
-                requiredPermissions={[PERMISSIONS.NEWSLETTER.READ]}
-              />
-            ),
-            children: [
-              {
-                path: ROUTES.SUBSCRIBERS,
-                loader: async ({ request }) => {
-                  const params = new URL(request.url).searchParams
-                  const page = Number(params.get("page") ?? "1")
-                  const limit = Number(params.get("limit") ?? "10")
-                  const status = params.get("status")
-                  return {
-                    subscribers: await fetchNewsletterSubscribers(
-                      { page, limit },
-                      {
-                        email: params.get("q") || undefined,
-                        isActive: status ? status === "active" : undefined,
-                      }
-                    ),
-                  }
-                },
-                lazy: () =>
-                  lazyPage(
-                    () => import("@/pages/dashboard/subscribers/subscribers")
-                  ),
-              },
-            ],
-          },
-
-          /** Permission-gated: SEO content (backend requires content.read) */
-          {
-            element: (
-              <PermissionRoute
-                requiredPermissions={[PERMISSIONS.CONTENT.READ]}
-              />
-            ),
-            children: [
-              {
-                path: ROUTES.POSTS,
-                loader: async ({ request }) => {
-                  const params = new URL(request.url).searchParams
-                  return {
-                    posts: await fetchPosts(
-                      {
-                        page: Number(params.get("page") ?? "1"),
-                        limit: Number(params.get("limit") ?? "10"),
-                      },
-                      { search: params.get("q") || undefined }
-                    ),
-                  }
-                },
-                lazy: () =>
-                  lazyPage(() => import("@/pages/dashboard/content/posts")),
-              },
-              {
-                path: ROUTES.POST_NEW,
-                lazy: () =>
-                  lazyPage(
-                    () => import("@/pages/dashboard/content/post-editor")
-                  ),
-              },
-              {
-                path: ROUTES.POST_EDIT,
-                loader: async ({ params }) => ({
-                  post: await fetchPost(params.uniqueId!),
-                }),
-                lazy: () =>
-                  lazyPage(
-                    () => import("@/pages/dashboard/content/post-editor")
-                  ),
-              },
-              {
-                path: ROUTES.REDIRECTS,
-                loader: async () => ({ redirects: await fetchRedirects() }),
-                lazy: () =>
-                  lazyPage(() => import("@/pages/dashboard/content/redirects")),
-              },
-            ],
-          },
-
-          /** Permission-gated: visitor analytics (backend requires analytics.read) */
-          {
-            element: (
-              <PermissionRoute
-                requiredPermissions={[PERMISSIONS.ANALYTICS.READ]}
-              />
-            ),
-            children: [
-              {
-                path: ROUTES.VISITORS,
-                loader: async ({ request }) => {
-                  const params = new URL(request.url).searchParams
-                  const page = Number(params.get("page") ?? "1")
-                  const limit = Number(params.get("limit") ?? "10")
-                  const path = params.get("q") || undefined
-                  const [stats, pageViews] = await Promise.all([
-                    fetchVisitorStats({ page, limit }, { path }),
-                    fetchPageViews({ page, limit }, { path }),
-                  ])
-                  return { stats, pageViews }
-                },
-                lazy: () =>
-                  lazyPage(() => import("@/pages/dashboard/visitors/visitors")),
               },
             ],
           },

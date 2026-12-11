@@ -1,19 +1,23 @@
 import { Link } from "react-router"
 import { useTranslation } from "react-i18next"
 
-import { APP_NAME, logo } from "@/lib/exports"
+import { logo } from "@/lib/exports"
+import { useSettings } from "@/context/settings-context"
 import { ROUTES } from "@/routes/routeConstants"
 
 /** Right-hand panel of the login and sign-up cards (hidden on mobile). */
 export function AuthSidePanel() {
   const { t } = useTranslation()
-  const points = ["users", "content", "newsletter"] as const
+  const { settings } = useSettings()
+  const points = ["employees", "payroll", "leave"] as const
 
   return (
     <div className="relative hidden flex-col justify-between bg-primary p-8 text-primary-foreground md:flex">
       <Link to={ROUTES.HOME} className="flex items-center gap-2">
         <img src={logo} alt="" className="size-7" />
-        <span className="font-mono text-sm font-semibold">{APP_NAME}</span>
+        <span className="font-mono text-sm font-semibold">
+          {settings.appName}
+        </span>
       </Link>
       <div>
         <p className="mb-5 font-mono text-lg leading-snug font-medium">

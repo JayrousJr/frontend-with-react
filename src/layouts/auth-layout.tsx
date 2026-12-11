@@ -1,10 +1,10 @@
-import { RouteSeo } from "@/components/seo"
+import { RouteTitle } from "@/components/document-title"
 import { Outlet } from "react-router"
 
 const AuthLayout = () => {
   return (
     <div>
-      <RouteSeo />
+      <RouteTitle />
       <Outlet />
     </div>
   )

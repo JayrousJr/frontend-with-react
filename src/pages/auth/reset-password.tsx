@@ -28,6 +28,7 @@ import { Input } from "@/components/ui/input"
 import i18n from "@/config/i18n"
 import { ROUTES } from "@/routes/routeConstants"
 import { resetPassword } from "@/services/auth"
+import { useSettings } from "@/context/settings-context"
 
 export async function action({ request }: ActionFunctionArgs) {
   const formData = await request.formData()
@@ -49,6 +50,7 @@ export async function action({ request }: ActionFunctionArgs) {
 
 const ResetPasswordPage = () => {
   const { t } = useTranslation()
+  const { settings } = useSettings()
   const actionData = useActionData<typeof action>()
   const navigation = useNavigation()
   const [searchParams] = useSearchParams()
@@ -96,10 +98,13 @@ const ResetPasswordPage = () => {
                   name="password"
                   type="password"
                   autoComplete="new-password"
+                  minLength={settings.passwordMinLength}
                   required
                 />
                 <FieldDescription>
-                  {t("validation.password_min", { count: 8 })}
+                  {t("validation.password_min", {
+                    count: settings.passwordMinLength,
+                  })}
                 </FieldDescription>
               </Field>
               <Field>

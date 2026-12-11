@@ -20,9 +20,12 @@ const OauthCallback = () => {
   // Read the fragment once, synchronously, before anything can re-render.
   // Only the access token rides in the fragment — the refresh token arrived
   // as an HttpOnly cookie set by the backend during the redirect.
-  const [accessToken] = useState(() =>
-    new URLSearchParams(window.location.hash.slice(1)).get("accessToken")
+  const [fragment] = useState(
+    () => new URLSearchParams(window.location.hash.slice(1))
   )
+  const accessToken = fragment.get("accessToken")
+  // The backend refuses to create an account while self-registration is off.
+  const refused = fragment.get("error") === "registration_disabled"
   const [failed, setFailed] = useState(!accessToken)
   const handled = useRef(false)
 
@@ -43,7 +46,11 @@ const OauthCallback = () => {
       <StatusPage
         code="OAuth"
         title={t("auth.oauth_failed")}
-        message={t("auth.oauth_failed_message")}
+        message={
+          refused
+            ? t("auth.registration_closed.message")
+            : t("auth.oauth_failed_message")
+        }
         action={
           <Button asChild>
             <Link to={ROUTES.LOGIN}>{t("auth.back_to_login")}</Link>

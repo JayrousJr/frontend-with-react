@@ -1,16 +1,6 @@
 import { gql, api } from "./api"
-import {
-  MY_PROFILE,
-  MY_SESSIONS,
-  MY_NEWSLETTER_SUBSCRIPTION,
-  SUPPORTED_LOCALES,
-} from "./queries"
-import { CHANGE_PASSWORD, REVOKE_SESSION } from "./mutations"
-import {
-  SUBSCRIBE_TO_NEWSLETTER,
-  UNSUBSCRIBE_FROM_NEWSLETTER,
-  UPDATE_USER,
-} from "./mutations"
+import { MY_PROFILE, MY_SESSIONS, SUPPORTED_LOCALES } from "./queries"
+import { CHANGE_PASSWORD, REVOKE_SESSION, UPDATE_USER } from "./mutations"
 
 // -- Types --
 
@@ -48,11 +38,6 @@ export type Profile = {
   avatar: ProfileAvatar | null
 }
 
-export type NewsletterSubscription = {
-  uniqueId: string
-  userUniqueId: string
-}
-
 export type Session = {
   uniqueId: string
   userAgent: string
@@ -65,7 +50,6 @@ export type Session = {
 
 type MyProfileResponse = {
   me: Profile
-  myNewsletterSubscription: NewsletterSubscription | null
 }
 
 export async function fetchMyProfile(): Promise<MyProfileResponse> {
@@ -79,13 +63,6 @@ type MySessionsResponse = {
 export async function fetchMySessions(): Promise<Session[]> {
   const data = await gql<MySessionsResponse>(MY_SESSIONS)
   return data.mySessions
-}
-
-export async function fetchNewsletterSubscription(): Promise<NewsletterSubscription | null> {
-  const data = await gql<{
-    myNewsletterSubscription: NewsletterSubscription | null
-  }>(MY_NEWSLETTER_SUBSCRIPTION)
-  return data.myNewsletterSubscription
 }
 
 export async function fetchSupportedLocales(): Promise<string[]> {
@@ -103,10 +80,6 @@ type UpdateProfileInput = {
   preferredLocale?: string
   avatarUniqueId?: string
 }
-type Subscription = {
-  subscribeToNewsletter: { message: string }
-  unsubscribeFromNewsletter: { message: string }
-}
 export async function updateProfile(input: UpdateProfileInput): Promise<any> {
   return await gql(UPDATE_USER, { updateUserInput: input })
 }
@@ -120,14 +93,6 @@ export async function changePassword(
 
 export async function revokeSession(uniqueId: string): Promise<void> {
   await gql(REVOKE_SESSION, { uniqueId })
-}
-
-export async function subscribeToNewsletter(): Promise<Subscription> {
-  return await gql(SUBSCRIBE_TO_NEWSLETTER)
-}
-
-export async function unsubscribeFromNewsletter(): Promise<Subscription> {
-  return await gql(UNSUBSCRIBE_FROM_NEWSLETTER)
 }
 
 /** Matches the backend's MAX_FILE_SIZE (storage.constants.ts) so the client

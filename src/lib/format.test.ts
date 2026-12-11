@@ -7,12 +7,19 @@ import swTranslation from "@/config/locales/sw/translation.json"
 // under test is which key formatRelativeTime picks, not the translation text.
 vi.mock("@/config/i18n", () => ({
   default: {
+    language: "en",
     t: (key: string, opts?: { count?: number }) =>
       opts?.count !== undefined ? `${key}:${opts.count}` : key,
   },
 }))
 
-import { formatRelativeTime } from "./format"
+import {
+  formatCurrency,
+  formatDate,
+  formatDateTime,
+  formatRelativeTime,
+  setDisplaySettings,
+} from "./format"
 
 const NOW = new Date("2026-07-05T12:00:00Z")
 
@@ -97,5 +104,58 @@ describe("time translation keys", () => {
     for (const key of expectedKeys) {
       expect(time, `missing time.${key}`).toHaveProperty(key)
     }
+  })
+})
+
+describe("dates and amounts follow the display settings", () => {
+  // 21:30 UTC on 31 Dec is already 1 Jan in Dar es Salaam (UTC+3).
+  const lateUtc = "2026-12-31T21:30:00Z"
+
+  afterEach(() => {
+    setDisplaySettings({
+      timezone: "Africa/Dar_es_Salaam",
+      currency: "TZS",
+      dateFormat: "dd/MM/yyyy",
+    })
+  })
+
+  it("shows dates in the organisation's timezone and format", () => {
+    expect(formatDate(lateUtc)).toBe("01/01/2027")
+    expect(formatDateTime(lateUtc)).toBe("01/01/2027 00:30")
+
+    setDisplaySettings({
+      timezone: "UTC",
+      currency: "TZS",
+      dateFormat: "yyyy-MM-dd",
+    })
+    expect(formatDate(lateUtc)).toBe("2026-12-31")
+    expect(formatDateTime(lateUtc)).toBe("2026-12-31 21:30")
+  })
+
+  it("supports every backend date format", () => {
+    setDisplaySettings({
+      timezone: "UTC",
+      currency: "TZS",
+      dateFormat: "MM/dd/yyyy",
+    })
+    expect(formatDate("2026-03-09T12:00:00Z")).toBe("03/09/2026")
+    setDisplaySettings({
+      timezone: "UTC",
+      currency: "TZS",
+      dateFormat: "dd MMM yyyy",
+    })
+    expect(formatDate("2026-03-09T12:00:00Z")).toBe("09 Mar 2026")
+  })
+
+  it("uses the configured currency unless one is given", () => {
+    expect(formatCurrency(1250000)).toContain("1,250,000")
+    expect(formatCurrency(1250000)).toMatch(/TSh|TZS/)
+    setDisplaySettings({
+      timezone: "UTC",
+      currency: "USD",
+      dateFormat: "dd/MM/yyyy",
+    })
+    expect(formatCurrency(12.5)).toBe("$12.50")
+    expect(formatCurrency(12.5, "EUR")).toBe("€12.50")
   })
 })

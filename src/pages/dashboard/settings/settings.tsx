@@ -4,16 +4,9 @@ import ProfileTab from "./profile-tab"
 import PasswordTab from "./password-tab"
 import SessionsTab from "./sessions-tab"
 import RolePermissionsTab from "./role-permissions-tab"
-import NotificationsTab from "./notifications-tab"
 import { useTranslation } from "react-i18next"
 
-const TABS = [
-  "profile",
-  "password",
-  "notifications",
-  "sessions",
-  "role-permissions",
-] as const
+const TABS = ["profile", "password", "sessions", "role-permissions"] as const
 
 type Tab = (typeof TABS)[number]
 
@@ -43,9 +36,6 @@ const SettingsPage = () => {
         <TabsList variant="line">
           <TabsTrigger value="profile">{t("profile.my_profile")}</TabsTrigger>
           <TabsTrigger value="password">{t("profile.password")}</TabsTrigger>
-          <TabsTrigger value="notifications">
-            {t("profile.notification")}
-          </TabsTrigger>
           <TabsTrigger value="sessions">{t("profile.session")}</TabsTrigger>
           <TabsTrigger value="role-permissions">
             {t("profile.role")} & {t("profile.permission")}
@@ -57,9 +47,6 @@ const SettingsPage = () => {
         </TabsContent>
         <TabsContent value="password">
           <PasswordTab />
-        </TabsContent>
-        <TabsContent value="notifications">
-          <NotificationsTab />
         </TabsContent>
         <TabsContent value="sessions">
           <SessionsTab />

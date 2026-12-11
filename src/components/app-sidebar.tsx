@@ -3,9 +3,8 @@
 import * as React from "react"
 
 import { NavMain } from "@/components/nav-main"
-import { NavSubmain } from "@/components/nav-submain"
 import { NavUser } from "@/components/nav-user"
-import { TeamSwitcher } from "@/components/team-switcher"
+import { AppBrand } from "@/components/app-brand"
 import {
   Sidebar,
   SidebarContent,
@@ -18,11 +17,10 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   return (
     <Sidebar collapsible="icon" {...props}>
       <SidebarHeader>
-        <TeamSwitcher />
+        <AppBrand />
       </SidebarHeader>
       <SidebarContent>
         <NavMain />
-        <NavSubmain />
       </SidebarContent>
       <SidebarFooter>
         <NavUser />

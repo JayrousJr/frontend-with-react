@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next"
-import { RouteSeo } from "@/components/seo"
+import { RouteTitle } from "@/components/document-title"
 import { AppSidebar } from "@/components/app-sidebar"
 import LanguageSwitcher from "@/components/languageSwitcher"
 import NotificationBell from "@/components/notification-bell"
@@ -95,7 +95,7 @@ const DashboardLayout = () => {
             </div>
           </header>
           <div className="flex flex-1 flex-col gap-4 p-4 pt-0">
-            <RouteSeo />
+            <RouteTitle />
             <Outlet />
           </div>
         </SidebarInset>

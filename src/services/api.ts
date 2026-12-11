@@ -65,6 +65,11 @@ type GQLError = {
   message: string
   locations?: Array<{ line: number; column: number }>
   path?: string[]
+  extensions?: {
+    code?: string
+    /** Per-field validation messages, already translated. */
+    errors?: { field: string; messages: string[] }[]
+  }
 }
 
 type GQLResponse<TData> = {

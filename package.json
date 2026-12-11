@@ -1,5 +1,5 @@
 {
-  "name": "frontend-react-template",
+  "name": "hr-frontend",
   "private": true,
   "version": "1.0.0",
   "type": "module",
@@ -13,8 +13,7 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
-    "prepare": "husky",
-    "prerender": "node scripts/prerender.mjs"
+    "prepare": "husky"
   },
   "dependencies": {
     "@base-ui/react": "^1.8.0",
@@ -75,7 +74,6 @@
     "lint-staged": "^17.5.1",
     "prettier": "^3.9.9",
     "prettier-plugin-tailwindcss": "^0.8.1",
-    "puppeteer-core": "^25.12.0",
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.70.1",
     "vite": "^7.3.1",
