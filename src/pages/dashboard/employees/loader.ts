@@ -1,0 +1,152 @@
+import type { LoaderFunctionArgs } from "react-router"
+import { fetchAuditLogs, type AuditLog } from "@/services/organisation"
+import {
+  EMPLOYEE_SORTS,
+  EMPLOYEE_STATUSES,
+  EMPLOYMENT_TYPES,
+  fetchEmployee,
+  fetchEmployeeOptions,
+  fetchEmployees,
+  type EmployeeOptions,
+  type EmployeeRecord,
+  type EmployeeSort,
+  type EmployeeStatus,
+  type EmployeeSummary,
+  type EmploymentType,
+} from "@/services/employees"
+import type { Paginated } from "@/services/organisation"
+import {
+  fetchChangeRequests,
+  fetchDocumentTypes,
+  fetchDueLists,
+  fetchEmployeeRecords,
+  fetchImportColumns,
+  type ChangeRequest,
+  type ChangeRequestStatus,
+  type DocumentType,
+  type DueLists,
+  type EmployeeRecords,
+  type ImportColumns,
+} from "@/services/records"
+
+function oneOf<T extends string>(
+  values: readonly T[],
+  raw: string | null
+): T | undefined {
+  return values.includes(raw as T) ? (raw as T) : undefined
+}
+
+export type EmployeesData = {
+  employees: Paginated<EmployeeSummary>
+  options: EmployeeOptions
+}
+
+/**
+ * The list comes from the URL: q, status (ACTIVE unless "ALL" or another
+ * status is given), type, unit, sort, page and limit.
+ */
+export async function employeesLoader({
+  request,
+}: LoaderFunctionArgs): Promise<EmployeesData> {
+  const params = new URL(request.url).searchParams
+  const statusParam = params.get("status")
+  const status: EmployeeStatus | undefined =
+    statusParam === "ALL"
+      ? undefined
+      : (oneOf(EMPLOYEE_STATUSES, statusParam) ?? "ACTIVE")
+  const [employees, options] = await Promise.all([
+    fetchEmployees(
+      {
+        search: params.get("q") || undefined,
+        status,
+        employmentType: oneOf<EmploymentType>(
+          EMPLOYMENT_TYPES,
+          params.get("type")
+        ),
+        orgUnitUniqueId: params.get("unit") || undefined,
+        includeSubunits: true,
+      },
+      {
+        page: Number(params.get("page") ?? "1") || 1,
+        limit: Number(params.get("limit") ?? "20") || 20,
+      },
+      oneOf<EmployeeSort>(EMPLOYEE_SORTS, params.get("sort")) ?? "NAME"
+    ),
+    fetchEmployeeOptions(),
+  ])
+  return { employees, options }
+}
+
+export type EmployeeData = EmployeeRecord & {
+  options: EmployeeOptions
+  /** Null when the user may not read the audit log */
+  history: AuditLog[] | null
+  records: EmployeeRecords
+  documentTypes: DocumentType[]
+}
+
+export async function employeeLoader({
+  params,
+}: LoaderFunctionArgs): Promise<EmployeeData> {
+  const id = params.uniqueId!
+  const [record, options, history, records, documentTypes] = await Promise.all([
+    fetchEmployee(id),
+    fetchEmployeeOptions(),
+    fetchAuditLogs("Employee", id).catch(() => null),
+    fetchEmployeeRecords(id),
+    fetchDocumentTypes(),
+  ])
+  return { ...record, options, history, records, documentTypes }
+}
+
+export type EmployeeFormData = {
+  options: EmployeeOptions
+  /** Set when editing */
+  record: EmployeeRecord | null
+}
+
+export async function employeeFormLoader({
+  params,
+}: LoaderFunctionArgs): Promise<EmployeeFormData> {
+  const [options, record] = await Promise.all([
+    fetchEmployeeOptions(),
+    params.uniqueId ? fetchEmployee(params.uniqueId) : null,
+  ])
+  return { options, record }
+}
+
+export type ApprovalsData = {
+  status: ChangeRequestStatus
+  requests: Paginated<ChangeRequest>
+}
+
+const CHANGE_STATUSES: readonly ChangeRequestStatus[] = [
+  "PENDING",
+  "APPROVED",
+  "REJECTED",
+  "CANCELLED",
+]
+
+/** status (PENDING by default), page and limit come from the URL. */
+export async function approvalsLoader({
+  request,
+}: LoaderFunctionArgs): Promise<ApprovalsData> {
+  const params = new URL(request.url).searchParams
+  const status = oneOf(CHANGE_STATUSES, params.get("status")) ?? "PENDING"
+  const requests = await fetchChangeRequests(
+    { status },
+    {
+      page: Number(params.get("page") ?? "1") || 1,
+      limit: Number(params.get("limit") ?? "20") || 20,
+    }
+  )
+  return { status, requests }
+}
+
+export async function dueLoader(): Promise<DueLists> {
+  return fetchDueLists()
+}
+
+export async function importLoader(): Promise<ImportColumns> {
+  return fetchImportColumns()
+}

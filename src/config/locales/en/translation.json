@@ -204,7 +204,9 @@
     "uploading": "Uploading...",
     "loading": "Loading...",
     "update": "Update",
-    "updating": "Updating..."
+    "updating": "Updating...",
+    "close": "Close",
+    "edit": "Edit"
   },
   "errors": {
     "go_home": "Go to the home page",
@@ -253,6 +255,18 @@
         "title": "Roles and permissions",
         "roles": "Roles",
         "permissions": "Permissions"
+      },
+      "organisation": {
+        "title": "Organisation",
+        "structure": "Structure",
+        "positions": "Positions",
+        "cost_centres": "Cost centres",
+        "levels": "Levels"
+      },
+      "employees": {
+        "title": "Employees",
+        "list": "All employees",
+        "add": "Add employee"
       }
     }
   },
@@ -325,7 +339,361 @@
       "between": "Enter a number from {{min}} to {{max}}",
       "whole_number": "Enter a whole number",
       "too_long": "Use at most {{max}} characters",
-      "currency": "Use a three-letter currency code such as TZS"
+      "currency": "Use a three-letter currency code such as TZS",
+      "tin": "Enter the nine-digit TIN, such as 123-456-789"
+    },
+    "organisation": {
+      "title": "Organisation",
+      "description": "The employer's legal identity, as it appears on payslips and statutory returns.",
+      "legal_name": "Legal name",
+      "trading_name": "Trading name",
+      "registration_number": "Registration number",
+      "tin": "TIN",
+      "classification": "Type of organisation",
+      "jurisdiction": "Jurisdiction",
+      "phone": "Phone",
+      "email": "Email",
+      "postal_address": "Postal address",
+      "physical_address": "Physical address",
+      "classifications": {
+        "PRIVATE": "Private company",
+        "PUBLIC": "Public body",
+        "GOVERNMENT": "Government ministry or agency",
+        "NGO": "NGO",
+        "EDUCATION": "Education",
+        "HEALTHCARE": "Healthcare",
+        "OTHER": "Other"
+      },
+      "jurisdictions": {
+        "MAINLAND": "Mainland Tanzania",
+        "ZANZIBAR": "Zanzibar"
+      }
     }
+  },
+  "organisation": {
+    "title": "Organisation",
+    "subtitle": "Units, positions and cost centres, with their history.",
+    "tabs": {
+      "structure": "Structure",
+      "positions": "Positions",
+      "cost_centres": "Cost centres",
+      "levels": "Levels"
+    },
+    "open": "Open",
+    "closed": "Closed",
+    "all": "All",
+    "closes_on": "Closes {{date}}",
+    "close": "Close",
+    "reopen": "Reopen",
+    "yes": "Yes",
+    "no": "No",
+    "none": "None",
+    "none_top_level": "None (top level)",
+    "show_closed": "Show closed units",
+    "pick_unit": "Pick a unit in the tree to see its details and positions.",
+    "close_date_text": "The last day it exists. It stays in the records and in history.",
+    "empty": {
+      "title": "No units yet",
+      "text": "Start with the top of the organisation, such as the employing legal entity, then add the units under it."
+    },
+    "errors": {
+      "code": "Use up to 30 letters, digits or - _ / .",
+      "date": "Enter a date"
+    },
+    "fields": {
+      "code": "Code",
+      "name": "Name",
+      "title": "Title",
+      "description": "Description",
+      "level": "Level",
+      "level_number": "Level",
+      "parent": "Parent unit",
+      "unit": "Unit",
+      "cost_centre": "Cost centre",
+      "effective_from": "Starts on",
+      "effective_to": "Ends on",
+      "subunits": "Subunits",
+      "positions": "Positions",
+      "approved_headcount": "Approved headcount",
+      "headcount_short": "Headcount",
+      "reports_to": "Reports to",
+      "legal_entity": "Legal entity",
+      "active": "Active",
+      "filled": "Filled",
+      "vacant": "Vacant"
+    },
+    "unit": {
+      "add": "Add unit",
+      "add_top": "Add top-level unit",
+      "add_subunit": "Add subunit",
+      "edit": "Edit unit",
+      "dialog_text": "A unit's parent must be at the same level or higher.",
+      "close_title": "Close {{name}}",
+      "close_text": "Its subunits and positions must close by the same date.",
+      "delete_title": "Delete {{name}}?",
+      "delete_text": "Only for units added by mistake. A unit with subunits or positions cannot be deleted; close it instead to keep its history."
+    },
+    "position": {
+      "add": "Add position",
+      "edit": "Edit position",
+      "none": "No positions yet.",
+      "search": "Search by code or title…",
+      "total_one": "{{count}} position",
+      "total_other": "{{count}} positions",
+      "in_unit_text": "Positions directly in this unit, open and closed.",
+      "dialog_text": "Approved headcount is how many people the establishment allows in this position.",
+      "close_title": "Close {{name}}",
+      "close_text": "Positions that report to it must point elsewhere first.",
+      "delete_title": "Delete {{name}}?",
+      "delete_text": "Only for positions added by mistake. Close it instead to keep its history."
+    },
+    "cost_centre": {
+      "add": "Add cost centre",
+      "edit": "Edit cost centre",
+      "search": "Search by code or name…",
+      "used_by": "Used by",
+      "text": "Financial units that units, positions and their costs are charged to.",
+      "active_text": "Inactive cost centres cannot be given to new units or positions.",
+      "delete_title": "Delete {{name}}?",
+      "delete_text": "A cost centre in use cannot be deleted. Make it inactive instead."
+    },
+    "level": {
+      "add": "Add level",
+      "edit": "Edit level",
+      "units": "Units",
+      "text": "The levels of your hierarchy, from the top (1) down. Rename, add or remove them to match your organisation.",
+      "dialog_text": "Units at this level can sit under units at the same or a lower number.",
+      "legal_entity_text": "Units at this level employ staff in their own name, with their own TIN, NSSF and WCF registration.",
+      "active_text": "Inactive levels cannot be given to new units.",
+      "delete_title": "Delete {{name}}?",
+      "delete_text": "This removes the level. Units must use other levels first."
+    },
+    "history": {
+      "title": "History",
+      "empty": "No changes recorded.",
+      "system": "System",
+      "actions": {
+        "CREATE": "Created",
+        "UPDATE": "Changed",
+        "CLOSE": "Closed",
+        "REOPEN": "Reopened",
+        "DELETE": "Deleted",
+        "MOVE": "Moved",
+        "SEPARATE": "Separated",
+        "REHIRE": "Rehired"
+      },
+      "fields": {
+        "code": "Code",
+        "name": "Name",
+        "title": "Title",
+        "description": "Description",
+        "type": "Level",
+        "parent": "Parent unit",
+        "orgUnit": "Unit",
+        "reportsTo": "Reports to",
+        "costCentre": "Cost centre",
+        "approvedHeadcount": "Approved headcount",
+        "effectiveFrom": "Starts on",
+        "effectiveTo": "Ends on",
+        "isOpen": "Open",
+        "isActive": "Active",
+        "level": "Level",
+        "isLegalEntity": "Legal entity",
+        "unitCount": "Units",
+        "usageCount": "Used by"
+      }
+    }
+  },
+  "employees": {
+    "title": "Employees",
+    "subtitle": "Everyone employed, with their positions and employment history.",
+    "add": "Add employee",
+    "search": "Search by name, number, phone or email",
+    "edit_title": "Edit {{name}}",
+    "more": "More actions",
+    "current": "Current",
+    "age_one": "{{count}} year",
+    "age_other": "{{count}} years",
+    "delete_title": "Delete {{name}}?",
+    "delete_text": "Use this only for a record added by mistake. When someone leaves, record a separation instead, which keeps their history.",
+    "status": {
+      "ACTIVE": "Active",
+      "PENDING": "Starting soon",
+      "SEPARATED": "Separated"
+    },
+    "sort": {
+      "label": "Sort",
+      "NAME": "By name",
+      "EMPLOYEE_NUMBER": "By employee number",
+      "HIRE_DATE": "Newest hires first"
+    },
+    "tabs": {
+      "overview": "Overview",
+      "employment": "Employment",
+      "contacts": "Contacts",
+      "history": "History"
+    },
+    "sections": {
+      "personal": "Personal details",
+      "identification": "Identification",
+      "contact": "Contact details",
+      "employment": "Employment"
+    },
+    "fields": {
+      "employeeNumber": "Employee number",
+      "name": "Name",
+      "fullName": "Full name",
+      "position": "Position",
+      "orgUnit": "Unit",
+      "employmentType": "Employment type",
+      "hireDate": "Hire date",
+      "firstName": "First name",
+      "middleName": "Middle name",
+      "lastName": "Surname",
+      "preferredName": "Preferred name",
+      "dateOfBirth": "Date of birth",
+      "gender": "Gender",
+      "maritalStatus": "Marital status",
+      "nationality": "Nationality",
+      "nidaNumber": "NIDA number",
+      "tin": "TIN",
+      "passportNumber": "Passport number",
+      "heslbIndexNumber": "HESLB index number",
+      "pensionScheme": "Pension scheme",
+      "pensionNumber": "Pension membership number",
+      "phone": "Phone",
+      "workEmail": "Work email",
+      "personalEmail": "Personal email",
+      "postalAddress": "Postal address",
+      "residentialAddress": "Residential address",
+      "probationEndDate": "Probation ends",
+      "reason": "Reason",
+      "effectiveFrom": "From",
+      "effectiveTo": "To",
+      "note": "Note",
+      "lastDay": "Last day",
+      "endDate": "Last day",
+      "separationReason": "Separation reason",
+      "relationship": "Relationship",
+      "email": "Email",
+      "address": "Address",
+      "isNextOfKin": "Next of kin",
+      "isEmergencyContact": "Emergency contact",
+      "employer": "Employer",
+      "manager": "Reports to",
+      "retirementDate": "Retirement due",
+      "kind": "Type",
+      "actingPosition": "Acting position",
+      "contact": "Contact"
+    },
+    "values": {
+      "PERMANENT": "Permanent",
+      "FIXED_TERM": "Fixed term",
+      "SPECIFIC_TASK": "Specific task",
+      "PART_TIME": "Part time",
+      "SEASONAL": "Seasonal",
+      "CASUAL": "Casual",
+      "INTERNSHIP": "Internship",
+      "MALE": "Male",
+      "FEMALE": "Female",
+      "SINGLE": "Single",
+      "MARRIED": "Married",
+      "DIVORCED": "Divorced",
+      "WIDOWED": "Widowed",
+      "SEPARATED": "Separated",
+      "NSSF": "NSSF",
+      "PSSSF": "PSSSF",
+      "OTHER": "Other",
+      "RESIGNATION": "Resignation",
+      "END_OF_CONTRACT": "End of contract",
+      "RETIREMENT": "Retirement",
+      "TERMINATION": "Termination",
+      "DISMISSAL": "Dismissal",
+      "REDUNDANCY": "Redundancy",
+      "DEATH": "Death",
+      "APPOINTMENT": "Appointment",
+      "TRANSFER": "Transfer",
+      "PROMOTION": "Promotion",
+      "DEMOTION": "Demotion",
+      "REDESIGNATION": "Redesignation",
+      "ACTING": "Acting",
+      "SUBSTANTIVE": "Substantive",
+      "SPOUSE": "Spouse",
+      "PARENT": "Parent",
+      "CHILD": "Child",
+      "SIBLING": "Brother or sister",
+      "GUARDIAN": "Guardian",
+      "RELATIVE": "Other relative",
+      "FRIEND": "Friend"
+    },
+    "form": {
+      "subtitle": "The person's details and the position they are hired into.",
+      "number_auto": "Generated when saved",
+      "masked": "Identity numbers are partly hidden. You need permission to see or change them in full.",
+      "employment_text": "The position must be open on the hire date and, unless settings say otherwise, have a free place."
+    },
+    "errors": {
+      "nida": "Enter the 20-digit NIDA number, such as 19900101-12345-00001-12",
+      "pension_scheme": "Choose the scheme this number belongs to",
+      "phone_or_email": "Give a phone number or an email address"
+    },
+    "duplicates": {
+      "title": "Possible duplicate",
+      "text": "These employees have the same surname, first name and date of birth. Open them to check this is a different person before you continue.",
+      "blocking": "Another employee already has one of these identity numbers. Correct the number, or open the existing record instead.",
+      "match": "Matches on",
+      "confirm": "Save anyway",
+      "reasons": {
+        "SAME_NIDA_NUMBER": "NIDA number",
+        "SAME_TIN": "TIN",
+        "SAME_PASSPORT": "Passport",
+        "SAME_PENSION_NUMBER": "Pension number",
+        "SAME_NAME_AND_BIRTH_DATE": "Name and date of birth"
+      }
+    },
+    "movement": {
+      "title": "Record movement",
+      "text": "Currently: {{position}}. A transfer, promotion, demotion or redesignation ends the current placement the day before the new one starts. An acting appointment runs alongside it.",
+      "acting_position": "Position to act in",
+      "new_position": "New position"
+    },
+    "separation": {
+      "title": "Separate",
+      "text": "{{name}} stops working here after the last day. Their placements end on that day and the record is kept.",
+      "confirm": "Record separation",
+      "cancel_title": "Cancel separation",
+      "cancel_text": "This reopens the employment that ended on {{date}}, as if the separation had not been recorded.",
+      "cancel_confirm": "Cancel separation"
+    },
+    "rehire": {
+      "title": "Rehire",
+      "text": "{{name}} starts a new period of employment. Their earlier employment stays in the history."
+    },
+    "employment": {
+      "edit": "Edit employment",
+      "positions": "Positions held",
+      "positions_text": "Every placement, newest first. Acting appointments do not count against a position's headcount.",
+      "episodes": "Periods of employment",
+      "episodes_text": "Each hire, from the first day to the last.",
+      "end_acting": "End acting",
+      "cancel": "Cancel",
+      "cancel_title": "Cancel this placement?",
+      "cancel_text": "Use this for a placement recorded by mistake: {{position}}. If it is a transfer or promotion, the previous position runs on in its place.",
+      "cancel_confirm": "Cancel placement"
+    },
+    "contacts": {
+      "add": "Add contact",
+      "edit": "Edit contact",
+      "text": "Next of kin and people to call in an emergency.",
+      "none": "No contacts yet.",
+      "delete_title": "Delete {{name}}?",
+      "delete_text": "The contact is removed from this employee's record."
+    }
+  },
+  "history": {
+    "when": "When",
+    "action": "Action",
+    "changes": "Changes",
+    "by": "By"
   }
 }

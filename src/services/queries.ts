@@ -220,3 +220,247 @@ query GetMyNotifications($pagination: PaginationInput, $filter: NotificationFilt
     unreadCount
   }
 }`
+
+// Organisation structure (backend/src/organisation)
+
+const ORG_UNIT_FIELDS = `
+  uniqueId
+  code
+  name
+  description
+  type { uniqueId name level isLegalEntity }
+  parent { uniqueId code name }
+  costCentre { uniqueId code name }
+  effectiveFrom
+  effectiveTo
+  isOpen
+  childCount
+  positionCount
+  approvedHeadcount
+`
+
+const POSITION_FIELDS = `
+  uniqueId
+  code
+  title
+  description
+  orgUnit { uniqueId code name }
+  reportsTo { uniqueId code name }
+  costCentre { uniqueId code name }
+  cadre { uniqueId code name }
+  approvedHeadcount
+  effectiveFrom
+  effectiveTo
+  isOpen
+  directReportCount
+  filledCount
+`
+
+export const GET_ORG_UNIT_TYPES = `
+query GetOrgUnitTypes {
+  getOrgUnitTypes {
+    uniqueId
+    name
+    description
+    level
+    isLegalEntity
+    isActive
+    unitCount
+  }
+}`
+
+export const GET_ORG_UNITS = `
+query GetOrgUnits($pagination: PaginationInput, $filter: OrgUnitFilterInput) {
+  getOrgUnits(pagination: $pagination, filter: $filter) {
+    data { ${ORG_UNIT_FIELDS} }
+    total
+    page
+    limit
+    totalPages
+    hasNextPage
+    hasPrevPage
+  }
+}`
+
+export const GET_ORG_UNIT = `
+query GetOrgUnit($uniqueId: String!) {
+  getOrgUnit(uniqueId: $uniqueId) {
+    ${ORG_UNIT_FIELDS}
+    path { uniqueId code name }
+  }
+}`
+
+export const GET_POSITIONS = `
+query GetPositions($pagination: PaginationInput, $filter: PositionFilterInput) {
+  getPositions(pagination: $pagination, filter: $filter) {
+    data { ${POSITION_FIELDS} }
+    total
+    page
+    limit
+    totalPages
+    hasNextPage
+    hasPrevPage
+  }
+}`
+
+export const GET_COST_CENTRES = `
+query GetCostCentres($pagination: PaginationInput, $filter: CostCentreFilterInput) {
+  getCostCentres(pagination: $pagination, filter: $filter) {
+    data {
+      uniqueId
+      code
+      name
+      description
+      isActive
+      usageCount
+    }
+    total
+    page
+    limit
+    totalPages
+    hasNextPage
+    hasPrevPage
+  }
+}`
+
+export const GET_ORGANISATION_OPTIONS = `
+query GetOrganisationOptions {
+  getOrgUnitOptions { uniqueId code name }
+  getPositionOptions { uniqueId code name }
+  getCostCentreOptions { uniqueId code name }
+  getCadreOptions { uniqueId code name }
+  getOrgUnitTypes { uniqueId name level isActive }
+}`
+
+export const GET_AUDIT_LOGS = `
+query GetAuditLogs($entity: String!, $uniqueId: String!, $pagination: PaginationInput) {
+  getAuditLogs(entity: $entity, uniqueId: $uniqueId, pagination: $pagination) {
+    data {
+      action
+      changes
+      actorUniqueId
+      actorName
+      createdAt
+    }
+    total
+  }
+}`
+
+// Employees
+
+const EMPLOYEE_ROW_FIELDS = `
+  uniqueId
+  employeeNumber
+  firstName
+  middleName
+  lastName
+  preferredName
+  fullName
+  status
+  employmentType
+  hireDate
+  endDate
+  phone
+  workEmail
+  workStatus
+  position { uniqueId code name }
+  orgUnit { uniqueId code name }
+`
+
+export const GET_EMPLOYEES = `
+query GetEmployees($filter: EmployeeFilterInput, $pagination: PaginationInput, $sort: EmployeeSort) {
+  getEmployees(filter: $filter, pagination: $pagination, sort: $sort) {
+    data { ${EMPLOYEE_ROW_FIELDS} }
+    total
+    page
+    limit
+  }
+}`
+
+export const GET_EMPLOYEE = `
+query GetEmployee($uniqueId: String!) {
+  getEmployee(uniqueId: $uniqueId) {
+    ${EMPLOYEE_ROW_FIELDS}
+    dateOfBirth
+    gender
+    maritalStatus
+    nationality
+    nidaNumber
+    passportNumber
+    tin
+    pensionScheme
+    pensionNumber
+    heslbIndexNumber
+    identifiersMasked
+    personalEmail
+    residentialAddress
+    postalAddress
+    bankName
+    bankBranch
+    bankAccountName
+    bankAccountNumber
+    heslbBeneficiary
+    employmentUniqueId
+    probationEndDate
+    confirmationDate
+    workLocation { uniqueId code name }
+    costCentre { uniqueId code name }
+    retirementDate
+    employer { uniqueId code name }
+    manager { uniqueId employeeNumber fullName }
+    createdAt
+    updatedAt
+  }
+  getEmployments(employeeUniqueId: $uniqueId) {
+    uniqueId
+    employmentType
+    hireDate
+    probationEndDate
+    endDate
+    separationReason
+    separationNote
+    confirmationDate
+    workLocation { uniqueId code name }
+    costCentre { uniqueId code name }
+    isCurrent
+    assignments {
+      uniqueId
+      kind
+      reason
+      position { uniqueId code name }
+      orgUnit { uniqueId code name }
+      effectiveFrom
+      effectiveTo
+      note
+      appointmentAuthority
+      isCurrent
+    }
+  }
+  getEmployeeContacts(employeeUniqueId: $uniqueId) {
+    uniqueId
+    name
+    relationship
+    phone
+    email
+    address
+    isEmergencyContact
+    isNextOfKin
+  }
+}`
+
+export const FIND_EMPLOYEE_DUPLICATES = `
+query FindEmployeeDuplicates($input: DuplicateCheckInput!) {
+  findEmployeeDuplicates(input: $input) {
+    employee { uniqueId employeeNumber fullName }
+    status
+    reasons
+  }
+}`
+
+export const GET_EMPLOYEE_OPTIONS = `
+query GetEmployeeOptions {
+  getOrgUnitOptions { uniqueId code name }
+  getPositionOptions { uniqueId code name }
+  getWorkLocationOptions { uniqueId code name }
+  getCostCentreOptions { uniqueId code name }
+}`

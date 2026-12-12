@@ -12,26 +12,15 @@ The React 19, Vite and TypeScript client for the HRMS. It talks to the Rust back
 
 ## Getting started
 
-```bash
-git clone <repo-url> my-app
-cd my-app
-bash setup.sh
-pnpm dev
-```
-
-`setup.sh` asks for a project name, a display name and your backend URL. It then removes the template's git history and starts a new repo, renames the project in `package.json` and `index.html`, writes `.env`, installs dependencies, makes a first commit and deletes itself.
-
-To do the same by hand:
+Start the backend first (see `../backend/README.md`), then:
 
 ```bash
-rm -rf .git && git init
-# rename "frontend-react-template" in package.json and the titles in index.html
-pnpm install
+pnpm install --ignore-workspace
 cp .env.example .env
 pnpm dev
 ```
 
-The app needs the backend template running (its README covers setup). Point the frontend at it in `.env`:
+Point the frontend at the backend in `.env`:
 
 | Variable             | What it does                                                                                           |
 | -------------------- | ------------------------------------------------------------------------------------------------------ |
@@ -74,7 +63,7 @@ The route tree never imports a page directly. `lazyPage()` wraps the `import()` 
 
 ### Loaders
 
-Loaders go on the route object, not inside components. The template uses three kinds:
+Loaders go on the route object, not inside components. The app uses three kinds:
 
 1. No loader, for static pages.
 2. Search-param loaders, which read `request.url`. List and filter pages use these.
@@ -140,7 +129,7 @@ Forms use react-hook-form and zod with the shadcn `Field` components. `login-for
 
 ## Selects
 
-Every select in the app is a combobox: `ComboboxSelect` in `src/components/ui/combobox-select.tsx`, built on the base-ui Combobox. Inside forms, use `ComboboxField`. There is no Radix `Select` or native `<select>` left in the template.
+Every select in the app is a combobox: `ComboboxSelect` in `src/components/ui/combobox-select.tsx`, built on the base-ui Combobox. Inside forms, use `ComboboxField`. There is no Radix `Select` or native `<select>` left in the app.
 
 - `searchable={false}` hides the search box, which suits short lists like page size.
 - `trigger` lets you use your own button, as the language and team switchers do.
@@ -227,34 +216,8 @@ Vitest runs two kinds of test:
 
 `vite.config.ts` splits the largest third-party packages (React, motion, i18next, charts) into their own chunks. Changing your own code then doesn't force users to download those again. If a deploy removes a chunk that an open tab still needs, `RouterErrorBoundary` asks the user to reload.
 
-## Getting template updates
-
-A project made from this template has no connection back to it. Your copy is yours, and it will drift. There are three ways to bring in later template changes:
-
-1. **Read the releases.** Each [release](https://github.com/JayrousJr/frontend-with-react/releases) says what changed and how to apply it to an existing project. Commits are small and use conventional messages, so you can cherry-pick single changes.
-
-2. **Add the template as a remote.** This works best if you do it right after creating the project:
-
-   ```bash
-   git remote add template git@github.com:JayrousJr/frontend-with-react.git
-   # when the template has updates:
-   git fetch template
-   git merge template/main --allow-unrelated-histories
-   ```
-
-   Files you haven't touched merge cleanly. Files you changed show up as conflicts for you to resolve.
-
-3. **Get sync pull requests.** Install [`actions-template-sync`](https://github.com/AndreasAugustin/actions-template-sync) in your project, and template changes arrive as pull requests on a schedule.
-
-Once a project has changed a lot, merging the whole template stops being practical. At that point most people read the release diffs and copy what they want.
-
 ## Before you ship
 
-Some content describes the template itself. Replace it before a real release:
-
-- In `src/lib/exports.ts`: `teams` (the team switcher), `navSubmain` (the "Departments" links, which point to `#`), `footerSocialLinks` and `REPO_URL`.
-- The home page text is under `home.*` in `src/config/locales/*/translation.json`. The page itself, including the role demo and the code samples, is `src/pages/guests/home.tsx` plus `src/components/home/`.
-- `index.html` has generic title, description and Open Graph tags. Update them, including `og:url` and `og:image`.
-- `public/logo.png` is the template logo. It is also the favicon and the OG image.
-- English and Swahili are included. Add or remove locale files in `src/config/locales/` and register them in `src/config/i18n.ts`.
-- `LICENSE` has the template author's name. Use your own license, or keep MIT with your name in it.
+- `index.html` has a generic title and description, and `public/logo.png` is still the template logo (also used as the favicon). The name shown in the app comes from System settings.
+- English and Swahili are included. Add or remove locale files in `src/config/locales/` and register them in `src/config/i18n.ts`, and keep the backend's `locales/` in step.
+- `LICENSE` is MIT. Change it if the organisation needs different terms.

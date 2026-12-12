@@ -28,6 +28,19 @@ export const PERMISSIONS = {
     READ: "settings.read",
     MANAGE: "settings.manage",
   },
+  ORGANISATION: {
+    READ: "organisation.read",
+    MANAGE: "organisation.manage",
+  },
+  AUDIT: {
+    READ: "audit.read",
+  },
+  EMPLOYEES: {
+    READ: "employees.read",
+    MANAGE: "employees.manage",
+    READ_SENSITIVE: "employees.read_sensitive",
+    APPROVE: "employees.approve",
+  },
 } as const
 
 /**

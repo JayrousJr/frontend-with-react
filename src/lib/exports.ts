@@ -1,7 +1,9 @@
 import {
+  Building2Icon,
   Settings2Icon,
   ShieldCheckIcon,
   TerminalSquareIcon,
+  IdCardIcon,
 } from "lucide-react"
 import { ROUTES } from "@/routes/routeConstants"
 import { PERMISSIONS } from "@/lib/permissions"
@@ -50,6 +52,60 @@ export const navMain: NavMainItem[] = [
     ],
   },
 
+  {
+    id: "employees",
+    title: () => t("dashboards.navMain.employees.title"),
+    url: "#",
+    icon: IdCardIcon,
+    requiredPermissions: [PERMISSIONS.EMPLOYEES.READ],
+    items: [
+      {
+        id: "employees-list",
+        title: () => t("dashboards.navMain.employees.list"),
+        url: ROUTES.EMPLOYEES,
+        requiredPermissions: [PERMISSIONS.EMPLOYEES.READ],
+      },
+      {
+        id: "employees-new",
+        title: () => t("dashboards.navMain.employees.add"),
+        url: ROUTES.EMPLOYEE_NEW,
+        requiredPermissions: [PERMISSIONS.EMPLOYEES.MANAGE],
+      },
+    ],
+  },
+  {
+    id: "organisation",
+    title: () => t("dashboards.navMain.organisation.title"),
+    url: "#",
+    icon: Building2Icon,
+    requiredPermissions: [PERMISSIONS.ORGANISATION.READ],
+    items: [
+      {
+        id: "organisation-structure",
+        title: () => t("dashboards.navMain.organisation.structure"),
+        url: ROUTES.ORGANISATION,
+        requiredPermissions: [PERMISSIONS.ORGANISATION.READ],
+      },
+      {
+        id: "organisation-positions",
+        title: () => t("dashboards.navMain.organisation.positions"),
+        url: `${ROUTES.ORGANISATION}?tab=positions`,
+        requiredPermissions: [PERMISSIONS.ORGANISATION.READ],
+      },
+      {
+        id: "organisation-cost-centres",
+        title: () => t("dashboards.navMain.organisation.cost_centres"),
+        url: `${ROUTES.ORGANISATION}?tab=cost-centres`,
+        requiredPermissions: [PERMISSIONS.ORGANISATION.READ],
+      },
+      {
+        id: "organisation-levels",
+        title: () => t("dashboards.navMain.organisation.levels"),
+        url: `${ROUTES.ORGANISATION}?tab=levels`,
+        requiredPermissions: [PERMISSIONS.ORGANISATION.READ],
+      },
+    ],
+  },
   {
     id: "settings",
     title: () => t("dashboards.navMain.settings.title"),

@@ -198,7 +198,9 @@
     "uploading": "Inapakia...",
     "loading": "Inapakia...",
     "update": "Sasisha",
-    "updating": "Inasasisha..."
+    "updating": "Inasasisha...",
+    "close": "Funga",
+    "edit": "Hariri"
   },
   "dashboards": {
     "navMain": {
@@ -218,6 +220,18 @@
         "title": "Majukumu na ruhusa",
         "roles": "Majukumu",
         "permissions": "Ruhusa"
+      },
+      "organisation": {
+        "title": "Taasisi",
+        "structure": "Muundo",
+        "positions": "Nafasi",
+        "cost_centres": "Vituo vya gharama",
+        "levels": "Ngazi"
+      },
+      "employees": {
+        "title": "Watumishi",
+        "list": "Watumishi wote",
+        "add": "Ongeza mtumishi"
       }
     }
   },
@@ -325,7 +339,361 @@
       "between": "Weka namba kati ya {{min}} na {{max}}",
       "whole_number": "Weka namba kamili",
       "too_long": "Tumia herufi zisizozidi {{max}}",
-      "currency": "Tumia msimbo wa sarafu wa herufi tatu, kwa mfano TZS"
+      "currency": "Tumia msimbo wa sarafu wa herufi tatu, kwa mfano TZS",
+      "tin": "Weka TIN ya tarakimu tisa, kwa mfano 123-456-789"
+    },
+    "organisation": {
+      "title": "Taasisi",
+      "description": "Utambulisho wa kisheria wa mwajiri, kama unavyoonekana kwenye hati za mishahara na ritani za kisheria.",
+      "legal_name": "Jina la kisheria",
+      "trading_name": "Jina la biashara",
+      "registration_number": "Namba ya usajili",
+      "tin": "TIN",
+      "classification": "Aina ya taasisi",
+      "jurisdiction": "Mamlaka ya kisheria",
+      "phone": "Simu",
+      "email": "Barua pepe",
+      "postal_address": "Anwani ya posta",
+      "physical_address": "Mahali ilipo",
+      "classifications": {
+        "PRIVATE": "Kampuni binafsi",
+        "PUBLIC": "Taasisi ya umma",
+        "GOVERNMENT": "Wizara au wakala wa serikali",
+        "NGO": "Shirika lisilo la kiserikali",
+        "EDUCATION": "Elimu",
+        "HEALTHCARE": "Afya",
+        "OTHER": "Nyingine"
+      },
+      "jurisdictions": {
+        "MAINLAND": "Tanzania Bara",
+        "ZANZIBAR": "Zanzibar"
+      }
     }
+  },
+  "organisation": {
+    "title": "Taasisi",
+    "subtitle": "Vitengo, nafasi na vituo vya gharama, pamoja na historia yake.",
+    "tabs": {
+      "structure": "Muundo",
+      "positions": "Nafasi",
+      "cost_centres": "Vituo vya gharama",
+      "levels": "Ngazi"
+    },
+    "open": "Wazi",
+    "closed": "Imefungwa",
+    "all": "Zote",
+    "closes_on": "Inafungwa {{date}}",
+    "close": "Funga",
+    "reopen": "Fungua tena",
+    "yes": "Ndiyo",
+    "no": "Hapana",
+    "none": "Hakuna",
+    "none_top_level": "Hakuna (ngazi ya juu)",
+    "show_closed": "Onyesha vitengo vilivyofungwa",
+    "pick_unit": "Chagua kitengo kwenye muundo ili kuona maelezo na nafasi zake.",
+    "close_date_text": "Siku ya mwisho kuwepo. Kinabaki kwenye kumbukumbu na historia.",
+    "empty": {
+      "title": "Bado hakuna vitengo",
+      "text": "Anza na ngazi ya juu ya taasisi, kama taasisi ya kisheria inayoajiri, kisha ongeza vitengo vilivyo chini yake."
+    },
+    "errors": {
+      "code": "Tumia hadi herufi 30, tarakimu au - _ / .",
+      "date": "Weka tarehe"
+    },
+    "fields": {
+      "code": "Msimbo",
+      "name": "Jina",
+      "title": "Cheo",
+      "description": "Maelezo",
+      "level": "Ngazi",
+      "level_number": "Ngazi",
+      "parent": "Kitengo mzazi",
+      "unit": "Kitengo",
+      "cost_centre": "Kituo cha gharama",
+      "effective_from": "Inaanza",
+      "effective_to": "Inaisha",
+      "subunits": "Vitengo vidogo",
+      "positions": "Nafasi",
+      "approved_headcount": "Idadi iliyoidhinishwa",
+      "headcount_short": "Idadi",
+      "reports_to": "Anaripoti kwa",
+      "legal_entity": "Taasisi ya kisheria",
+      "active": "Inatumika",
+      "filled": "Zilizojazwa",
+      "vacant": "Wazi"
+    },
+    "unit": {
+      "add": "Ongeza kitengo",
+      "add_top": "Ongeza kitengo cha juu",
+      "add_subunit": "Ongeza kitengo kidogo",
+      "edit": "Hariri kitengo",
+      "dialog_text": "Kitengo mzazi lazima kiwe ngazi ileile au ya juu zaidi.",
+      "close_title": "Funga {{name}}",
+      "close_text": "Vitengo vidogo na nafasi zake lazima vifungwe kufikia tarehe hiyo.",
+      "delete_title": "Futa {{name}}?",
+      "delete_text": "Ni kwa vitengo vilivyoongezwa kimakosa tu. Kitengo chenye vitengo vidogo au nafasi hakiwezi kufutwa; kifunge ili kuhifadhi historia yake."
+    },
+    "position": {
+      "add": "Ongeza nafasi",
+      "edit": "Hariri nafasi",
+      "none": "Bado hakuna nafasi.",
+      "search": "Tafuta kwa msimbo au cheo…",
+      "total_one": "Nafasi {{count}}",
+      "total_other": "Nafasi {{count}}",
+      "in_unit_text": "Nafasi zilizo moja kwa moja kwenye kitengo hiki, zilizo wazi na zilizofungwa.",
+      "dialog_text": "Idadi iliyoidhinishwa ni watu wangapi muundo unaruhusu kwenye nafasi hii.",
+      "close_title": "Funga {{name}}",
+      "close_text": "Nafasi zinazoripoti kwake lazima zielekezwe kwingine kwanza.",
+      "delete_title": "Futa {{name}}?",
+      "delete_text": "Ni kwa nafasi zilizoongezwa kimakosa tu. Ifunge ili kuhifadhi historia yake."
+    },
+    "cost_centre": {
+      "add": "Ongeza kituo cha gharama",
+      "edit": "Hariri kituo cha gharama",
+      "search": "Tafuta kwa msimbo au jina…",
+      "used_by": "Kinatumiwa na",
+      "text": "Vitengo vya kifedha ambavyo vitengo, nafasi na gharama zake hutozwa.",
+      "active_text": "Vituo visivyotumika haviwezi kupewa vitengo au nafasi mpya.",
+      "delete_title": "Futa {{name}}?",
+      "delete_text": "Kituo kinachotumika hakiwezi kufutwa. Kifanye kisitumike badala yake."
+    },
+    "level": {
+      "add": "Ongeza ngazi",
+      "edit": "Hariri ngazi",
+      "units": "Vitengo",
+      "text": "Ngazi za muundo wako, kutoka juu (1) kwenda chini. Badilisha majina, ongeza au ondoa ili ziendane na taasisi yako.",
+      "dialog_text": "Vitengo vya ngazi hii vinaweza kuwa chini ya vitengo vya namba ileile au ndogo zaidi.",
+      "legal_entity_text": "Vitengo vya ngazi hii huajiri watumishi kwa jina lake, vikiwa na TIN, usajili wa NSSF na WCF wake.",
+      "active_text": "Ngazi zisizotumika haziwezi kupewa vitengo vipya.",
+      "delete_title": "Futa {{name}}?",
+      "delete_text": "Hii inaondoa ngazi. Vitengo lazima vitumie ngazi nyingine kwanza."
+    },
+    "history": {
+      "title": "Historia",
+      "empty": "Hakuna mabadiliko yaliyorekodiwa.",
+      "system": "Mfumo",
+      "actions": {
+        "CREATE": "Imeundwa",
+        "UPDATE": "Imebadilishwa",
+        "CLOSE": "Imefungwa",
+        "REOPEN": "Imefunguliwa tena",
+        "DELETE": "Imefutwa",
+        "MOVE": "Amehamishwa",
+        "SEPARATE": "Ameondoka",
+        "REHIRE": "Ameajiriwa tena"
+      },
+      "fields": {
+        "code": "Msimbo",
+        "name": "Jina",
+        "title": "Cheo",
+        "description": "Maelezo",
+        "type": "Ngazi",
+        "parent": "Kitengo mzazi",
+        "orgUnit": "Kitengo",
+        "reportsTo": "Anaripoti kwa",
+        "costCentre": "Kituo cha gharama",
+        "approvedHeadcount": "Idadi iliyoidhinishwa",
+        "effectiveFrom": "Inaanza",
+        "effectiveTo": "Inaisha",
+        "isOpen": "Wazi",
+        "isActive": "Inatumika",
+        "level": "Ngazi",
+        "isLegalEntity": "Taasisi ya kisheria",
+        "unitCount": "Vitengo",
+        "usageCount": "Kinatumiwa na"
+      }
+    }
+  },
+  "employees": {
+    "title": "Watumishi",
+    "subtitle": "Watumishi wote, nafasi zao na historia ya ajira.",
+    "add": "Ongeza mtumishi",
+    "search": "Tafuta kwa jina, namba, simu au barua pepe",
+    "edit_title": "Hariri {{name}}",
+    "more": "Vitendo zaidi",
+    "current": "Sasa",
+    "age_one": "mwaka {{count}}",
+    "age_other": "miaka {{count}}",
+    "delete_title": "Futa {{name}}?",
+    "delete_text": "Tumia hii kwa kumbukumbu iliyoongezwa kimakosa tu. Mtu akiondoka kazini, sajili kuondoka kwake badala yake ili historia ibaki.",
+    "status": {
+      "ACTIVE": "Kazini",
+      "PENDING": "Anaanza karibuni",
+      "SEPARATED": "Ameondoka"
+    },
+    "sort": {
+      "label": "Panga",
+      "NAME": "Kwa jina",
+      "EMPLOYEE_NUMBER": "Kwa namba ya mtumishi",
+      "HIRE_DATE": "Walioajiriwa karibuni kwanza"
+    },
+    "tabs": {
+      "overview": "Muhtasari",
+      "employment": "Ajira",
+      "contacts": "Mawasiliano",
+      "history": "Historia"
+    },
+    "sections": {
+      "personal": "Taarifa binafsi",
+      "identification": "Utambulisho",
+      "contact": "Mawasiliano",
+      "employment": "Ajira"
+    },
+    "fields": {
+      "employeeNumber": "Namba ya mtumishi",
+      "name": "Jina",
+      "fullName": "Jina kamili",
+      "position": "Nafasi",
+      "orgUnit": "Kitengo",
+      "employmentType": "Aina ya ajira",
+      "hireDate": "Tarehe ya kuajiriwa",
+      "firstName": "Jina la kwanza",
+      "middleName": "Jina la kati",
+      "lastName": "Jina la ukoo",
+      "preferredName": "Jina analopendelea",
+      "dateOfBirth": "Tarehe ya kuzaliwa",
+      "gender": "Jinsi",
+      "maritalStatus": "Hali ya ndoa",
+      "nationality": "Uraia",
+      "nidaNumber": "Namba ya NIDA",
+      "tin": "TIN",
+      "passportNumber": "Namba ya pasipoti",
+      "heslbIndexNumber": "Namba ya mtihani (HESLB)",
+      "pensionScheme": "Mfuko wa pensheni",
+      "pensionNumber": "Namba ya uanachama wa pensheni",
+      "phone": "Simu",
+      "workEmail": "Barua pepe ya kazi",
+      "personalEmail": "Barua pepe binafsi",
+      "postalAddress": "Anwani ya posta",
+      "residentialAddress": "Makazi",
+      "probationEndDate": "Mwisho wa majaribio",
+      "reason": "Sababu",
+      "effectiveFrom": "Kuanzia",
+      "effectiveTo": "Hadi",
+      "note": "Maelezo",
+      "lastDay": "Siku ya mwisho",
+      "endDate": "Siku ya mwisho",
+      "separationReason": "Sababu ya kuondoka",
+      "relationship": "Uhusiano",
+      "email": "Barua pepe",
+      "address": "Anwani",
+      "isNextOfKin": "Ndugu wa karibu",
+      "isEmergencyContact": "Mtu wa dharura",
+      "employer": "Mwajiri",
+      "manager": "Anaripoti kwa",
+      "retirementDate": "Tarehe ya kustaafu",
+      "kind": "Aina",
+      "actingPosition": "Nafasi ya kukaimu",
+      "contact": "Mtu wa mawasiliano"
+    },
+    "values": {
+      "PERMANENT": "Ya kudumu",
+      "FIXED_TERM": "Ya muda maalum",
+      "SPECIFIC_TASK": "Ya kazi maalum",
+      "PART_TIME": "Ya muda nusu",
+      "SEASONAL": "Ya msimu",
+      "CASUAL": "Ya kibarua",
+      "INTERNSHIP": "Mafunzo kazini",
+      "MALE": "Mwanaume",
+      "FEMALE": "Mwanamke",
+      "SINGLE": "Hajaoa/hajaolewa",
+      "MARRIED": "Ameoa/ameolewa",
+      "DIVORCED": "Ametalikiana",
+      "WIDOWED": "Mjane/mgane",
+      "SEPARATED": "Wametengana",
+      "NSSF": "NSSF",
+      "PSSSF": "PSSSF",
+      "OTHER": "Nyingine",
+      "RESIGNATION": "Kujiuzulu",
+      "END_OF_CONTRACT": "Mwisho wa mkataba",
+      "RETIREMENT": "Kustaafu",
+      "TERMINATION": "Kusitishwa ajira",
+      "DISMISSAL": "Kufukuzwa kazi",
+      "REDUNDANCY": "Kupunguzwa kazi",
+      "DEATH": "Kifo",
+      "APPOINTMENT": "Ajira",
+      "TRANSFER": "Uhamisho",
+      "PROMOTION": "Kupandishwa cheo",
+      "DEMOTION": "Kushushwa cheo",
+      "REDESIGNATION": "Kubadilishwa kada",
+      "ACTING": "Kukaimu",
+      "SUBSTANTIVE": "Nafasi rasmi",
+      "SPOUSE": "Mwenza",
+      "PARENT": "Mzazi",
+      "CHILD": "Mtoto",
+      "SIBLING": "Kaka au dada",
+      "GUARDIAN": "Mlezi",
+      "RELATIVE": "Ndugu mwingine",
+      "FRIEND": "Rafiki"
+    },
+    "form": {
+      "subtitle": "Taarifa za mtu na nafasi anayoajiriwa.",
+      "number_auto": "Itatolewa ukihifadhi",
+      "masked": "Namba za utambulisho zimefichwa kwa sehemu. Unahitaji ruhusa kuziona au kuzibadilisha zote.",
+      "employment_text": "Nafasi lazima iwe wazi siku ya kuajiriwa na, isipokuwa mipangilio inaruhusu, iwe na nafasi tupu."
+    },
+    "errors": {
+      "nida": "Weka namba ya NIDA ya tarakimu 20, kwa mfano 19900101-12345-00001-12",
+      "pension_scheme": "Chagua mfuko wa namba hii",
+      "phone_or_email": "Weka namba ya simu au barua pepe"
+    },
+    "duplicates": {
+      "title": "Huenda ni mtu yule yule",
+      "text": "Watumishi hawa wana jina la ukoo, jina la kwanza na tarehe ya kuzaliwa sawa. Wafungue kuhakiki kuwa ni mtu tofauti kabla ya kuendelea.",
+      "blocking": "Mtumishi mwingine tayari ana moja ya namba hizi za utambulisho. Sahihisha namba, au fungua kumbukumbu iliyopo.",
+      "match": "Vinavyofanana",
+      "confirm": "Hifadhi hata hivyo",
+      "reasons": {
+        "SAME_NIDA_NUMBER": "Namba ya NIDA",
+        "SAME_TIN": "TIN",
+        "SAME_PASSPORT": "Pasipoti",
+        "SAME_PENSION_NUMBER": "Namba ya pensheni",
+        "SAME_NAME_AND_BIRTH_DATE": "Jina na tarehe ya kuzaliwa"
+      }
+    },
+    "movement": {
+      "title": "Sajili mabadiliko",
+      "text": "Sasa: {{position}}. Uhamisho, kupandishwa, kushushwa au kubadilishwa kada humaliza nafasi ya sasa siku moja kabla ya mpya kuanza. Ukaimu huenda sambamba nayo.",
+      "acting_position": "Nafasi ya kukaimu",
+      "new_position": "Nafasi mpya"
+    },
+    "separation": {
+      "title": "Kuondoka kazini",
+      "text": "{{name}} ataacha kazi hapa baada ya siku ya mwisho. Nafasi zake zitaishia siku hiyo na kumbukumbu itabaki.",
+      "confirm": "Sajili kuondoka",
+      "cancel_title": "Futa kuondoka kazini",
+      "cancel_text": "Hii inafungua tena ajira iliyoishia {{date}}, kana kwamba kuondoka hakukusajiliwa.",
+      "cancel_confirm": "Futa kuondoka"
+    },
+    "rehire": {
+      "title": "Ajiri tena",
+      "text": "{{name}} anaanza kipindi kipya cha ajira. Ajira ya awali inabaki kwenye historia."
+    },
+    "employment": {
+      "edit": "Hariri ajira",
+      "positions": "Nafasi alizoshika",
+      "positions_text": "Nafasi zote, za karibuni kwanza. Ukaimu hauhesabiwi kwenye idadi ya nafasi.",
+      "episodes": "Vipindi vya ajira",
+      "episodes_text": "Kila ajira, kuanzia siku ya kwanza hadi ya mwisho.",
+      "end_acting": "Maliza ukaimu",
+      "cancel": "Futa",
+      "cancel_title": "Futa nafasi hii?",
+      "cancel_text": "Tumia hii kwa nafasi iliyosajiliwa kimakosa: {{position}}. Kama ni uhamisho au kupandishwa cheo, nafasi ya awali itaendelea mahali pake.",
+      "cancel_confirm": "Futa nafasi"
+    },
+    "contacts": {
+      "add": "Ongeza mtu wa mawasiliano",
+      "edit": "Hariri mtu wa mawasiliano",
+      "text": "Ndugu wa karibu na watu wa kupigiwa simu wakati wa dharura.",
+      "none": "Bado hakuna watu wa mawasiliano.",
+      "delete_title": "Futa {{name}}?",
+      "delete_text": "Mtu huyu ataondolewa kwenye kumbukumbu za mtumishi."
+    }
+  },
+  "history": {
+    "when": "Lini",
+    "action": "Kitendo",
+    "changes": "Mabadiliko",
+    "by": "Na"
   }
 }

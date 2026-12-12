@@ -17,8 +17,10 @@ import {
   formatCurrency,
   formatDate,
   formatDateTime,
+  formatCalendarDate,
   formatRelativeTime,
   setDisplaySettings,
+  todayIso,
 } from "./format"
 
 const NOW = new Date("2026-07-05T12:00:00Z")
@@ -145,6 +147,27 @@ describe("dates and amounts follow the display settings", () => {
       dateFormat: "dd MMM yyyy",
     })
     expect(formatDate("2026-03-09T12:00:00Z")).toBe("09 Mar 2026")
+  })
+
+  it("shows calendar dates without shifting them across timezones", () => {
+    setDisplaySettings({
+      timezone: "Pacific/Honolulu",
+      currency: "TZS",
+      dateFormat: "dd MMM yyyy",
+    })
+    expect(formatCalendarDate("2026-07-01")).toBe("01 Jul 2026")
+    expect(formatCalendarDate(null)).toBe("—")
+  })
+
+  it("knows today's date in the organisation's timezone", () => {
+    // 22:30 UTC on 30 June is already 1 July in Dar es Salaam.
+    expect(todayIso(new Date("2026-06-30T22:30:00Z"))).toBe("2026-07-01")
+    setDisplaySettings({
+      timezone: "UTC",
+      currency: "TZS",
+      dateFormat: "dd/MM/yyyy",
+    })
+    expect(todayIso(new Date("2026-06-30T22:30:00Z"))).toBe("2026-06-30")
   })
 
   it("uses the configured currency unless one is given", () => {

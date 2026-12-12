@@ -12,6 +12,15 @@ import RouterErrorBoundary from "./router-error-boundary"
 import { fetchUser, fetchUsers } from "@/services/users"
 import { PERMISSIONS } from "@/lib/permissions"
 import { fetchSettings } from "@/services/settings"
+import { withSession } from "@/services/session"
+import { organisationLoader } from "@/pages/dashboard/organisation/loader"
+import {
+  employeeFormLoader,
+  employeeLoader,
+  employeesLoader,
+  type EmployeeData,
+  type EmployeeFormData,
+} from "@/pages/dashboard/employees/loader"
 import i18n from "@/config/i18n"
 
 async function lazyPage(importFn: () => Promise<{ default: ComponentType }>) {
@@ -108,7 +117,7 @@ export const routes = createBrowserRouter([
             children: [
               {
                 path: ROUTES.USERS,
-                loader: async ({ request }) => {
+                loader: withSession(async ({ request }) => {
                   const params = new URL(request.url).searchParams
                   const page = Number(params.get("page") ?? "1")
                   const limit = Number(params.get("limit") ?? "10")
@@ -123,19 +132,106 @@ export const routes = createBrowserRouter([
                       }
                     ),
                   }
-                },
+                }),
                 lazy: () =>
                   lazyPage(() => import("@/pages/dashboard/users/users")),
               },
               {
                 path: ROUTES.USER_DETAILS,
-                loader: async ({ params }) => {
-                  return { user: await fetchUser(params.uniqueId!) }
-                },
+                loader: withSession(async ({ params }) => ({
+                  user: await fetchUser(params.uniqueId!),
+                })),
                 lazy: () =>
                   lazyPage(
                     () => import("@/pages/dashboard/users/user-details")
                   ),
+              },
+            ],
+          },
+
+          /** Organisation structure (backend requires organisation.read) */
+          {
+            element: (
+              <PermissionRoute
+                requiredPermissions={[PERMISSIONS.ORGANISATION.READ]}
+              />
+            ),
+            children: [
+              {
+                path: ROUTES.ORGANISATION,
+                handle: {
+                  title: () => i18n.t("organisation.title"),
+                },
+                loader: withSession(organisationLoader),
+                lazy: () =>
+                  lazyPage(
+                    () => import("@/pages/dashboard/organisation/organisation")
+                  ),
+              },
+            ],
+          },
+
+          /** Employees (backend requires employees.read; changes need employees.manage) */
+          {
+            element: (
+              <PermissionRoute
+                requiredPermissions={[PERMISSIONS.EMPLOYEES.READ]}
+              />
+            ),
+            children: [
+              {
+                path: ROUTES.EMPLOYEES,
+                handle: { title: () => i18n.t("employees.title") },
+                loader: withSession(employeesLoader),
+                lazy: () =>
+                  lazyPage(
+                    () => import("@/pages/dashboard/employees/employees")
+                  ),
+              },
+              {
+                path: ROUTES.EMPLOYEE_DETAILS,
+                handle: {
+                  title: (data: unknown) =>
+                    (data as EmployeeData | undefined)?.employee.fullName,
+                },
+                loader: withSession(employeeLoader),
+                lazy: () =>
+                  lazyPage(
+                    () => import("@/pages/dashboard/employees/employee-details")
+                  ),
+              },
+              {
+                element: (
+                  <PermissionRoute
+                    requiredPermissions={[PERMISSIONS.EMPLOYEES.MANAGE]}
+                  />
+                ),
+                children: [
+                  {
+                    path: ROUTES.EMPLOYEE_NEW,
+                    handle: { title: () => i18n.t("employees.add") },
+                    loader: withSession(employeeFormLoader),
+                    lazy: () =>
+                      lazyPage(
+                        () =>
+                          import("@/pages/dashboard/employees/employee-form")
+                      ),
+                  },
+                  {
+                    path: ROUTES.EMPLOYEE_EDIT,
+                    handle: {
+                      title: (data: unknown) =>
+                        (data as EmployeeFormData | undefined)?.record?.employee
+                          .fullName,
+                    },
+                    loader: withSession(employeeFormLoader),
+                    lazy: () =>
+                      lazyPage(
+                        () =>
+                          import("@/pages/dashboard/employees/employee-form")
+                      ),
+                  },
+                ],
               },
             ],
           },
@@ -168,7 +264,7 @@ export const routes = createBrowserRouter([
                   title: () =>
                     i18n.t("dashboards.navMain.settings.system_settings"),
                 },
-                loader: () => fetchSettings(),
+                loader: withSession(() => fetchSettings()),
                 lazy: () =>
                   lazyPage(
                     () =>

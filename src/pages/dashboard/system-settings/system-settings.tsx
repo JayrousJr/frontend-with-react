@@ -37,9 +37,13 @@ import { useAuth } from "@/context/auth-context"
 import { useSettings } from "@/context/settings-context"
 import { formatDateTime } from "@/lib/format"
 import { hasPermission, PERMISSIONS } from "@/lib/permissions"
-import { GraphQLRequestError } from "@/services/api"
+import { showSaveError } from "@/lib/form-errors"
 import {
+  JURISDICTIONS,
+  ORG_CLASSIFICATIONS,
+  WEEKDAYS,
   updateSettings,
+  type OrganisationSettings,
   type fetchSettings,
   type Settings,
 } from "@/services/settings"
@@ -53,7 +57,28 @@ function createSchema(t: TFunction) {
       .min(min, t("systemSettings.errors.between", { min, max }))
       .max(max, t("systemSettings.errors.between", { min, max }))
 
+  const optional = (max: number) =>
+    z.string().trim().max(max, t("systemSettings.errors.too_long", { max }))
+
   return z.object({
+    organisation: z.object({
+      legalName: optional(200),
+      tradingName: optional(200),
+      registrationNumber: optional(50),
+      tin: z
+        .string()
+        .trim()
+        .refine(
+          (v) => v === "" || /^\d{9}$/.test(v.replace(/[-\s]/g, "")),
+          t("systemSettings.errors.tin")
+        ),
+      classification: z.enum(ORG_CLASSIFICATIONS),
+      jurisdiction: z.enum(JURISDICTIONS),
+      phone: optional(30),
+      email: z.union([z.literal(""), z.email(t("validation.email"))]),
+      postalAddress: optional(300),
+      physicalAddress: optional(300),
+    }),
     general: z.object({
       appName: z
         .string()
@@ -82,6 +107,25 @@ function createSchema(t: TFunction) {
     retention: z.object({
       softDeletedDays: whole(0, 3650),
     }),
+    employees: z.object({
+      numberPrefix: z
+        .string()
+        .trim()
+        .max(10, t("systemSettings.errors.too_long", { max: 10 }))
+        .regex(/^[A-Za-z0-9/-]*$/, t("systemSettings.errors.prefix")),
+      numberDigits: whole(1, 10),
+      minimumAge: whole(12, 25),
+      retirementAge: whole(40, 80),
+      enforceHeadcount: z.boolean(),
+      licenceWarningDays: whole(1, 365),
+      requireChangeApproval: z.boolean(),
+    }),
+    calendar: z.object({
+      workingDays: z
+        .array(z.enum(WEEKDAYS))
+        .min(1, t("systemSettings.errors.working_days")),
+      weeklyHours: whole(1, 45),
+    }),
   })
 }
 
@@ -89,8 +133,25 @@ type Schema = ReturnType<typeof createSchema>
 type FormInput = z.input<Schema>
 type FormOutput = z.output<Schema>
 
+const ORG_TEXT_FIELDS = [
+  "tradingName",
+  "registrationNumber",
+  "tin",
+  "phone",
+  "email",
+  "postalAddress",
+  "physicalAddress",
+] as const
+
 function toFormValues(settings: Settings): FormInput {
+  const o = settings.organisation
   return {
+    organisation: {
+      legalName: o.legalName,
+      classification: o.classification,
+      jurisdiction: o.jurisdiction,
+      ...Object.fromEntries(ORG_TEXT_FIELDS.map((f) => [f, o[f] ?? ""])),
+    } as FormInput["organisation"],
     general: {
       appName: settings.general.appName,
       supportEmail: settings.general.supportEmail ?? "",
@@ -98,6 +159,8 @@ function toFormValues(settings: Settings): FormInput {
     localisation: { ...settings.localisation },
     security: { ...settings.security },
     retention: { ...settings.retention },
+    employees: { ...settings.employees },
+    calendar: { ...settings.calendar },
   }
 }
 
@@ -177,6 +240,37 @@ function Section({
   )
 }
 
+/** Every field the form has, as the server names them in errors. */
+const SERVER_FIELDS = [
+  "organisation.legalName",
+  "organisation.tradingName",
+  "organisation.registrationNumber",
+  "organisation.tin",
+  "organisation.phone",
+  "organisation.email",
+  "organisation.postalAddress",
+  "organisation.physicalAddress",
+  "general.appName",
+  "general.supportEmail",
+  "localisation.defaultLocale",
+  "localisation.timezone",
+  "localisation.currency",
+  "localisation.dateFormat",
+  "security.passwordMinLength",
+  "security.maxLoginAttempts",
+  "security.lockoutMinutes",
+  "security.passwordResetMinutes",
+  "security.emailVerificationDays",
+  "retention.softDeletedDays",
+  "employees.numberPrefix",
+  "employees.numberDigits",
+  "employees.minimumAge",
+  "employees.retirementAge",
+  "employees.licenceWarningDays",
+  "calendar.workingDays",
+  "calendar.weeklyHours",
+] as const
+
 const SystemSettingsPage = () => {
   const { t, i18n } = useTranslation()
   const { user } = useAuth()
@@ -221,8 +315,17 @@ const SystemSettingsPage = () => {
 
   async function onSubmit(values: FormOutput) {
     try {
+      const organisation: Partial<OrganisationSettings> = {
+        legalName: values.organisation.legalName,
+        classification: values.organisation.classification,
+        jurisdiction: values.organisation.jurisdiction,
+      }
+      for (const f of ORG_TEXT_FIELDS) {
+        organisation[f] = values.organisation[f] || null
+      }
       const saved = await updateSettings({
         ...values,
+        organisation,
         general: {
           appName: values.general.appName,
           supportEmail: values.general.supportEmail || null,
@@ -232,18 +335,7 @@ const SystemSettingsPage = () => {
       await refresh()
       toast.success(saved.message)
     } catch (err) {
-      const fields =
-        err instanceof GraphQLRequestError
-          ? (err.errors[0]?.extensions?.errors ?? [])
-          : []
-      for (const { field, messages } of fields) {
-        form.setError(field as FieldPath<FormInput>, {
-          message: messages.join(" "),
-        })
-      }
-      if (fields.length === 0) {
-        toast.error(err instanceof Error ? err.message : t("general_error"))
-      }
+      showSaveError(form, err, SERVER_FIELDS)
     }
   }
 
@@ -293,6 +385,87 @@ const SystemSettingsPage = () => {
       </div>
 
       <fieldset disabled={readOnly} className="space-y-6">
+        <Section
+          title={t("systemSettings.organisation.title")}
+          description={t("systemSettings.organisation.description")}
+        >
+          <TextField
+            control={control}
+            name="organisation.legalName"
+            label={t("systemSettings.organisation.legal_name")}
+            maxLength={200}
+          />
+          <TextField
+            control={control}
+            name="organisation.tradingName"
+            label={t("systemSettings.organisation.trading_name")}
+            maxLength={200}
+          />
+          <div className="grid gap-6 sm:grid-cols-2">
+            <TextField
+              control={control}
+              name="organisation.registrationNumber"
+              label={t("systemSettings.organisation.registration_number")}
+              maxLength={50}
+            />
+            <TextField
+              control={control}
+              name="organisation.tin"
+              label={t("systemSettings.organisation.tin")}
+              placeholder="123-456-789"
+              inputMode="numeric"
+            />
+            <ComboboxField
+              control={control}
+              name="organisation.classification"
+              label={t("systemSettings.organisation.classification")}
+              options={ORG_CLASSIFICATIONS.map((value) => ({
+                value,
+                label: t(
+                  `systemSettings.organisation.classifications.${value}`
+                ),
+              }))}
+              searchable={false}
+              disabled={readOnly}
+            />
+            <ComboboxField
+              control={control}
+              name="organisation.jurisdiction"
+              label={t("systemSettings.organisation.jurisdiction")}
+              options={JURISDICTIONS.map((value) => ({
+                value,
+                label: t(`systemSettings.organisation.jurisdictions.${value}`),
+              }))}
+              searchable={false}
+              disabled={readOnly}
+            />
+            <TextField
+              control={control}
+              name="organisation.phone"
+              label={t("systemSettings.organisation.phone")}
+              type="tel"
+              placeholder="+255 22 000 0000"
+            />
+            <TextField
+              control={control}
+              name="organisation.email"
+              label={t("systemSettings.organisation.email")}
+              type="email"
+            />
+          </div>
+          <TextField
+            control={control}
+            name="organisation.postalAddress"
+            label={t("systemSettings.organisation.postal_address")}
+            placeholder="P.O. Box 9083, Dodoma"
+          />
+          <TextField
+            control={control}
+            name="organisation.physicalAddress"
+            label={t("systemSettings.organisation.physical_address")}
+          />
+        </Section>
+
         <Section
           title={t("systemSettings.general.title")}
           description={t("systemSettings.general.description")}
@@ -423,6 +596,123 @@ const SystemSettingsPage = () => {
             type="number"
             min={0}
             max={3650}
+          />
+        </Section>
+
+        <Section
+          title={t("systemSettings.employees.title")}
+          description={t("systemSettings.employees.description")}
+        >
+          <div className="grid gap-4 sm:grid-cols-2">
+            <TextField
+              control={control}
+              name="employees.numberPrefix"
+              label={t("systemSettings.employees.number_prefix")}
+              autoComplete="off"
+            />
+            <TextField
+              control={control}
+              name="employees.numberDigits"
+              label={t("systemSettings.employees.number_digits")}
+              type="number"
+              min={1}
+              max={10}
+            />
+            <TextField
+              control={control}
+              name="employees.minimumAge"
+              label={t("systemSettings.employees.minimum_age")}
+              type="number"
+              min={12}
+              max={25}
+            />
+            <TextField
+              control={control}
+              name="employees.retirementAge"
+              label={t("systemSettings.employees.retirement_age")}
+              type="number"
+              min={40}
+              max={80}
+            />
+            <TextField
+              control={control}
+              name="employees.licenceWarningDays"
+              label={t("systemSettings.employees.licence_warning_days")}
+              type="number"
+              min={1}
+              max={365}
+            />
+          </div>
+          <SwitchField
+            control={control}
+            name="employees.enforceHeadcount"
+            label={t("systemSettings.employees.enforce_headcount")}
+            description={t(
+              "systemSettings.employees.enforce_headcount_description"
+            )}
+            disabled={readOnly}
+          />
+          <SwitchField
+            control={control}
+            name="employees.requireChangeApproval"
+            label={t("systemSettings.employees.require_change_approval")}
+            description={t(
+              "systemSettings.employees.require_change_approval_description"
+            )}
+            disabled={readOnly}
+          />
+        </Section>
+
+        <Section
+          title={t("systemSettings.calendar.title")}
+          description={t("systemSettings.calendar.description")}
+        >
+          <Controller
+            control={control}
+            name="calendar.workingDays"
+            render={({ field, fieldState }) => (
+              <Field data-invalid={fieldState.invalid || undefined}>
+                <FieldLabel>
+                  {t("systemSettings.calendar.working_days")}
+                </FieldLabel>
+                <div className="flex flex-wrap gap-2">
+                  {WEEKDAYS.map((day) => {
+                    const on = field.value.includes(day)
+                    return (
+                      <Button
+                        key={day}
+                        type="button"
+                        size="sm"
+                        variant={on ? "default" : "outline"}
+                        aria-pressed={on}
+                        disabled={readOnly}
+                        onClick={() =>
+                          field.onChange(
+                            on
+                              ? field.value.filter((d) => d !== day)
+                              : WEEKDAYS.filter(
+                                  (d) => d === day || field.value.includes(d)
+                                )
+                          )
+                        }
+                      >
+                        {t(`systemSettings.calendar.days.${day}`)}
+                      </Button>
+                    )
+                  })}
+                </div>
+                <FieldError errors={[fieldState.error]} />
+              </Field>
+            )}
+          />
+          <TextField
+            control={control}
+            name="calendar.weeklyHours"
+            label={t("systemSettings.calendar.weekly_hours")}
+            type="number"
+            min={1}
+            max={45}
+            className="sm:max-w-40"
           />
         </Section>
       </fieldset>

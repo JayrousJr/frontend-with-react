@@ -14,6 +14,11 @@ export const ROUTES = {
   ROLES: "/roles",
   SETTINGS: "/settings",
   SYSTEM_SETTINGS: "/system-settings",
+  ORGANISATION: "/organisation",
+  EMPLOYEES: "/employees",
+  EMPLOYEE_NEW: "/employees/new",
+  EMPLOYEE_DETAILS: "/employees/:uniqueId",
+  EMPLOYEE_EDIT: "/employees/:uniqueId/edit",
 
   // Error
   NOT_FOUND: "/404",

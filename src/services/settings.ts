@@ -6,6 +6,35 @@ import { gql } from "./api"
  * types mirror its GraphQL schema.
  */
 
+export const ORG_CLASSIFICATIONS = [
+  "PRIVATE",
+  "PUBLIC",
+  "GOVERNMENT",
+  "NGO",
+  "EDUCATION",
+  "HEALTHCARE",
+  "OTHER",
+] as const
+export type OrgClassification = (typeof ORG_CLASSIFICATIONS)[number]
+
+export const JURISDICTIONS = ["MAINLAND", "ZANZIBAR"] as const
+export type Jurisdiction = (typeof JURISDICTIONS)[number]
+
+/** The employer's legal identity, shown on payslips and statutory returns. */
+export type OrganisationSettings = {
+  legalName: string
+  tradingName: string | null
+  registrationNumber: string | null
+  /** TRA TIN, nine digits */
+  tin: string | null
+  classification: OrgClassification
+  jurisdiction: Jurisdiction
+  phone: string | null
+  email: string | null
+  postalAddress: string | null
+  physicalAddress: string | null
+}
+
 export type GeneralSettings = {
   appName: string
   supportEmail: string | null
@@ -32,11 +61,40 @@ export type RetentionSettings = {
   softDeletedDays: number
 }
 
+export type EmployeeSettings = {
+  numberPrefix: string
+  numberDigits: number
+  minimumAge: number
+  retirementAge: number
+  enforceHeadcount: boolean
+  licenceWarningDays: number
+  requireChangeApproval: boolean
+}
+
+export const WEEKDAYS = [
+  "MONDAY",
+  "TUESDAY",
+  "WEDNESDAY",
+  "THURSDAY",
+  "FRIDAY",
+  "SATURDAY",
+  "SUNDAY",
+] as const
+export type Weekday = (typeof WEEKDAYS)[number]
+
+export type CalendarSettings = {
+  workingDays: Weekday[]
+  weeklyHours: number
+}
+
 export type Settings = {
+  organisation: OrganisationSettings
   general: GeneralSettings
   localisation: LocalisationSettings
   security: SecuritySettings
   retention: RetentionSettings
+  employees: EmployeeSettings
+  calendar: CalendarSettings
   updatedAt: string | null
 }
 
@@ -49,10 +107,13 @@ export type PublicSettings = GeneralSettings &
   }
 
 export type UpdateSettingsInput = {
+  organisation?: Partial<OrganisationSettings>
   general?: Partial<GeneralSettings>
   localisation?: Partial<LocalisationSettings>
   security?: Partial<SecuritySettings>
   retention?: Partial<RetentionSettings>
+  employees?: Partial<EmployeeSettings>
+  calendar?: Partial<CalendarSettings>
 }
 
 /** Used until the server answers, and if it never does. */
@@ -69,6 +130,10 @@ export const DEFAULT_PUBLIC_SETTINGS: PublicSettings = {
 }
 
 const SETTINGS_FIELDS = `
+  organisation {
+    legalName tradingName registrationNumber tin classification jurisdiction
+    phone email postalAddress physicalAddress
+  }
   general { appName supportEmail }
   localisation { defaultLocale timezone currency dateFormat }
   security {
@@ -76,6 +141,11 @@ const SETTINGS_FIELDS = `
     maxLoginAttempts lockoutMinutes passwordResetMinutes emailVerificationDays
   }
   retention { softDeletedDays }
+  employees {
+    numberPrefix numberDigits minimumAge retirementAge enforceHeadcount
+    licenceWarningDays requireChangeApproval
+  }
+  calendar { workingDays weeklyHours }
   updatedAt
 `
 

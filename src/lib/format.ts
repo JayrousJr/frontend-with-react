@@ -53,6 +53,32 @@ function dateParts(d: Date) {
   }
 }
 
+/** Today in the organisation's timezone, as the API's YYYY-MM-DD. */
+export function todayIso(now: Date = new Date()): string {
+  const p = new Intl.DateTimeFormat("en", {
+    timeZone: display.timezone,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(now)
+  const part = (type: Intl.DateTimeFormatPartTypes) =>
+    p.find((x) => x.type === type)?.value ?? ""
+  return `${part("year")}-${part("month")}-${part("day")}`
+}
+
+/** A calendar date from the API ("2026-07-01") in the configured format. */
+export function formatCalendarDate(date: string | null | undefined): string {
+  if (!date) return "—"
+  const [y, m, d] = date.split("-")
+  if (!y || !m || !d) return date
+  const month = new Intl.DateTimeFormat(locale(), {
+    month: "short",
+    timeZone: "UTC",
+  }).format(new Date(Date.UTC(Number(y), Number(m) - 1, Number(d))))
+  const parts: Record<string, string> = { yyyy: y, MM: m, dd: d, MMM: month }
+  return display.dateFormat.replace(/yyyy|MMM|MM|dd/g, (token) => parts[token])
+}
+
 /** A date in the configured format and timezone, e.g. "15/01/2026". */
 export function formatDate(date: string | Date | null | undefined): string {
   if (!date) return "N/A"

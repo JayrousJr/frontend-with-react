@@ -65,6 +65,8 @@ interface DataTableProps<TData, TValue> {
   onClearFilters?: () => void
   // State
   isLoading?: boolean
+  /** Makes rows clickable, e.g. to open the record */
+  onRowClick?: (row: TData) => void
 }
 
 export function DataTable<TData, TValue>({
@@ -83,6 +85,7 @@ export function DataTable<TData, TValue>({
   onFilterChange,
   onClearFilters,
   isLoading = false,
+  onRowClick,
 }: DataTableProps<TData, TValue>) {
   const { t } = useTranslation()
   const [localSearch, setLocalSearch] = useState(searchValue)
@@ -225,7 +228,13 @@ export function DataTable<TData, TValue>({
               </TableRow>
             ) : table.getRowModel().rows.length ? (
               table.getRowModel().rows.map((row) => (
-                <TableRow key={row.id}>
+                <TableRow
+                  key={row.id}
+                  className={onRowClick ? "cursor-pointer" : undefined}
+                  onClick={
+                    onRowClick ? () => onRowClick(row.original) : undefined
+                  }
+                >
                   {row.getVisibleCells().map((cell) => (
                     <TableCell key={cell.id}>
                       {flexRender(

@@ -185,3 +185,152 @@ mutation MarkAllNotificationsRead {
     message
   }
 }`
+
+// Organisation structure (backend/src/organisation)
+
+export const CREATE_ORG_UNIT_TYPE = `
+mutation CreateOrgUnitType($input: CreateOrgUnitTypeInput!) {
+  createOrgUnitType(input: $input) { message data { uniqueId } }
+}`
+
+export const UPDATE_ORG_UNIT_TYPE = `
+mutation UpdateOrgUnitType($input: UpdateOrgUnitTypeInput!) {
+  updateOrgUnitType(input: $input) { message data { uniqueId } }
+}`
+
+export const DELETE_ORG_UNIT_TYPE = `
+mutation DeleteOrgUnitType($uniqueId: String!) {
+  deleteOrgUnitType(uniqueId: $uniqueId) { message }
+}`
+
+export const CREATE_COST_CENTRE = `
+mutation CreateCostCentre($input: CreateCostCentreInput!) {
+  createCostCentre(input: $input) { message data { uniqueId } }
+}`
+
+export const UPDATE_COST_CENTRE = `
+mutation UpdateCostCentre($input: UpdateCostCentreInput!) {
+  updateCostCentre(input: $input) { message data { uniqueId } }
+}`
+
+export const DELETE_COST_CENTRE = `
+mutation DeleteCostCentre($uniqueId: String!) {
+  deleteCostCentre(uniqueId: $uniqueId) { message }
+}`
+
+export const CREATE_ORG_UNIT = `
+mutation CreateOrgUnit($input: CreateOrgUnitInput!) {
+  createOrgUnit(input: $input) { message data { uniqueId } }
+}`
+
+export const UPDATE_ORG_UNIT = `
+mutation UpdateOrgUnit($input: UpdateOrgUnitInput!) {
+  updateOrgUnit(input: $input) { message data { uniqueId } }
+}`
+
+export const CLOSE_ORG_UNIT = `
+mutation CloseOrgUnit($uniqueId: String!, $effectiveTo: Date!) {
+  closeOrgUnit(uniqueId: $uniqueId, effectiveTo: $effectiveTo) { message data { uniqueId } }
+}`
+
+export const REOPEN_ORG_UNIT = `
+mutation ReopenOrgUnit($uniqueId: String!) {
+  reopenOrgUnit(uniqueId: $uniqueId) { message data { uniqueId } }
+}`
+
+export const DELETE_ORG_UNIT = `
+mutation DeleteOrgUnit($uniqueId: String!) {
+  deleteOrgUnit(uniqueId: $uniqueId) { message }
+}`
+
+export const CREATE_POSITION = `
+mutation CreatePosition($input: CreatePositionInput!) {
+  createPosition(input: $input) { message data { uniqueId } }
+}`
+
+export const UPDATE_POSITION = `
+mutation UpdatePosition($input: UpdatePositionInput!) {
+  updatePosition(input: $input) { message data { uniqueId } }
+}`
+
+export const CLOSE_POSITION = `
+mutation ClosePosition($uniqueId: String!, $effectiveTo: Date!) {
+  closePosition(uniqueId: $uniqueId, effectiveTo: $effectiveTo) { message data { uniqueId } }
+}`
+
+export const REOPEN_POSITION = `
+mutation ReopenPosition($uniqueId: String!) {
+  reopenPosition(uniqueId: $uniqueId) { message data { uniqueId } }
+}`
+
+export const DELETE_POSITION = `
+mutation DeletePosition($uniqueId: String!) {
+  deletePosition(uniqueId: $uniqueId) { message }
+}`
+
+// Employees
+
+export const CREATE_EMPLOYEE = `
+mutation CreateEmployee($input: CreateEmployeeInput!) {
+  createEmployee(input: $input) { message data { uniqueId } }
+}`
+
+export const UPDATE_EMPLOYEE = `
+mutation UpdateEmployee($input: UpdateEmployeeInput!) {
+  updateEmployee(input: $input) { message data { uniqueId } }
+}`
+
+export const DELETE_EMPLOYEE = `
+mutation DeleteEmployee($uniqueId: String!) {
+  deleteEmployee(uniqueId: $uniqueId) { message }
+}`
+
+export const RECORD_MOVEMENT = `
+mutation RecordMovement($input: MovementInput!) {
+  recordMovement(input: $input) { message data { uniqueId } }
+}`
+
+export const END_ACTING_ASSIGNMENT = `
+mutation EndActingAssignment($uniqueId: String!, $effectiveTo: Date!) {
+  endActingAssignment(uniqueId: $uniqueId, effectiveTo: $effectiveTo) { message data { uniqueId } }
+}`
+
+export const CANCEL_ASSIGNMENT = `
+mutation CancelAssignment($uniqueId: String!) {
+  cancelAssignment(uniqueId: $uniqueId) { message data { uniqueId } }
+}`
+
+export const SEPARATE_EMPLOYEE = `
+mutation SeparateEmployee($input: SeparationInput!) {
+  separateEmployee(input: $input) { message data { uniqueId } }
+}`
+
+export const CANCEL_SEPARATION = `
+mutation CancelSeparation($employeeUniqueId: String!) {
+  cancelSeparation(employeeUniqueId: $employeeUniqueId) { message data { uniqueId } }
+}`
+
+export const REHIRE_EMPLOYEE = `
+mutation RehireEmployee($input: RehireInput!) {
+  rehireEmployee(input: $input) { message data { uniqueId } }
+}`
+
+export const UPDATE_EMPLOYMENT = `
+mutation UpdateEmployment($input: UpdateEmploymentInput!) {
+  updateEmployment(input: $input) { message data { uniqueId } }
+}`
+
+export const CREATE_EMPLOYEE_CONTACT = `
+mutation CreateEmployeeContact($input: CreateEmployeeContactInput!) {
+  createEmployeeContact(input: $input) { message data { uniqueId } }
+}`
+
+export const UPDATE_EMPLOYEE_CONTACT = `
+mutation UpdateEmployeeContact($input: UpdateEmployeeContactInput!) {
+  updateEmployeeContact(input: $input) { message data { uniqueId } }
+}`
+
+export const DELETE_EMPLOYEE_CONTACT = `
+mutation DeleteEmployeeContact($uniqueId: String!) {
+  deleteEmployeeContact(uniqueId: $uniqueId) { message }
+}`
