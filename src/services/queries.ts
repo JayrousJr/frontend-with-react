@@ -248,6 +248,7 @@ const POSITION_FIELDS = `
   reportsTo { uniqueId code name }
   costCentre { uniqueId code name }
   cadre { uniqueId code name }
+  salaryGrade { uniqueId name scaleCode scaleName }
   approvedHeadcount
   effectiveFrom
   effectiveTo
@@ -329,6 +330,7 @@ query GetOrganisationOptions {
   getPositionOptions { uniqueId code name }
   getCostCentreOptions { uniqueId code name }
   getCadreOptions { uniqueId code name }
+  getSalaryGradeOptions { uniqueId name scaleCode scaleName }
   getOrgUnitTypes { uniqueId name level isActive }
 }`
 

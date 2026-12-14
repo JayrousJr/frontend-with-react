@@ -16,6 +16,7 @@ import {
   PencilIcon,
   PlusIcon,
   Trash2Icon,
+  LogOutIcon,
   UserMinusIcon,
   UserPlusIcon,
 } from "lucide-react"
@@ -93,14 +94,23 @@ import {
   WorkStatusPanel,
   type RecordActions,
 } from "./records-tabs"
+import { EmployeeContractsPanel } from "../contracts/employee-contracts"
+import { EmployeeExitsPanel } from "../exits/employee-exits"
+import { exitPath, newExitPath } from "../exits/utils"
 import { employeePath } from "./utils"
 import type { EmployeeData } from "./loader"
+import { EmployeePayPanel } from "./pay-tab"
+import { EmployeeSalaryPanel } from "./salary-tab"
 import { EmployeeStatusBadge } from "./shared"
 import { formatNida, formatTin } from "./utils"
 
 const TABS = [
   "overview",
   "employment",
+  "contracts",
+  "salary",
+  "pay",
+  "exits",
   "contacts",
   "documents",
   "qualifications",
@@ -173,6 +183,11 @@ const EmployeeDetailsPage = () => {
     options,
     records,
     documentTypes,
+    contracts,
+    exits,
+    payItems,
+    payslips,
+    salaryHistory,
   } = data
   const [params, setParams] = useSearchParams()
   const [dialog, setDialog] = useState<DialogState | null>(null)
@@ -188,6 +203,13 @@ const EmployeeDetailsPage = () => {
 
   const latest = employments[0]
   const separated = Boolean(latest?.endDate)
+  // With exits, leaving goes through an exit case; a direct separation stays
+  // in the menu for recording past departures.
+  const canExit =
+    Boolean(exits) && hasPermission(user, PERMISSIONS.EXITS.MANAGE)
+  const openExit = exits?.find((x) =>
+    ["DRAFT", "PENDING_APPROVAL", "APPROVED"].includes(x.status)
+  )
   const assignments = employments.flatMap((em) => em.assignments)
   const recordActions: RecordActions = {
     canManage,
@@ -267,6 +289,20 @@ const EmployeeDetailsPage = () => {
                   <UserPlusIcon />
                   {t("employees.rehire.title")}
                 </Button>
+              ) : openExit ? (
+                <Button variant="outline" asChild>
+                  <Link to={exitPath(openExit.uniqueId)}>
+                    <LogOutIcon />
+                    {t("exits.employee.view")}
+                  </Link>
+                </Button>
+              ) : canExit ? (
+                <Button variant="outline" asChild>
+                  <Link to={newExitPath(e.uniqueId)}>
+                    <LogOutIcon />
+                    {t("exits.start")}
+                  </Link>
+                </Button>
               ) : (
                 <Button
                   variant="outline"
@@ -287,6 +323,16 @@ const EmployeeDetailsPage = () => {
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end">
+                  {!separated && canExit && !openExit && (
+                    <>
+                      <DropdownMenuItem
+                        onClick={() => setDialog({ kind: "separation" })}
+                      >
+                        {t("exits.separate_directly")}
+                      </DropdownMenuItem>
+                      <DropdownMenuSeparator />
+                    </>
+                  )}
                   {separated && (
                     <>
                       <DropdownMenuItem
@@ -352,6 +398,30 @@ const EmployeeDetailsPage = () => {
           <TabsTrigger value="employment">
             {t("employees.tabs.employment")}
           </TabsTrigger>
+          {contracts && (
+            <TabsTrigger value="contracts">
+              {t("employees.tabs.contracts")}
+              <Badge variant="secondary" className="ml-1">
+                {contracts.length}
+              </Badge>
+            </TabsTrigger>
+          )}
+          {salaryHistory && (
+            <TabsTrigger value="salary">
+              {t("employees.tabs.salary")}
+            </TabsTrigger>
+          )}
+          {payItems && (
+            <TabsTrigger value="pay">{t("employees.tabs.pay")}</TabsTrigger>
+          )}
+          {exits && (
+            <TabsTrigger value="exits">
+              {t("employees.tabs.exits")}
+              <Badge variant="secondary" className="ml-1">
+                {exits.length}
+              </Badge>
+            </TabsTrigger>
+          )}
           <TabsTrigger value="contacts">
             {t("employees.tabs.contacts")}
             <Badge variant="secondary" className="ml-1">
@@ -898,6 +968,51 @@ const EmployeeDetailsPage = () => {
             )}
           </Panel>
         </TabsContent>
+
+        {salaryHistory && (
+          <TabsContent value="salary" className="mt-4">
+            <EmployeeSalaryPanel
+              employeeUniqueId={e.uniqueId}
+              history={salaryHistory}
+              canManage={hasPermission(user, PERMISSIONS.CONTRACTS.MANAGE)}
+              onSaved={refresh}
+            />
+          </TabsContent>
+        )}
+
+        {payItems && (
+          <TabsContent value="pay" className="mt-4">
+            <EmployeePayPanel
+              employeeUniqueId={e.uniqueId}
+              items={payItems}
+              payslips={payslips ?? []}
+              canManage={hasPermission(user, PERMISSIONS.PAYROLL.MANAGE)}
+            />
+          </TabsContent>
+        )}
+
+        {exits && (
+          <TabsContent value="exits" className="mt-4">
+            <EmployeeExitsPanel
+              employeeUniqueId={e.uniqueId}
+              exits={exits}
+              canStart={canExit && !separated}
+            />
+          </TabsContent>
+        )}
+
+        {contracts && (
+          <TabsContent value="contracts" className="mt-4">
+            <EmployeeContractsPanel
+              employeeUniqueId={e.uniqueId}
+              contracts={contracts}
+              canCreate={
+                hasPermission(user, PERMISSIONS.CONTRACTS.MANAGE) &&
+                e.status !== "SEPARATED"
+              }
+            />
+          </TabsContent>
+        )}
 
         <TabsContent value="documents" className="mt-4">
           <DocumentsPanel

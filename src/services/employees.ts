@@ -56,13 +56,21 @@ export type MaritalStatus = (typeof MARITAL_STATUSES)[number]
 export const PENSION_SCHEMES = ["NSSF", "PSSSF", "OTHER"] as const
 export type PensionScheme = (typeof PENSION_SCHEMES)[number]
 
+/** Every way an employment can end (PRD §15.1). */
 export const SEPARATION_REASONS = [
   "RESIGNATION",
   "END_OF_CONTRACT",
   "RETIREMENT",
+  "EARLY_RETIREMENT",
+  "MEDICAL_RETIREMENT",
   "TERMINATION",
+  "PROBATION_NOT_CONFIRMED",
   "DISMISSAL",
   "REDUNDANCY",
+  "MUTUAL_AGREEMENT",
+  "ABSCONDED",
+  "TRANSFER_OUT",
+  "PUBLIC_INTEREST",
   "DEATH",
   "OTHER",
 ] as const

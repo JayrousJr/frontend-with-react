@@ -22,12 +22,25 @@ pnpm dev
 
 Point the frontend at the backend in `.env`:
 
-| Variable             | What it does                                                                                           |
-| -------------------- | ------------------------------------------------------------------------------------------------------ |
-| `VITE_API_URL`       | REST base URL, used for auth and file upload/download                                                  |
-| `VITE_GRAPHQL_URL`   | GraphQL gateway endpoint                                                                               |
-| `VITE_AUTH_STRATEGY` | `"jwt"` or `"session"`. Decides how the session is restored and how requests send credentials          |
-| `VITE_SENTRY_DSN`    | Optional. Turns on Sentry error reporting. The SDK is loaded lazily, so leaving it empty costs nothing |
+| Variable             | What it does                                                                                                        |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `VITE_API_URL`       | REST base URL, used for auth and file upload/download                                                               |
+| `VITE_GRAPHQL_URL`   | GraphQL gateway endpoint                                                                                            |
+| `VITE_AUTH_STRATEGY` | `"jwt"` or `"session"`. Decides how the session is restored and how requests send credentials                       |
+| `VITE_SENTRY_DSN`    | Optional. Turns on Sentry error reporting. The SDK is loaded lazily, so leaving it empty costs nothing              |
+| `API_PROXY_TARGET`   | Where the dev and preview servers send `/api` and the socket, e.g. `http://localhost:3005`. Not sent to the browser |
+
+### Using it from other computers
+
+The dev and preview servers listen on every network interface and pass `/api`
+and `/socket.io` on to `API_PROXY_TARGET`. With `VITE_API_URL="/api"` and
+`VITE_GRAPHQL_URL="/api/graphql"` (the defaults in `.env.example`), the
+browser reaches the API through the address it opened the app on. Another
+computer on the network then only needs `http://<this machine's IP>:<port>`,
+and the backend port can stay closed. If a firewall is on, open the frontend
+port, for example `sudo ufw allow from 192.168.0.0/16 to any port 5173 proto tcp`.
+Links in emails come from the backend's `FRONTEND_URL`, so set that to the
+network address as well if people open them from other machines.
 
 ## Scripts
 
@@ -165,6 +178,10 @@ Keep `maxSize` equal to the backend's `MAX_FILE_SIZE` (`storage.constants.ts`). 
 The theme is in `src/index.css`: a warm off-white background, near-black text and one orange accent called `signal` (`bg-signal`, `text-signal`), with a matching dark mode. Primary buttons are black. The orange is kept for a few things: focus rings, the route progress bar and small markers. Headings use JetBrains Mono and body text uses Geist. Corners are 6px. All animation is turned off for users who set reduced motion.
 
 The 403, 404, crash and "new version" screens share `src/components/status-page.tsx`. The smaller auth screens (forgot password, reset password) share `src/components/auth-shell.tsx`.
+
+Month fields use `MonthPicker` (`src/components/form/month-picker.tsx`) instead of `<input type="month">`, which looks different in every browser. Long history logs in side sheets are a timeline (`HistoryList`), not a table, because the sheet is narrow.
+
+Printable documents are PDFs the server makes. `PdfButtons` (`src/components/pdf-buttons.tsx`) gives a page Print and Download PDF buttons for a server path such as `payslipPdfPath(id)`. Don't add `window.print()` pages.
 
 All visible text, including aria-labels and error messages from route actions, goes through i18next. Outside components, use `i18n.t`. Keep `src/config/locales/en/translation.json` and `sw/translation.json` on the same keys.
 

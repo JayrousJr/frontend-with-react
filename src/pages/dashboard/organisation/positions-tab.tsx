@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/card"
 import { DataTable } from "@/components/ui/data-table"
 import type { Paginated, Position } from "@/services/organisation"
+import { gradeLabel } from "@/services/salary-scales"
 import type { OrganisationActions } from "./organisation"
 import { PositionActions, StatusBadge } from "./structure-tab"
 
@@ -68,6 +69,17 @@ export function PositionsTab({
       cell: ({ row }) => (
         <span className="text-muted-foreground">
           {row.original.reportsTo?.name ?? "—"}
+        </span>
+      ),
+    },
+    {
+      id: "grade",
+      header: t("organisation.fields.salary_grade"),
+      cell: ({ row }) => (
+        <span className="text-muted-foreground">
+          {row.original.salaryGrade
+            ? gradeLabel(row.original.salaryGrade)
+            : "—"}
         </span>
       ),
     },

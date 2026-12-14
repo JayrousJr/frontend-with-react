@@ -1,4 +1,6 @@
-import { gql } from "./api"
+import type { SeparationReason } from "./employees"
+import type { EmploymentType } from "./employees"
+import { api, gql } from "./api"
 
 /**
  * Runtime settings an administrator edits on the System settings page. The
@@ -33,6 +35,8 @@ export type OrganisationSettings = {
   email: string | null
   postalAddress: string | null
   physicalAddress: string | null
+  /** File uri of the logo printed on documents */
+  logoUri: string | null
 }
 
 export type GeneralSettings = {
@@ -71,6 +75,75 @@ export type EmployeeSettings = {
   requireChangeApproval: boolean
 }
 
+/** Prefixes for the codes the server gives new records, e.g. POS0007. */
+export type CodeSettings = {
+  orgUnitPrefix: string
+  positionPrefix: string
+  costCentrePrefix: string
+  workLocationPrefix: string
+  cadrePrefix: string
+  documentTypePrefix: string
+  salaryScalePrefix: string
+  payComponentPrefix: string
+  digits: number
+}
+
+export type ContractSettings = {
+  numberPrefix: string
+  numberDigits: number
+  allowedTypes: EmploymentType[]
+  requireReview: boolean
+  separateDuties: boolean
+  /** Days before expiry when HR is reminded, largest first */
+  reminderDays: number[]
+  maxProbationMonths: number
+  /** 0 for no limit */
+  maxFixedTermMonths: number
+  defaultNoticeDays: number
+  /** Empty uses the jurisdiction's labour law */
+  defaultFramework: string
+}
+
+/** How basic pay is set on contracts: from a salary grade, typed, or either. */
+export type PaySettings = {
+  useGrades: boolean
+  allowUngraded: boolean
+  /** Statutory rates are published by someone other than who drafted them */
+  separateDuties: boolean
+  /** Part-month pay is worked out by calendar days */
+  prorate: boolean
+  /** Approvals a pay run needs, each from a different person (1 to 3) */
+  approvalLevels: number
+  /** Net pay moving more than this percent on last month is flagged */
+  netChangePercent: number
+  salaryExpenseAccount: string
+  contributionsExpenseAccount: string
+  netPayAccount: string
+  deductionsAccount: string
+}
+
+export type ExitSettings = {
+  /** Off: a submitted exit goes straight to clearance */
+  requireApproval: boolean
+  separateDuties: boolean
+  /** The checklist each approved exit starts with */
+  clearanceItems: string[]
+  /** Final pay: one day's basic is the monthly basic divided by this */
+  dailyRateDivisor: number
+  noticePayReasons: SeparationReason[]
+  noticeRecoveryReasons: SeparationReason[]
+  /** Empty until a lawyer has confirmed which reasons earn severance */
+  severanceReasons: SeparationReason[]
+  severanceDaysPerYear: number
+  severanceMaxYears: number
+  severanceMinMonths: number
+  recoverLoans: boolean
+  /** Pay component codes that say how these are taxed and booked */
+  leavePayComponent: string | null
+  noticePayComponent: string | null
+  severanceComponent: string | null
+}
+
 export const WEEKDAYS = [
   "MONDAY",
   "TUESDAY",
@@ -94,6 +167,10 @@ export type Settings = {
   security: SecuritySettings
   retention: RetentionSettings
   employees: EmployeeSettings
+  contracts: ContractSettings
+  pay: PaySettings
+  exits: ExitSettings
+  codes: CodeSettings
   calendar: CalendarSettings
   updatedAt: string | null
 }
@@ -104,15 +181,25 @@ export type PublicSettings = GeneralSettings &
     allowSelfRegistration: boolean
     googleSignInEnabled: boolean
     passwordMinLength: number
+    /** For document headers */
+    organisationName: string
+    logoUri: string | null
   }
 
 export type UpdateSettingsInput = {
-  organisation?: Partial<OrganisationSettings>
+  organisation?: Partial<Omit<OrganisationSettings, "logoUri">> & {
+    /** An uploaded image; null removes the logo */
+    logoUniqueId?: string | null
+  }
   general?: Partial<GeneralSettings>
   localisation?: Partial<LocalisationSettings>
   security?: Partial<SecuritySettings>
   retention?: Partial<RetentionSettings>
   employees?: Partial<EmployeeSettings>
+  contracts?: Partial<ContractSettings>
+  pay?: Partial<PaySettings>
+  exits?: Partial<ExitSettings>
+  codes?: Partial<CodeSettings>
   calendar?: Partial<CalendarSettings>
 }
 
@@ -127,12 +214,14 @@ export const DEFAULT_PUBLIC_SETTINGS: PublicSettings = {
   allowSelfRegistration: false,
   googleSignInEnabled: false,
   passwordMinLength: 8,
+  organisationName: "",
+  logoUri: null,
 }
 
 const SETTINGS_FIELDS = `
   organisation {
     legalName tradingName registrationNumber tin classification jurisdiction
-    phone email postalAddress physicalAddress
+    phone email postalAddress physicalAddress logoUri
   }
   general { appName supportEmail }
   localisation { defaultLocale timezone currency dateFormat }
@@ -145,6 +234,25 @@ const SETTINGS_FIELDS = `
     numberPrefix numberDigits minimumAge retirementAge enforceHeadcount
     licenceWarningDays requireChangeApproval
   }
+  contracts {
+    numberPrefix numberDigits allowedTypes requireReview separateDuties
+    reminderDays maxProbationMonths maxFixedTermMonths defaultNoticeDays
+    defaultFramework
+  }
+  pay {
+    useGrades allowUngraded separateDuties prorate approvalLevels netChangePercent
+    salaryExpenseAccount contributionsExpenseAccount netPayAccount deductionsAccount
+  }
+  exits {
+    requireApproval separateDuties clearanceItems dailyRateDivisor noticePayReasons
+    noticeRecoveryReasons severanceReasons severanceDaysPerYear severanceMaxYears
+    severanceMinMonths recoverLoans leavePayComponent noticePayComponent severanceComponent
+  }
+  codes {
+    orgUnitPrefix positionPrefix costCentrePrefix workLocationPrefix
+    cadrePrefix documentTypePrefix salaryScalePrefix payComponentPrefix
+    digits
+  }
   calendar { workingDays weeklyHours }
   updatedAt
 `
@@ -154,6 +262,7 @@ query GetPublicSettings {
   getPublicSettings {
     appName supportEmail defaultLocale timezone currency dateFormat
     allowSelfRegistration googleSignInEnabled passwordMinLength
+    organisationName logoUri
   }
 }`
 
@@ -206,4 +315,34 @@ export async function updateSettings(
     { input: UpdateSettingsInput }
   >(UPDATE_SETTINGS, { input })
   return data.updateSettings
+}
+
+/** Uploads an image and makes it the logo on documents. */
+export async function uploadLogo(
+  file: File,
+  options: { onProgress: (percent: number) => void; signal: AbortSignal }
+): Promise<{ message: string; logoUri: string | null }> {
+  const form = new FormData()
+  form.append("file", file)
+  form.append("folder", "images/branding")
+  const { data } = await api.post<{ data: { uniqueId: string } }>(
+    "/files/upload",
+    form,
+    {
+      signal: options.signal,
+      onUploadProgress: (event) => {
+        if (event.total)
+          options.onProgress(Math.round((event.loaded * 100) / event.total))
+      },
+    }
+  )
+  return setLogo(data.data.uniqueId)
+}
+
+/** Sets or, with null, removes the logo. */
+export async function setLogo(
+  logoUniqueId: string | null
+): Promise<{ message: string; logoUri: string | null }> {
+  const saved = await updateSettings({ organisation: { logoUniqueId } })
+  return { message: saved.message, logoUri: saved.data.organisation.logoUri }
 }

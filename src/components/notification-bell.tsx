@@ -9,7 +9,6 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover"
-import { ScrollArea } from "@/components/ui/scroll-area"
 import { formatRelativeTime } from "@/lib/format"
 import { connectSocket } from "@/lib/socket"
 import { cn } from "@/lib/utils"
@@ -128,7 +127,10 @@ export default function NotificationBell() {
           <span className="sr-only">{t("notifications.aria_label")}</span>
         </Button>
       </PopoverTrigger>
-      <PopoverContent align="end" className="w-80 p-0">
+      <PopoverContent
+        align="end"
+        className="flex w-[min(20rem,calc(100vw-2rem))] flex-col overflow-hidden p-0"
+      >
         <div className="flex items-center justify-between border-b px-4 py-3">
           <p className="text-sm font-semibold">{t("notifications.title")}</p>
           {unreadCount > 0 && (
@@ -148,7 +150,9 @@ export default function NotificationBell() {
             {t("notifications.empty")}
           </p>
         ) : (
-          <ScrollArea className="max-h-96">
+          // A plain scrolling box: ScrollArea's viewport ignores a max-height
+          // on its root, so a long list ran past the panel.
+          <div className="max-h-[min(24rem,calc(var(--radix-popover-content-available-height)-4rem))] overflow-y-auto overscroll-contain">
             <ul className="divide-y">
               {items.map((notification) => (
                 <li key={notification.uniqueId}>
@@ -195,7 +199,7 @@ export default function NotificationBell() {
                 </li>
               ))}
             </ul>
-          </ScrollArea>
+          </div>
         )}
       </PopoverContent>
     </Popover>

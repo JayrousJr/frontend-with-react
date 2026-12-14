@@ -21,6 +21,10 @@ export function setDisplaySettings(next: DisplaySettings): void {
   display = next
 }
 
+export function getDisplaySettings(): DisplaySettings {
+  return display
+}
+
 function toDate(date: string | Date | null | undefined): Date | null {
   if (!date) return null
   const d = typeof date === "string" ? new Date(date) : date

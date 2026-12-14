@@ -261,12 +261,37 @@
         "structure": "Structure",
         "positions": "Positions",
         "cost_centres": "Cost centres",
-        "levels": "Levels"
+        "levels": "Levels",
+        "work_locations": "Work locations",
+        "cadres": "Cadres",
+        "calendar": "Calendar",
+        "salary_scales": "Salary scales"
       },
       "employees": {
         "title": "Employees",
         "list": "All employees",
-        "add": "Add employee"
+        "add": "Add employee",
+        "import": "Import",
+        "due": "Due dates",
+        "approvals": "Approvals"
+      },
+      "contracts": {
+        "title": "Contracts",
+        "list": "All contracts",
+        "awaiting": "Waiting for me",
+        "expiring": "Ending soon"
+      },
+      "exits": {
+        "title": "Exits",
+        "open": "In progress",
+        "awaiting": "Waiting for me",
+        "all": "All exits"
+      },
+      "payroll": {
+        "title": "Payroll",
+        "register": "Pay register",
+        "components": "Pay components",
+        "runs": "Pay runs"
       }
     }
   },
@@ -280,7 +305,71 @@
     "campaign_sent_title": "Campaign sent",
     "campaign_sent_message": "\"{{subject}}\" went out to your subscribers.",
     "campaign_failed_title": "Campaign failed",
-    "campaign_failed_message": "\"{{subject}}\" wasn't sent. Check the campaign and try again."
+    "campaign_failed_message": "\"{{subject}}\" wasn't sent. Check the campaign and try again.",
+    "change_requested": {
+      "title": "Change waiting for approval",
+      "message": "{{employee}} ({{number}}) has profile changes to approve."
+    },
+    "change_approved": {
+      "title": "Change approved",
+      "message": "Your changes to {{employee}} ({{number}}) were approved."
+    },
+    "change_rejected": {
+      "title": "Change rejected",
+      "message": "Your changes to {{employee}} ({{number}}) were rejected."
+    },
+    "licence_expiring": {
+      "title": "Licence expiring",
+      "message": "{{employee}}'s {{licence}} expires on {{date}}."
+    },
+    "licence_expired": {
+      "title": "Licence expired",
+      "message": "{{employee}}'s {{licence}} expired on {{date}}."
+    },
+    "contract_submitted": {
+      "title": "Contract waiting for you",
+      "message": "{{number}} for {{employee}} needs your review or approval."
+    },
+    "contract_approved": {
+      "title": "Contract approved",
+      "message": "{{number}} for {{employee}} was approved and can be issued."
+    },
+    "contract_returned": {
+      "title": "Contract returned",
+      "message": "{{number}} for {{employee}} came back for changes: {{note}}"
+    },
+    "contract_expiring": {
+      "title": "Contract ending soon",
+      "message": "{{employee}}'s contract {{number}} ends on {{date}}, in {{days}} days."
+    },
+    "contract_expired": {
+      "title": "Contract expired",
+      "message": "{{employee}}'s contract {{number}} ended on {{date}} and has no successor."
+    },
+    "exit_submitted": {
+      "title": "Exit waiting for you",
+      "message": "The exit for {{employee}} ({{number}}), last working day {{date}}, needs your approval."
+    },
+    "exit_approved": {
+      "title": "Exit approved",
+      "message": "The exit for {{employee}} was approved. Clearance can start."
+    },
+    "exit_returned": {
+      "title": "Exit returned",
+      "message": "The exit for {{employee}} came back for changes: {{note}}"
+    },
+    "pay_run_submitted": {
+      "title": "Pay run waiting for you",
+      "message": "The {{period}} pay run ({{run}}) needs your approval."
+    },
+    "pay_run_approved": {
+      "title": "Pay run approved",
+      "message": "The {{period}} pay run ({{run}}) is approved and can be posted."
+    },
+    "pay_run_returned": {
+      "title": "Pay run returned",
+      "message": "The {{period}} pay run ({{run}}) came back: {{note}}"
+    }
   },
   "validation": {
     "required": "Required",
@@ -340,7 +429,14 @@
       "whole_number": "Enter a whole number",
       "too_long": "Use at most {{max}} characters",
       "currency": "Use a three-letter currency code such as TZS",
-      "tin": "Enter the nine-digit TIN, such as 123-456-789"
+      "tin": "Enter the nine-digit TIN, such as 123-456-789",
+      "prefix": "Use letters, digits, - or / only.",
+      "working_days": "Pick at least one working day.",
+      "contract_types": "Allow at least one contract type.",
+      "reminder_days": "List up to six numbers from 1 to 365, separated by commas.",
+      "clearance_count": "At most {{max}} items.",
+      "clearance_length": "Each item can be at most {{max}} characters.",
+      "pay_basis": "Allow graded pay, ungraded pay, or both."
     },
     "organisation": {
       "title": "Organisation",
@@ -367,7 +463,122 @@
       "jurisdictions": {
         "MAINLAND": "Mainland Tanzania",
         "ZANZIBAR": "Zanzibar"
+      },
+      "logo": "Logo",
+      "logo_description": "Printed at the top of certificates and other documents. It saves as soon as the upload finishes.",
+      "logo_hint": "PNG, JPEG or WebP, up to {{size}}. A wide logo on a white or clear background prints best.",
+      "no_logo": "No logo",
+      "remove_logo": "Remove logo",
+      "logo_saved": "Logo saved",
+      "logo_removed": "Logo removed"
+    },
+    "employees": {
+      "title": "Employees",
+      "description": "Employee numbers, age limits and checks on changes.",
+      "number_prefix": "Number prefix",
+      "number_digits": "Number digits",
+      "minimum_age": "Minimum age at hire",
+      "retirement_age": "Retirement age",
+      "licence_warning_days": "Licence warning (days)",
+      "enforce_headcount": "Enforce approved headcount",
+      "enforce_headcount_description": "Refuse a hire or move into a position that is already full.",
+      "require_change_approval": "Approve profile changes",
+      "require_change_approval_description": "Changes to names, birth date, identity numbers and bank details wait for a second person with approval rights."
+    },
+    "calendar": {
+      "title": "Working calendar",
+      "description": "Used to count working days for leave and attendance.",
+      "working_days": "Working days",
+      "weekly_hours": "Weekly hours",
+      "days": {
+        "MONDAY": "Mon",
+        "TUESDAY": "Tue",
+        "WEDNESDAY": "Wed",
+        "THURSDAY": "Thu",
+        "FRIDAY": "Fri",
+        "SATURDAY": "Sat",
+        "SUNDAY": "Sun"
       }
+    },
+    "contracts": {
+      "title": "Contracts",
+      "description": "Numbering, approval steps and legal limits for employment contracts.",
+      "number_prefix": "Contract number prefix",
+      "number_digits": "Digits in the number",
+      "allowed_types": "Contract types in use",
+      "reminder_days": "Remind HR this many days before expiry",
+      "default_notice_days": "Default notice period (days)",
+      "max_probation_months": "Longest probation (months)",
+      "max_fixed_term_months": "Longest fixed term (months, 0 for no limit)",
+      "default_framework": "Governing law",
+      "default_framework_placeholder": "Leave blank to use the labour law of the organisation's jurisdiction",
+      "require_review": "Review before approval",
+      "require_review_description": "A reviewer, such as the line manager or legal, checks each contract before it goes to the approver.",
+      "separate_duties": "Separate duties",
+      "separate_duties_description": "Whoever prepared a contract can't review or approve it."
+    },
+    "codes": {
+      "title": "Codes",
+      "description": "The system gives each new record a code made of a prefix and a number, such as POS0007. Changing a prefix affects new records only.",
+      "orgUnitPrefix": "Units",
+      "positionPrefix": "Positions",
+      "costCentrePrefix": "Cost centres",
+      "workLocationPrefix": "Work locations",
+      "cadrePrefix": "Cadres",
+      "documentTypePrefix": "Document types",
+      "digits": "Digits after the prefix",
+      "salaryScalePrefix": "Salary scales",
+      "payComponentPrefix": "Pay components"
+    },
+    "exits": {
+      "title": "Exits",
+      "description": "How an employee's departure is approved and cleared.",
+      "require_approval": "Exits need approval",
+      "require_approval_description": "When off, a submitted exit goes straight to clearance.",
+      "separate_duties": "Someone else approves",
+      "separate_duties_description": "The person who started an exit cannot approve or return it.",
+      "clearance_items": "Clearance checklist",
+      "clearance_items_description": "One item per line. Each approved exit starts with this list; items can be added or waived per exit.",
+      "final_pay": "Final pay",
+      "final_pay_description": "Rules used when final pay is prepared for an exit. Whether notice pay and severance are owed depends on the reason, the service and the law, so the reason lists start empty. Have your lawyer confirm them before you fill them in. Anything the rules don't cover can be added to final pay by hand.",
+      "daily_rate_divisor": "Days in a month for pay per day",
+      "severance_days_per_year": "Severance days per year",
+      "severance_max_years": "Years counted at most",
+      "severance_min_months": "Months of service needed",
+      "daily_rate_help": "Pay per day for leave and severance is the monthly basic divided by the first number. Notice is counted in calendar days and valued at basic × 12 ÷ 365. ELRA s.42 sets severance at 7 days' basic pay per completed year, up to 10 years, after 12 months of service.",
+      "severance_reasons": "Reasons that earn severance",
+      "severance_reasons_description": "ELRA s.42 points to termination by the employer; it excludes, among others, fair dismissal for misconduct and retirement.",
+      "notice_pay_reasons": "Reasons where the employer pays notice not given",
+      "notice_pay_reasons_description": "The shortfall against the contract's notice is paid as pay in lieu of notice.",
+      "notice_recovery_reasons": "Reasons where notice not given is deducted",
+      "notice_recovery_reasons_description": "The shortfall is deducted from final pay, where the contract allows it.",
+      "recover_loans": "Deduct loan balances",
+      "recover_loans_description": "What is left of each loan or advance is deducted from final pay instead of the monthly instalment.",
+      "leave_pay_component": "Leave pay component",
+      "notice_pay_component": "Notice pay component",
+      "severance_component": "Severance component",
+      "no_component": "None (taxable earning)",
+      "components_help": "Earning components that say how each payment is taxed and booked. Leave one empty and the payment counts as a taxable earning."
+    },
+    "pay": {
+      "title": "Pay",
+      "description": "How basic pay is set on contracts, how part months are paid, who approves pay runs and which accounts a posted run is booked to. Salary scales are under Organisation; pay components are under Payroll.",
+      "use_grades": "Pay from salary grades",
+      "use_grades_description": "Contracts can take their basic pay from a grade on a salary scale.",
+      "allow_ungraded": "Ungraded pay",
+      "allow_ungraded_description": "Contracts can carry an amount without a grade. Turn this off to require a grade on every contract.",
+      "prorate": "Prorate part months",
+      "prorate_description": "Someone who joins or leaves mid-month is paid for the calendar days they were employed.",
+      "separate_duties": "Separate preparing and approving",
+      "separate_duties_description": "Whoever drafts a statutory rate can't publish it, and whoever calculates or submits a pay run can't approve it.",
+      "approval_levels": "Approvals per pay run",
+      "net_change_percent": "Flag net pay changes above (%)",
+      "runs_help": "Each approval comes from a different person with payroll approval rights. A payslip is flagged when net pay moves by more than the given percent on the last posted month; 0 turns the check off.",
+      "salary_expense_account": "Salary expense account",
+      "contributions_expense_account": "Employer contributions expense account",
+      "net_pay_account": "Net pay account",
+      "deductions_account": "Deductions payable account",
+      "accounts_help": "Posting debits earnings and employer contributions to the expense accounts and credits net pay and deductions to the others. A component can name its own accounts instead."
     }
   },
   "organisation": {
@@ -377,7 +588,12 @@
       "structure": "Structure",
       "positions": "Positions",
       "cost_centres": "Cost centres",
-      "levels": "Levels"
+      "levels": "Levels",
+      "work_locations": "Work locations",
+      "cadres": "Cadres",
+      "calendar": "Calendar",
+      "document_types": "Document types",
+      "salary_scales": "Salary scales"
     },
     "open": "Open",
     "closed": "Closed",
@@ -420,7 +636,16 @@
       "legal_entity": "Legal entity",
       "active": "Active",
       "filled": "Filled",
-      "vacant": "Vacant"
+      "vacant": "Vacant",
+      "region": "Region",
+      "address": "Address",
+      "cadre": "Cadre",
+      "promotion_after_years": "Years before promotion",
+      "scheme_of_service": "Scheme of service",
+      "entry_requirements": "Entry requirements",
+      "confidential": "Confidential",
+      "has_expiry": "Has an expiry date",
+      "salary_grade": "Salary grade"
     },
     "unit": {
       "add": "Add unit",
@@ -502,7 +727,61 @@
         "unitCount": "Units",
         "usageCount": "Used by"
       }
-    }
+    },
+    "work_location": {
+      "text": "Duty stations and offices where people work. An employment can name one.",
+      "add": "Add work location",
+      "edit": "Edit work location",
+      "search": "Search work locations",
+      "used_by": "Employments",
+      "active_text": "Inactive locations stay on past records but can't be picked for new ones.",
+      "delete_title": "Delete {{name}}?",
+      "delete_text": "Only for locations added by mistake. One that is in use can't be deleted; mark it inactive instead."
+    },
+    "cadre": {
+      "text": "Schemes of service for public-sector posts. A position can belong to one cadre, and the promotion period drives the promotions due list.",
+      "add": "Add cadre",
+      "edit": "Edit cadre",
+      "search": "Search cadres",
+      "used_by": "Positions",
+      "active_text": "Inactive cadres stay on positions that have them but can't be picked again.",
+      "delete_title": "Delete {{name}}?",
+      "delete_text": "Only for cadres added by mistake. One that positions use can't be deleted."
+    },
+    "document_type": {
+      "text": "The kinds of document HR keeps on file. Confidential types are shown only to people who may see identity numbers.",
+      "add": "Add document type",
+      "edit": "Edit document type",
+      "used_by": "Documents",
+      "rules": "Rules",
+      "confidential_text": "Listed and opened only by people with access to sensitive employee data.",
+      "expiry_text": "Asks for an expiry date when a document of this type is uploaded.",
+      "active_text": "Inactive types stay on existing documents but can't be picked for new uploads.",
+      "delete_title": "Delete {{name}}?",
+      "delete_text": "Only for types added by mistake. One with documents can't be deleted."
+    },
+    "calendar": {
+      "title": "Public holidays {{year}}",
+      "text": "Holidays are skipped when working days are counted. Eid and Maulid follow the moon, so add them by hand once the dates are announced.",
+      "add": "Add holiday",
+      "edit": "Edit holiday",
+      "add_standard": "Add standard holidays",
+      "previous": "Previous year",
+      "next": "Next year",
+      "date": "Date",
+      "day": "Day",
+      "empty": "No holidays for this year yet. Add the standard ones to start.",
+      "delete_title": "Delete {{name}}?",
+      "delete_text": "The day will count as a working day again.",
+      "counter": "Count working days",
+      "counter_text": "Uses the working days in system settings and the holidays above, as leave will.",
+      "from": "From",
+      "to": "To",
+      "count": "Count",
+      "result_one": "{{count}} working day, with {{holidays}} holiday skipped.",
+      "result_other": "{{count}} working days, with {{holidays}} holidays skipped."
+    },
+    "code_generated": "Generated when saved"
   },
   "employees": {
     "title": "Employees",
@@ -531,13 +810,20 @@
       "overview": "Overview",
       "employment": "Employment",
       "contacts": "Contacts",
-      "history": "History"
+      "history": "History",
+      "documents": "Documents",
+      "qualifications": "Qualifications",
+      "contracts": "Contracts",
+      "exits": "Exits",
+      "pay": "Pay",
+      "salary": "Salary"
     },
     "sections": {
       "personal": "Personal details",
       "identification": "Identification",
       "contact": "Contact details",
-      "employment": "Employment"
+      "employment": "Employment",
+      "bank": "Bank account"
     },
     "fields": {
       "employeeNumber": "Employee number",
@@ -584,7 +870,34 @@
       "retirementDate": "Retirement due",
       "kind": "Type",
       "actingPosition": "Acting position",
-      "contact": "Contact"
+      "contact": "Contact",
+      "workLocation": "Work location",
+      "costCentre": "Cost centre",
+      "confirmationDate": "Confirmed on",
+      "appointmentAuthority": "Appointment authority",
+      "bankName": "Bank",
+      "bankBranch": "Branch",
+      "bankAccountName": "Account name",
+      "bankAccountNumber": "Account number",
+      "heslbBeneficiary": "HESLB loan beneficiary",
+      "workStatus": "Work status",
+      "startDate": "Start date",
+      "documentType": "Document type",
+      "title": "Title",
+      "issuedOn": "Issued on",
+      "expiresOn": "Expires on",
+      "level": "Level",
+      "qualificationTitle": "Qualification",
+      "fieldOfStudy": "Field of study",
+      "institution": "Institution",
+      "country": "Country",
+      "awardYear": "Year awarded",
+      "grade": "Grade or class",
+      "certificate": "Certificate on file",
+      "licenceName": "Licence",
+      "issuingBody": "Issuing body",
+      "licenceNumber": "Licence number",
+      "licenceCopy": "Copy on file"
     },
     "values": {
       "PERMANENT": "Permanent",
@@ -624,18 +937,48 @@
       "SIBLING": "Brother or sister",
       "GUARDIAN": "Guardian",
       "RELATIVE": "Other relative",
-      "FRIEND": "Friend"
+      "FRIEND": "Friend",
+      "AT_WORK": "At work",
+      "ON_LEAVE": "On leave",
+      "SICK_LEAVE": "Sick leave",
+      "STUDY_LEAVE": "Study leave",
+      "SUSPENDED": "Suspended",
+      "SECONDED": "Seconded",
+      "PRIMARY": "Primary (PSLE)",
+      "CSEE": "Form four (CSEE)",
+      "ACSEE": "Form six (ACSEE)",
+      "CERTIFICATE": "Certificate",
+      "DIPLOMA": "Diploma",
+      "ADVANCED_DIPLOMA": "Advanced diploma",
+      "BACHELOR": "Bachelor's degree",
+      "POSTGRADUATE_DIPLOMA": "Postgraduate diploma",
+      "MASTERS": "Master's degree",
+      "DOCTORATE": "Doctorate",
+      "PROFESSIONAL": "Professional",
+      "EARLY_RETIREMENT": "Early retirement",
+      "MEDICAL_RETIREMENT": "Medical retirement",
+      "PROBATION_NOT_CONFIRMED": "Not confirmed after probation",
+      "MUTUAL_AGREEMENT": "Mutual agreement",
+      "ABSCONDED": "Absconded",
+      "TRANSFER_OUT": "Transfer to another employer",
+      "PUBLIC_INTEREST": "Removal in the public interest"
     },
     "form": {
       "subtitle": "The person's details and the position they are hired into.",
       "number_auto": "Generated when saved",
       "masked": "Identity numbers are partly hidden. You need permission to see or change them in full.",
-      "employment_text": "The position must be open on the hire date and, unless settings say otherwise, have a free place."
+      "employment_text": "The position must be open on the hire date and, unless settings say otherwise, have a free place.",
+      "bank_text": "Where salary is paid. Needed before the first payroll.",
+      "heslb_text": "Turn on if HESLB has asked the employer to deduct loan repayments.",
+      "from_position": "From the position",
+      "authority_placeholder": "e.g. Permanent Secretary, letter Ref. AB/123/01"
     },
     "errors": {
       "nida": "Enter the 20-digit NIDA number, such as 19900101-12345-00001-12",
       "pension_scheme": "Choose the scheme this number belongs to",
-      "phone_or_email": "Give a phone number or an email address"
+      "phone_or_email": "Give a phone number or an email address",
+      "bank_account": "Use 5 to 34 letters or digits.",
+      "bank_name": "Give the bank for this account."
     },
     "duplicates": {
       "title": "Possible duplicate",
@@ -679,7 +1022,12 @@
       "cancel": "Cancel",
       "cancel_title": "Cancel this placement?",
       "cancel_text": "Use this for a placement recorded by mistake: {{position}}. If it is a transfer or promotion, the previous position runs on in its place.",
-      "cancel_confirm": "Cancel placement"
+      "cancel_confirm": "Cancel placement",
+      "confirm": "Confirm",
+      "confirm_title": "Confirm appointment",
+      "confirm_text": "Probation ends {{date}}. Pick the date the appointment was confirmed.",
+      "on_probation": "On probation",
+      "authority": "Authority: {{authority}}"
     },
     "contacts": {
       "add": "Add contact",
@@ -688,6 +1036,159 @@
       "none": "No contacts yet.",
       "delete_title": "Delete {{name}}?",
       "delete_text": "The contact is removed from this employee's record."
+    },
+    "expiry": {
+      "EXPIRED": "Expired",
+      "EXPIRING": "Expiring soon",
+      "VALID": "Valid",
+      "NO_EXPIRY": "No expiry"
+    },
+    "work_status": {
+      "title": "Work status",
+      "text": "Periods when the employee is away from normal duty. Outside them the employee counts as at work.",
+      "add": "Record status",
+      "edit": "Edit status",
+      "none": "No periods recorded.",
+      "open_ended": "Until further notice",
+      "dialog_text": "Leave the end date empty if it isn't known yet.",
+      "delete_title": "Remove this period?",
+      "delete_text": "Only for periods recorded by mistake."
+    },
+    "documents": {
+      "text": "Certificates, contracts and other files kept on the personal file.",
+      "upload": "Upload document",
+      "edit": "Edit document",
+      "none": "No documents yet.",
+      "file": "File",
+      "file_text": "PDF, image, Word or Excel, up to 10 MB.",
+      "uploaded": "Uploaded",
+      "open": "Open",
+      "confidential_text": "This type is confidential: only people with access to sensitive data will see it.",
+      "none_linked": "None",
+      "delete_title": "Delete {{name}}?",
+      "delete_text": "The file is removed. Qualifications or licences that point to it are kept without the link.",
+      "fix_fields": "Fill in the details above, then try again.",
+      "type_first": "Choose the document type first. PDF, image, Word or Excel, up to 10 MB."
+    },
+    "qualifications": {
+      "title": "Qualifications",
+      "text": "Academic and professional qualifications, highest first.",
+      "add": "Add qualification",
+      "edit": "Edit qualification",
+      "none": "No qualifications recorded.",
+      "verified": "Verified",
+      "unverified": "Not verified",
+      "verify": "Mark verified",
+      "unverify": "Remove verification",
+      "title_placeholder": "e.g. Bachelor of Commerce",
+      "delete_title": "Delete {{name}}?",
+      "delete_text": "The qualification is removed from the record."
+    },
+    "licences": {
+      "title": "Professional licences",
+      "text": "Practising licences and registrations. HR is reminded before one expires.",
+      "add": "Add licence",
+      "edit": "Edit licence",
+      "none": "No licences recorded.",
+      "dialog_text": "With an expiry date, HR gets a reminder ahead of time.",
+      "name_placeholder": "e.g. Registered nurse practising licence",
+      "delete_title": "Delete {{name}}?",
+      "delete_text": "The licence is removed from the record."
+    },
+    "import": {
+      "title": "Import employees",
+      "subtitle": "Add many employees at once from a CSV file, up to {{max}} rows.",
+      "file_title": "File",
+      "file_text": "Download the template, fill in one employee per row, then check the file. Nothing is saved until every row passes.",
+      "template": "Download template",
+      "file": "CSV file",
+      "ignore_duplicates": "Import possible duplicates",
+      "ignore_duplicates_text": "Save rows whose name and date of birth match an existing employee. Matching identity numbers are always refused.",
+      "check": "Check file",
+      "checking": "Checking...",
+      "import_one": "Import {{count}} employee",
+      "import_other": "Import {{count}} employees",
+      "importing": "Importing...",
+      "all_or_nothing": "Either every row is saved or none is.",
+      "columns_title": "Columns",
+      "columns_text": "Column names are not case sensitive. Positions, work locations and cost centres are given by code.",
+      "column": "Column",
+      "required": "Required",
+      "format": "Format",
+      "yes": "Yes",
+      "line": "Line",
+      "problems": "Problems",
+      "row_ok": "Ready",
+      "saved_text": "The employees are on the list now.",
+      "errors_text": "Fix the rows below and check the file again.",
+      "ready_text": "Every row passed. Import to save them.",
+      "view_list": "Go to employees",
+      "formats": {
+        "dateOfBirth": "YYYY-MM-DD or DD/MM/YYYY",
+        "hireDate": "YYYY-MM-DD or DD/MM/YYYY",
+        "probationEndDate": "YYYY-MM-DD or DD/MM/YYYY",
+        "positionCode": "Code of an open position",
+        "employmentType": "PERMANENT, FIXED_TERM, SPECIFIC_TASK, PART_TIME, SEASONAL, CASUAL or INTERNSHIP",
+        "employeeNumber": "Left empty, a number is generated",
+        "gender": "MALE or FEMALE (M or F)",
+        "maritalStatus": "SINGLE, MARRIED, DIVORCED, WIDOWED or SEPARATED",
+        "nationality": "Two-letter country code; TZ if empty",
+        "nidaNumber": "20 digits",
+        "tin": "9 digits",
+        "pensionScheme": "NSSF, PSSSF or OTHER",
+        "heslbBeneficiary": "Yes or no",
+        "workLocationCode": "Code of a work location",
+        "costCentreCode": "Code of a cost centre",
+        "bankAccountNumber": "5 to 34 letters or digits"
+      },
+      "read_failed": "The file could not be read.",
+      "file_hint": "A CSV file made from the template, up to 2 MB."
+    },
+    "approvals": {
+      "title": "Change approvals",
+      "subtitle": "Profile changes to names, identity numbers and bank details wait here for a second person.",
+      "employee": "Employee",
+      "changes": "Changes",
+      "requested": "Requested",
+      "approve": "Approve",
+      "reject": "Reject",
+      "withdraw": "Withdraw",
+      "approve_title": "Approve changes",
+      "reject_title": "Reject changes",
+      "note": "Note (optional)",
+      "decision_text_one": "{{count}} change to {{name}}'s record.",
+      "decision_text_other": "{{count}} changes to {{name}}'s record.",
+      "statuses": {
+        "PENDING": "Waiting",
+        "APPROVED": "Approved",
+        "REJECTED": "Rejected",
+        "CANCELLED": "Withdrawn"
+      }
+    },
+    "due": {
+      "title": "Due dates",
+      "subtitle": "Contracts, probations, retirements, licences and promotions that need attention soon.",
+      "tabs": {
+        "probations": "Probation",
+        "retirements": "Retirement",
+        "licences": "Licences",
+        "promotions": "Promotion",
+        "contracts": "Contracts"
+      },
+      "probations_text": "Probations ending in the next 30 days and not yet confirmed, including overdue ones.",
+      "retirements_text": "Employees reaching the retirement age in system settings within 12 months.",
+      "licences_text": "Licences that have expired or expire within the warning period in system settings.",
+      "promotions_text": "Employees who have held their position as long as their cadre's promotion period, or will within 90 days.",
+      "none": "Nothing due.",
+      "when": "When",
+      "eligible_from": "Eligible from",
+      "years_in_position": "Years in position",
+      "today": "Today",
+      "in_days_one": "In {{count}} day",
+      "in_days_other": "In {{count}} days",
+      "overdue_one": "{{count}} day overdue",
+      "overdue_other": "{{count}} days overdue",
+      "contracts_text": "Contracts in force that end within 90 days. Renew or amend them before they lapse."
     }
   },
   "history": {
@@ -695,5 +1196,1080 @@
     "action": "Action",
     "changes": "Changes",
     "by": "By"
+  },
+  "contracts": {
+    "title": "Contracts",
+    "subtitle": "Employment contracts, from draft to signature, with every amendment kept as a version.",
+    "search": "Search by number, employee or position",
+    "add": "New contract",
+    "renew": "Renew",
+    "discard": "Discard draft",
+    "discard_title": "Discard this draft?",
+    "discard_text": "Draft {{number}} will be deleted. Earlier versions are not affected.",
+    "version": "Version {{version}}",
+    "open_ended": "Open-ended",
+    "expired_ago_one": "Expired {{count}} day ago",
+    "expired_ago_other": "Expired {{count}} days ago",
+    "days_left_one": "{{count}} day left",
+    "days_left_other": "{{count}} days left",
+    "per": {
+      "MONTHLY": "a month",
+      "WEEKLY": "a week",
+      "DAILY": "a day",
+      "HOURLY": "an hour"
+    },
+    "frequencies": {
+      "MONTHLY": "Monthly",
+      "WEEKLY": "Weekly",
+      "DAILY": "Daily",
+      "HOURLY": "Hourly"
+    },
+    "statuses": {
+      "DRAFT": "Draft",
+      "IN_REVIEW": "In review",
+      "PENDING_APPROVAL": "Awaiting approval",
+      "APPROVED": "Approved",
+      "ISSUED": "Issued",
+      "SIGNED": "Signed",
+      "ACTIVE": "Active",
+      "SUPERSEDED": "Superseded",
+      "EXPIRED": "Expired",
+      "TERMINATED": "Terminated",
+      "CANCELLED": "Cancelled"
+    },
+    "actions": {
+      "CREATED": "Drafted",
+      "AMENDED": "Amendment started",
+      "SUBMITTED": "Submitted",
+      "REVIEWED": "Reviewed",
+      "RETURNED": "Returned",
+      "WITHDRAWN": "Withdrawn",
+      "APPROVED": "Approved",
+      "ISSUED": "Issued",
+      "SIGNED": "Signed",
+      "ACTIVATED": "Took effect",
+      "SUPERSEDED": "Superseded",
+      "EXPIRED": "Expired",
+      "TERMINATED": "Terminated",
+      "RESTORED": "Restored",
+      "CANCELLED": "Cancelled"
+    },
+    "views": {
+      "all": "All contracts",
+      "awaiting": "Waiting for me",
+      "expiring": "Ending in {{days}} days"
+    },
+    "history_filter": "Versions",
+    "include_history": "Include superseded and cancelled",
+    "fields": {
+      "contractNumber": "Contract",
+      "employee": "Employee",
+      "position": "Position",
+      "contractType": "Type",
+      "startDate": "Start date",
+      "endDate": "End date",
+      "basicSalary": "Basic salary",
+      "signedOn": "Signed on",
+      "document": "Signed copy",
+      "employerName": "Employer",
+      "weeklyHours": "Weekly hours",
+      "workingSchedule": "Working schedule",
+      "probationMonths": "Probation (months)",
+      "noticePeriodDays": "Notice period (days)",
+      "governingFramework": "Governing law",
+      "otherTerms": "Other terms",
+      "allowance": "Allowance or benefit",
+      "amount": "Amount",
+      "version": "Version",
+      "amendmentReason": "Reason for amendment",
+      "when": "When",
+      "step": "Step",
+      "by": "By",
+      "note": "Note",
+      "currency": "Currency",
+      "payFrequency": "Paid",
+      "salaryGrade": "Salary grade",
+      "salaryStep": "Step",
+      "pay_component": "Pay component"
+    },
+    "steps": {
+      "note_required": "Give a reason first.",
+      "reason": "Reason",
+      "note": "Note (optional)",
+      "submit": {
+        "title": "Submit for review",
+        "text": "{{number}} for {{name}} goes to the next step. You can't edit it unless it is returned or withdrawn.",
+        "action": "Submit"
+      },
+      "review": {
+        "title": "Mark as reviewed",
+        "text": "{{number}} for {{name}} moves on to approval.",
+        "action": "Mark reviewed"
+      },
+      "approve": {
+        "title": "Approve contract",
+        "text": "{{number}} for {{name}} will be ready to issue to the employee.",
+        "action": "Approve"
+      },
+      "return": {
+        "title": "Return for changes",
+        "text": "{{number}} goes back to draft. The preparer sees your reason.",
+        "action": "Return"
+      },
+      "withdraw": {
+        "title": "Withdraw to draft",
+        "text": "{{number}} leaves the approval queue and goes back to draft so it can be changed.",
+        "action": "Withdraw"
+      },
+      "issue": {
+        "title": "Issue to employee",
+        "text": "Record that {{number}} has been given to {{name}} to sign.",
+        "action": "Issue"
+      },
+      "cancel": {
+        "title": "Cancel contract",
+        "text": "{{number}} for {{name}} will be cancelled and can't be used again.",
+        "action": "Cancel contract"
+      }
+    },
+    "sign": {
+      "title": "Record signature",
+      "text_now": "The contract takes effect as soon as it is signed, because its start date has passed. Any contract it replaces ends the day before.",
+      "text_later": "The contract takes effect on its start date. The daily job switches it on that morning.",
+      "action": "Record signature",
+      "no_document": "No copy attached",
+      "document_hint": "Pick a copy already on the employee's file, or upload the scan below.",
+      "upload": "Upload the signed copy",
+      "upload_text": "PDF or image, up to 10 MB. It is filed on the employee's Documents tab.",
+      "copy_title": "Signed contract {{number}} v{{version}}",
+      "no_type": "The contract document type is missing or switched off."
+    },
+    "amend": {
+      "title": "Amend contract",
+      "text": "This starts version {{version}} of {{number}} as a draft, with the current terms copied in. The signed version stays in force until the new one is signed.",
+      "action": "Amend",
+      "reason": "Reason for amendment",
+      "placeholder": "e.g. Salary review for 2027"
+    },
+    "returned_by": "Returned by {{name}} on {{date}}",
+    "amendment_of": "Amends version {{version}}",
+    "sections": {
+      "terms": "Terms",
+      "terms_draft": "Editable while the contract is a draft.",
+      "terms_frozen": "Locked. Changes need an amendment.",
+      "allowances": "Allowances and benefits",
+      "approval": "Approval",
+      "versions": "Versions",
+      "versions_text": "Each amendment is a new version. Open one to see its terms.",
+      "history": "History",
+      "history_text": "Every step this version has been through."
+    },
+    "hours_one": "{{count}} hour",
+    "hours_other": "{{count}} hours",
+    "months_one": "{{count}} month",
+    "months_other": "{{count}} months",
+    "days_one": "{{count}} day",
+    "days_other": "{{count}} days",
+    "no_probation": "None",
+    "no_allowances": "No allowances.",
+    "in_kind": "In kind",
+    "trail": {
+      "prepared": "Prepared",
+      "submitted": "Submitted",
+      "reviewed": "Reviewed",
+      "approved": "Approved",
+      "issued": "Issued",
+      "signed": "Signed",
+      "ended": "Ended"
+    },
+    "no_copy": "No copy attached",
+    "ended_by_separation": "Ended by the employee's separation",
+    "original": "Original",
+    "system": "System",
+    "employee": {
+      "current": "{{number}} is in force.",
+      "none_active": "No contract is in force.",
+      "empty": "No contracts yet."
+    },
+    "form": {
+      "required": "Required",
+      "whole_number": "Enter a whole number up to {{max}}",
+      "money": "Enter an amount such as 1250000 or 1250000.50",
+      "currency": "Use a three-letter code such as TZS",
+      "hours": "Enter up to 45 hours, with one decimal at most",
+      "end_required": "This type of contract needs an end date",
+      "no_end": "A permanent contract has no end date",
+      "end_after_start": "The end date can't be before the start date",
+      "new_title": "New contract",
+      "edit_title": "Edit {{number}} (version {{version}})",
+      "renew_title": "Renew {{number}}",
+      "save": "Save draft",
+      "draft_note": "The contract is saved as a draft. Nothing is sent for approval until you submit it.",
+      "amendment": "Amendment",
+      "engagement": "Engagement",
+      "engagement_text": "Fixed-term, seasonal and internship contracts need an end date. Permanent contracts can't have one.",
+      "pay": "Pay and hours",
+      "schedule_placeholder": "e.g. Monday to Friday, 08:00 to 17:00",
+      "allowances_text": "Leave the amount blank for a benefit in kind, such as housing.",
+      "add_allowance": "Add",
+      "allowance_placeholder": "e.g. Transport",
+      "remove_allowance": "Remove",
+      "legal": "Parties and law",
+      "pay_basis": "How pay is set",
+      "basis": {
+        "GRADED": "From a salary grade",
+        "UNGRADED": "Ungraded (amount typed in)"
+      },
+      "graded_text": "Basic pay comes from the grade. A stepped grade sets the amount; a banded grade takes an amount inside its band.",
+      "ungraded_text": "Type the basic pay agreed with the employee.",
+      "pick_grade": "Pick a grade",
+      "no_grades": "No grades yet. Add them under Organisation, Salary scales.",
+      "step_option": "Step {{step}}: {{amount}}",
+      "from_step": "Set by the step",
+      "from_scale": "From the scale",
+      "band_hint": "Between {{min}} and {{max}}.",
+      "within_band": "Must be between {{min}} and {{max}} for this grade.",
+      "no_component": "Not linked"
+    },
+    "step_n": "step {{step}}",
+    "paid_as": "Paid as {{name}}"
+  },
+  "exits": {
+    "title": "Exits",
+    "subtitle": "Employees leaving, from notice through approval and clearance to the end of employment.",
+    "search": "Search by name or number",
+    "start": "Start exit",
+    "separate_directly": "Record a past separation",
+    "discard": "Delete draft",
+    "discard_title": "Delete this draft exit?",
+    "discard_text": "The draft exit for {{name}} will be removed. Nothing on the employee's record changes.",
+    "returned_by": "Returned by {{name}} on {{date}}",
+    "views": {
+      "open": "In progress",
+      "awaiting": "Waiting for me",
+      "all": "All exits"
+    },
+    "statuses": {
+      "DRAFT": "Draft",
+      "PENDING_APPROVAL": "Awaiting approval",
+      "APPROVED": "In clearance",
+      "COMPLETED": "Completed",
+      "CANCELLED": "Cancelled"
+    },
+    "actions": {
+      "CREATED": "Started",
+      "SUBMITTED": "Submitted",
+      "APPROVED": "Approved",
+      "RETURNED": "Returned",
+      "WITHDRAWN": "Withdrawn",
+      "COMPLETED": "Completed",
+      "CANCELLED": "Cancelled",
+      "REVERSED": "Separation cancelled"
+    },
+    "fields": {
+      "employee": "Employee",
+      "position": "Position",
+      "reason": "Reason",
+      "noticeDate": "Notice date",
+      "lastWorkingDay": "Last working day",
+      "hireDate": "Hire date",
+      "requiredNotice": "Notice required",
+      "noticeGiven": "Notice given",
+      "note": "Note",
+      "when": "When",
+      "step": "Step",
+      "by": "By"
+    },
+    "notice": {
+      "short_one": "{{count}} day short",
+      "short_other": "{{count}} days short",
+      "shortfall": "{{given}} of notice, {{short}} short of the contract. Final pay will need to cover the difference.",
+      "enough": "{{given}} of notice, which meets the contract."
+    },
+    "form": {
+      "new_title": "Start an exit",
+      "edit_title": "Edit exit",
+      "save": "Save draft",
+      "details": "Why and when",
+      "details_text": "The exit starts as a draft. Nothing changes on the employee's record until it is completed.",
+      "dates": "Dates to go by",
+      "contract_end": "Contract ends",
+      "retirement_date": "Reaches retirement age",
+      "use": "Use",
+      "after_hire": "Must be on or after the hire date, {{date}}.",
+      "notice_after_last": "Notice cannot come after the last working day."
+    },
+    "reason_help": {
+      "RESIGNATION": "The employee gives notice. Record the day notice was given; any notice not worked shows up for final pay.",
+      "END_OF_CONTRACT": "A fixed-term contract runs out and is not renewed. The last working day is normally the contract's end date.",
+      "RETIREMENT": "Compulsory retirement at the age set in employee settings. Tell the pension fund ahead of the last day.",
+      "EARLY_RETIREMENT": "Voluntary retirement before the compulsory age, where the pension scheme allows it.",
+      "MEDICAL_RETIREMENT": "Retirement on medical grounds after a medical board finds the employee unfit to continue.",
+      "TERMINATION": "The employer ends the employment for a fair reason (capacity, conduct or operational needs) after a fair procedure (ELRA s.37).",
+      "PROBATION_NOT_CONFIRMED": "The appointment is not confirmed at the end of probation.",
+      "DISMISSAL": "Summary dismissal for serious misconduct after a disciplinary hearing. No notice period applies.",
+      "REDUNDANCY": "Retrenchment for operational requirements. Consultation (ELRA s.38) and severance pay apply.",
+      "MUTUAL_AGREEMENT": "Both sides agree to end the employment on agreed terms. Keep the signed agreement in the employee's documents.",
+      "ABSCONDED": "The employee stopped coming to work without leave or explanation. Use the last day they were at work.",
+      "TRANSFER_OUT": "The employee moves to another employer, such as another public service institution, and their service continues there.",
+      "PUBLIC_INTEREST": "Removal in the public interest under public service rules.",
+      "DEATH": "The employee died. Use the date of death as the last working day; benefits go to the next of kin or the estate.",
+      "OTHER": "Any other reason. Explain it in the note."
+    },
+    "sections": {
+      "details": "Exit details",
+      "approval": "Approval",
+      "history": "History"
+    },
+    "trail": {
+      "prepared": "Started",
+      "submitted": "Submitted",
+      "approved": "Approved",
+      "completed": "Completed"
+    },
+    "steps": {
+      "note_required": "Give a reason.",
+      "reason": "Reason",
+      "note": "Note (optional)",
+      "submit": {
+        "title": "Submit exit",
+        "text": "Send the exit for {{name}} on for approval.",
+        "action": "Submit"
+      },
+      "approve": {
+        "title": "Approve exit",
+        "text": "Approve the exit for {{name}}. The clearance checklist starts once you do.",
+        "action": "Approve"
+      },
+      "return": {
+        "title": "Return exit",
+        "text": "Send the exit for {{name}} back to the person who started it.",
+        "action": "Return"
+      },
+      "withdraw": {
+        "title": "Withdraw exit",
+        "text": "Take the exit for {{name}} back to draft.",
+        "action": "Withdraw"
+      },
+      "complete": {
+        "title": "Complete exit",
+        "text": "End the employment of {{name}} on the last working day. Their placement ends and the contract closes.",
+        "action": "Complete exit"
+      },
+      "cancel": {
+        "title": "Cancel exit",
+        "text": "Stop the exit for {{name}}, for example when a resignation is withdrawn. The employee stays in post.",
+        "action": "Cancel exit"
+      }
+    },
+    "clearance": {
+      "title": "Clearance",
+      "progress": "{{done}} of {{total}} done",
+      "statuses": {
+        "PENDING": "Pending",
+        "CLEARED": "Cleared",
+        "WAIVED": "Waived"
+      },
+      "waive_title": "Waive item",
+      "waive": "Waive",
+      "add_title": "Add checklist item",
+      "add": "Add item",
+      "item": "Item",
+      "item_placeholder": "e.g. Library books returned",
+      "waiting_one": "{{count}} clearance item left",
+      "waiting_other": "{{count}} clearance items left",
+      "waiting_text": "Clear or waive every item, then complete the exit.",
+      "not_started": "The checklist starts when the exit is approved.",
+      "done_by": "Done by",
+      "clear": "Clear",
+      "remove": "Remove item",
+      "undo": "Undo"
+    },
+    "interview": {
+      "title": "Exit interview",
+      "text": "What the employee said about leaving. Only people who can read exits see it.",
+      "date": "Interview date",
+      "by": "Interviewed by",
+      "rehire": "Eligible for rehire",
+      "rehire_values": {
+        "UNDECIDED": "Not decided",
+        "YES": "Yes",
+        "NO": "No"
+      },
+      "notes": "Notes",
+      "notes_placeholder": "Reasons for leaving, comments on the job, supervision, pay and conditions",
+      "edit": "Edit interview",
+      "record": "Record interview",
+      "none": "No exit interview recorded."
+    },
+    "certificate": {
+      "issue": "Issue certificate",
+      "reissue": "Reissue certificate",
+      "text": "The certificate of service states the employer, the dates of employment and the positions held (ELRA s.44(2)).",
+      "issue_action": "Issue",
+      "show_reason": "Show the reason for leaving",
+      "show_reason_text": "Only when the employee asks for it.",
+      "print": "Print certificate",
+      "title": "Certificate of service",
+      "view": "View",
+      "back": "Back to exit",
+      "heading": "Certificate of service",
+      "body": "This is to certify that {{name}} (employee number {{number}}) was employed by {{employer}} from {{from}} to {{to}}.",
+      "positions": "During this time they held the following positions:",
+      "position": "Position",
+      "unit": "Unit",
+      "from": "From",
+      "to": "To",
+      "reason": "Reason for leaving: {{reason}}.",
+      "signature": "Signature and stamp",
+      "issued": "Issued on {{date}}"
+    },
+    "employee": {
+      "open": "An exit is in progress, last working day {{date}}.",
+      "none": "No exit in progress.",
+      "view": "Open exit"
+    },
+    "final_pay": {
+      "title": "Final pay",
+      "none": "Nothing has been prepared yet. Final pay covers leave not taken, notice, severance and other dues, less loan balances.",
+      "wait": "Final pay can be prepared once the exit is approved.",
+      "paid_in": "Paid in the pay run for {{period}}",
+      "prepare": "Prepare final pay",
+      "prepare_title": "Prepare final pay",
+      "prepare_text": "Works out what {{name}} is owed from the contract, the exit and the rules in Settings. You can add or change lines afterwards.",
+      "recalculate": "Recalculate",
+      "recalculate_title": "Change and recalculate",
+      "add_line": "Add line",
+      "edit_line": "Edit line",
+      "edit_calculated": "This line was worked out from the rules. Once you change it, recalculating leaves it as you set it.",
+      "remove_line": "Remove line",
+      "approve": "Approve",
+      "approve_title": "Approve final pay",
+      "approve_text": "It will be paid in the pay run for {{period}}, where tax and contributions are worked out.",
+      "return": "Send back",
+      "return_title": "Send final pay back to draft",
+      "return_text": "It won't be paid in {{period}} until it is approved again.",
+      "delete": "Delete final pay",
+      "delete_title": "Delete final pay?",
+      "delete_text": "The lines are removed. You can prepare final pay again later.",
+      "statuses": {
+        "DRAFT": "Draft",
+        "APPROVED": "Approved",
+        "PAID": "Paid"
+      },
+      "types": {
+        "LEAVE_PAY": "Leave pay",
+        "NOTICE_PAY": "Pay in lieu of notice",
+        "SEVERANCE": "Severance pay",
+        "TRANSPORT": "Transport",
+        "OTHER_EARNING": "Other payment",
+        "NOTICE_RECOVERY": "Notice not served",
+        "LOAN_BALANCE": "Loan balance",
+        "OTHER_DEDUCTION": "Other deduction"
+      },
+      "payment": "payment",
+      "deduction": "deduction",
+      "manual": "Typed in",
+      "contract": "Contract",
+      "basic": "Basic salary",
+      "daily_rate": "Pay per day",
+      "service": "Service",
+      "service_value": "{{years}} yr {{months}} mo",
+      "notice_short": "Notice short",
+      "leave_days": "Leave days not taken",
+      "prepared": "Prepared",
+      "approved": "Approved",
+      "pay_run": "Pay run",
+      "payslip": "Payslip",
+      "no_lines": "No lines. Add what is owed, or check the rules in Settings.",
+      "total_earnings": "Payments",
+      "total_deductions": "Deductions",
+      "net_before_tax": "Net before tax",
+      "tax_note": "PAYE, pension and other statutory deductions are worked out in the pay run for {{period}}, together with the salary for the days worked.",
+      "fields": {
+        "type": "Type",
+        "description": "Description",
+        "component": "Pay component",
+        "days": "Days",
+        "rate": "Rate per day",
+        "amount": "Amount",
+        "loan": "Loan",
+        "loan_placeholder": "Choose the loan",
+        "no_loans": "This employee has no loans.",
+        "component_placeholder": "None",
+        "no_component": "None",
+        "component_help": "Says how the payment is taxed and booked. With none it counts as a taxable earning.",
+        "component_help_deduction": "Says where the deduction is booked. With none it goes to the default deductions account.",
+        "description_help": "Shown on the payslip.",
+        "pay_period": "Pay in the month of",
+        "pay_period_help": "Its pay run pays this. Not before the month of the last working day.",
+        "leave_help": "Annual leave earned and not taken, until leave is tracked in the system."
+      },
+      "due_in": "Due in the pay run for {{period}}"
+    }
+  },
+  "salaryScales": {
+    "text": "The pay scales the organisation uses. Contracts and positions can point at a grade; contracts can also carry an amount without one if settings allow it.",
+    "search": "Search scales",
+    "add": "Add scale",
+    "edit": "Edit scale",
+    "details": "Details",
+    "dialog_text": "A public body enters the published scale; a company enters its own bands.",
+    "delete_title": "Delete {{name}}?",
+    "delete_text": "The scale and its grades are removed. A scale that contracts or positions use cannot be deleted; deactivate it instead.",
+    "active_text": "Inactive scales stay on existing contracts but can't be picked for new ones.",
+    "name_placeholder": "e.g. TGS 2025 or Company bands",
+    "reference_placeholder": "e.g. Circular No. 1 of 2025",
+    "kind_fixed": "The kind and currency can't change now that the scale has grades.",
+    "revision_note": "Changing an amount affects contracts drafted from then on. Contracts already saved keep the amount they were given; amend a contract to move it to the new amount.",
+    "usage": "{{contracts}} contracts · {{positions}} positions",
+    "kinds": {
+      "STEPPED": "Steps",
+      "BANDED": "Bands"
+    },
+    "kind_help": {
+      "STEPPED": "Each grade has numbered steps, each with a fixed amount, like the government scales.",
+      "BANDED": "Each grade has a lowest and highest amount; each contract names an amount in between."
+    },
+    "grades_text": {
+      "STEPPED": "Amounts in {{currency}}, one column per step.",
+      "BANDED": "Amounts in {{currency}}, lowest and highest for each band."
+    },
+    "fields": {
+      "kind": "Kind",
+      "currency": "Currency",
+      "pay_frequency": "Paid",
+      "reference": "Reference",
+      "effective_from": "Amounts apply from",
+      "grades": "Grades",
+      "used_by": "Used by"
+    },
+    "errors": {
+      "currency": "Use a three-letter code such as TZS.",
+      "money": "Enter an amount, with at most two decimal places.",
+      "steps_required": "Add at least one step.",
+      "steps_ascending": "A step can't be lower than the one before it.",
+      "max_below_min": "The highest amount can't be below the lowest."
+    },
+    "grade": {
+      "add": "Add grade",
+      "edit": "Edit grade",
+      "empty": "No grades yet.",
+      "name": "Grade",
+      "rank": "Order",
+      "steps": "Steps ({{currency}})",
+      "step": "Step",
+      "step_n": "Step {{n}}",
+      "amount": "Amount",
+      "add_step": "Add step",
+      "remove_step": "Remove step",
+      "fill": "Fill",
+      "fill_first": "Step 1 amount",
+      "fill_increment": "Increase per step",
+      "fill_count": "Steps",
+      "min": "Lowest",
+      "max": "Highest",
+      "min_currency": "Lowest ({{currency}})",
+      "max_currency": "Highest ({{currency}})",
+      "active_text": "Inactive grades stay on existing contracts but can't be picked for new ones.",
+      "used_note_one": "{{count}} contract uses this grade. It keeps its amount.",
+      "used_note_other": "{{count}} contracts use this grade. They keep their amounts.",
+      "delete_title": "Delete grade {{name}}?",
+      "delete_text": "A grade that contracts or positions use cannot be deleted; deactivate it instead.",
+      "dialog_text": {
+        "STEPPED": "A grade on {{scale}}, with an amount in {{currency}} for each step. Use Fill when the steps rise by the same amount.",
+        "BANDED": "A band on {{scale}}, with the lowest and highest amount in {{currency}}."
+      },
+      "name_placeholder": {
+        "STEPPED": "e.g. TGS D",
+        "BANDED": "e.g. Band 3"
+      }
+    }
+  },
+  "payroll": {
+    "statutory": "Statutory",
+    "not_statutory": "Not statutory",
+    "kinds": {
+      "EARNING": "Earning",
+      "BENEFIT": "Benefit in kind",
+      "DEDUCTION": "Deduction",
+      "EMPLOYER_CONTRIBUTION": "Employer contribution"
+    },
+    "kind_help": {
+      "EARNING": "Cash paid on top of basic pay, such as a housing or transport allowance.",
+      "BENEFIT": "A benefit given in kind, such as a car or housing. It is not paid out, but it can still count for tax.",
+      "DEDUCTION": "Money taken from pay. Statutory deductions follow published rates; others, such as loans and union dues, are set per employee.",
+      "EMPLOYER_CONTRIBUTION": "A cost the employer pays on top of pay, such as WCF or SDL. It never comes out of the employee's pay."
+    },
+    "eligibility": {
+      "ALL": "Every employee",
+      "PENSION_SCHEME": "Members of a pension scheme",
+      "PENSION_SCHEME_named": "Members of {{scheme}}",
+      "HESLB_BENEFICIARY": "HESLB loan beneficiaries",
+      "ENROLLED": "Enrolled employees only"
+    },
+    "methods": {
+      "PERCENTAGE": "Percentage",
+      "FIXED": "Fixed amount",
+      "BANDS": "Tax bands"
+    },
+    "bases": {
+      "BASIC": "Basic pay",
+      "GROSS": "Gross pay",
+      "TAXABLE": "Taxable pay",
+      "PENSIONABLE": "Pensionable pay",
+      "WCF": "WCF base",
+      "SDL": "SDL base"
+    },
+    "bases_of": {
+      "BASIC": "of basic pay",
+      "GROSS": "of gross pay",
+      "TAXABLE": "of taxable pay",
+      "PENSIONABLE": "of pensionable pay",
+      "WCF": "of the WCF base",
+      "SDL": "of the SDL base"
+    },
+    "sections": {
+      "EARNING": "Earning",
+      "BENEFIT": "Benefit in kind",
+      "DEDUCTION": "Deduction",
+      "EMPLOYER": "Employer contribution"
+    },
+    "flags": {
+      "taxable": "Taxable",
+      "pensionable": "Pensionable"
+    },
+    "errors": {
+      "percent": "Enter a percentage, up to 4 decimal places.",
+      "rate_required": "Enter the employee or the employer rate.",
+      "amount_required": "Enter the employee or the employer amount.",
+      "bands_required": "Add at least one band.",
+      "bands_ascending": "Each band must start above the one before it."
+    },
+    "fields": {
+      "kind": "Type",
+      "isStatutory": "Statutory",
+      "authority": "Authority",
+      "eligibility": "Applies to",
+      "pensionScheme": "Pension scheme",
+      "calcOrder": "Calculation order",
+      "taxable": "Counts as taxable pay",
+      "pensionable": "Counts as pensionable pay",
+      "wcfApplicable": "Counts towards WCF",
+      "sdlApplicable": "Counts towards SDL",
+      "taxDeductible": "Deducted before tax",
+      "rate_today": "Rate today",
+      "employees": "Employees",
+      "effectiveFrom": "Effective from",
+      "method": "Method",
+      "base": "Calculated on",
+      "employeeRate": "Employee rate (%)",
+      "employerRate": "Employer rate (%)",
+      "employeeAmount": "Employee amount",
+      "employerAmount": "Employer amount",
+      "minimumAmount": "Minimum amount",
+      "maximumAmount": "Maximum amount",
+      "minHeadcount": "Applies from headcount",
+      "bands": "Bands",
+      "sourceReference": "Source",
+      "note": "Note",
+      "expenseAccount": "Expense account",
+      "liabilityAccount": "Payable account"
+    },
+    "components": {
+      "title": "Pay components",
+      "subtitle": "Everything that goes on a payslip: allowances, benefits, statutory deductions such as PAYE, NSSF and NHIF, and employer costs such as WCF and SDL. Statutory rates are versioned and only take effect once published.",
+      "search": "Search by code, name or authority",
+      "add": "Add component",
+      "edit": "Edit component",
+      "dialog_text": "The code is given by the system. The type and statutory status lock once the component is in use.",
+      "name_placeholder": "e.g. Housing allowance",
+      "authority_placeholder": "e.g. TRA, NSSF, NHIF",
+      "kind_fixed": "The type can no longer change because the component is in use.",
+      "statutory_text": "Statutory deductions are worked out from published rates. Leave this off for loans, union dues and other agreed deductions.",
+      "counts_in": "Counts in",
+      "tax_deductible_text": "Taken off taxable pay before PAYE, as pension contributions are.",
+      "calc_order_text": "Lower numbers are worked out first. PAYE runs after the deductions that reduce taxable pay.",
+      "active_text": "Inactive components can't be given to employees or contracts.",
+      "per_employee": "Set per employee or contract",
+      "per_employee_deduction": "Set per employee",
+      "details": "Details",
+      "how_paid": "How it is paid",
+      "how_paid_earning": "The amount comes from contract allowances linked to this component, or from pay items on the employee's Pay tab.",
+      "how_paid_deduction": "The amount comes from pay items on each employee's Pay tab. A loan can carry a total so you can see what is left.",
+      "delete_title": "Delete {{name}}?",
+      "delete_text": "Only a component that was never published, given or linked can be deleted. Its draft rate goes with it.",
+      "account_default": "Default from settings",
+      "accounts_text": "Where a posted run books this component. Leave empty to use the default accounts in settings.",
+      "accounts_benefit": "Benefits in kind are not paid in cash, so they are left out of the journal."
+    },
+    "templates": {
+      "open": "Add from template",
+      "title": "Statutory templates (Tanzania Mainland)",
+      "text": "Each template adds a component with a draft rate. Nothing applies to pay until someone with approval rights checks the figures and publishes the rate.",
+      "check": "The figures are a starting point. Check each one against the current Finance Act and the scheme's own notices before publishing.",
+      "figures": "Draft figures",
+      "source": "Where to check",
+      "add": "Add",
+      "added": "Added"
+    },
+    "rates": {
+      "title": "Rate versions",
+      "text": "Each version applies from its start date until the next one is published. Published versions can't be changed.",
+      "empty": "No rates yet. Add a draft rate, then publish it.",
+      "none": "No published rate",
+      "summary_bands": "{{count}} bands {{base}}",
+      "summary_bands_one": "{{count}} band {{base}}",
+      "summary_percent": "{{parts}} {{base}}",
+      "employee_part": "Employee {{value}}",
+      "employer_part": "Employer {{value}}",
+      "statuses": {
+        "DRAFT": "Draft",
+        "UPCOMING": "Upcoming",
+        "IN_FORCE": "In force",
+        "ENDED": "Ended"
+      },
+      "add": "Add draft rate",
+      "edit": "Edit draft rate",
+      "dialog_text": "A draft rate for {{name}}. It is not used for pay until it is published.",
+      "version": "Version",
+      "period": "Period",
+      "figures": "Rates",
+      "limits": "Limits",
+      "open_ended": "open",
+      "no_source": "No source yet",
+      "published_by": "Published by {{name}}",
+      "drafted_by": "Drafted by {{name}}",
+      "publish": "Publish",
+      "publish_title": "Publish {{name}} v{{version}}?",
+      "publish_text": "It applies from {{date}} and closes the version before it. A published rate can't be edited or deleted.",
+      "delete_title": "Delete draft v{{version}}?",
+      "delete_text": "The draft is removed. Published versions are not affected.",
+      "bands_text": "Each band's rate applies to the part of pay between its lower bound and the next band's.",
+      "band_from": "From",
+      "band_to": "Up to",
+      "band_rate": "Rate (%)",
+      "band_above": "and above",
+      "add_band": "Add band",
+      "remove_band": "Remove band",
+      "min_short": "min {{value}}",
+      "max_short": "max {{value}}",
+      "min_headcount_short": "from {{count}} employees",
+      "min_headcount_short_one": "from {{count}} employee",
+      "source_text": "The law, gazette or notice the figures come from. Required before publishing.",
+      "source_placeholder": "e.g. Income Tax Act, First Schedule (Finance Act 2026)"
+    },
+    "items": {
+      "title": "Pay items",
+      "text": "Allowances, deductions, loans and enrolments that apply to this employee on top of the contract.",
+      "add": "Add pay item",
+      "edit": "Edit pay item",
+      "dialog_text": "Choose a component. Statutory components that apply to everyone are added by payroll on their own.",
+      "component": "Component",
+      "amount": "Amount",
+      "amount_per_period": "Amount per month",
+      "total_amount": "Total to recover",
+      "reference": "Reference",
+      "reference_placeholder": "e.g. loan agreement number",
+      "membership_number": "Membership number",
+      "start": "Starts",
+      "end": "Ends",
+      "from_rate": "From rate",
+      "of_total": "of {{total}}",
+      "empty": "No pay items.",
+      "enrolment_text": "Enrols the employee. The amount comes from the component's published rate.",
+      "kind_text": {
+        "EARNING": "Paid every month between the dates.",
+        "BENEFIT": "Counted every month between the dates but not paid out.",
+        "DEDUCTION": "Taken every month between the dates. Give a total for a loan to track what is left."
+      },
+      "delete_title": "Delete {{name}}?",
+      "delete_text": "The item is removed from this employee's pay.",
+      "recovered_of": "{{recovered}} of {{total}} recovered"
+    },
+    "preview": {
+      "title": "Payslip preview",
+      "text": "Worked out from the contract, pay items and published rates for the month. Nothing is saved.",
+      "not_employed": "Not employed in this month."
+    },
+    "payslip": {
+      "basic": "Basic pay",
+      "in_kind": "In kind",
+      "basis_percent": "{{rate}} of {{base}}",
+      "basis_bands": "Bands on {{base}}",
+      "basis_fixed": "Fixed amount",
+      "limited": "limit applied",
+      "item": "Item",
+      "basis": "Basis",
+      "amount": "Amount ({{currency}})",
+      "earnings": "Earnings",
+      "deductions": "Deductions",
+      "employer": "Employer contributions",
+      "none": "None",
+      "total_earnings": "Gross pay",
+      "total_deductions": "Total deductions",
+      "total_employer": "Total employer contributions",
+      "net": "Net pay",
+      "employer_cost": "Cost to employer",
+      "bases": {
+        "basic": "Basic",
+        "gross": "Gross",
+        "taxable": "Taxable",
+        "pensionable": "Pensionable",
+        "wcf": "WCF base",
+        "sdl": "SDL base"
+      },
+      "prorated": "Paid for {{days}} of {{of}} days.",
+      "base": "Base",
+      "total": "Total"
+    },
+    "warnings": {
+      "title": "Check before paying",
+      "NO_CONTRACT": "No contract in force, so there is no basic pay.",
+      "FREQUENCY_NOT_MONTHLY": "The contract pays {{subject}}, so basic pay is left out of this monthly figure.",
+      "OTHER_CURRENCY": "The contract is in {{subject}}, not the payroll currency.",
+      "UNMAPPED_ALLOWANCE": "{{subject}} is not linked to a pay component, so it is treated as taxable.",
+      "NO_PENSION_SCHEME": "No pension scheme on the employee record.",
+      "NO_PENSION_NUMBER": "No pension membership number on the employee record.",
+      "NO_TIN": "No TIN on the employee record.",
+      "NO_BANK_ACCOUNT": "No bank account on the employee record.",
+      "NEGATIVE_NET": "Deductions are more than earnings.",
+      "NO_RATE": "{{subject}} has no published rate for this month and was left out.",
+      "NET_CHANGE": "Net pay moved {{subject}} on the last posted month.",
+      "LOAN_FINAL_INSTALMENT": "{{subject}}: the last instalment, smaller than usual."
+    },
+    "register": {
+      "title": "Pay register",
+      "subtitle": "What each employee would be paid for a month, from contracts, pay items and published rates. Nothing here is stored; a pay run calculates and keeps the month.",
+      "period": "Month",
+      "setup_warnings": "Setup to finish",
+      "summary": "{{from}} to {{to}}",
+      "summary_text": "{{count}} employees, amounts in {{currency}}",
+      "summary_text_one": "{{count}} employee, amounts in {{currency}}",
+      "employees": "Employees",
+      "employee": "Employee",
+      "totals": {
+        "gross": "Gross",
+        "deductions": "Deductions",
+        "net": "Net",
+        "employer": "Employer contributions",
+        "cost": "Cost"
+      },
+      "with_warnings": "{{count}} employees need a check. Click a row to see the payslip.",
+      "with_warnings_one": "{{count}} employee needs a check. Click a row to see the payslip.",
+      "click_row": "Click a row to see the payslip.",
+      "days": "{{days}}/{{of}} days",
+      "empty": "Nobody was employed in this month.",
+      "by_component": "By component",
+      "count": "Employees",
+      "simulation_note": "Nothing here is posted or paid. Start a pay run to take the month through approval."
+    },
+    "history": {
+      "title": "Payslips",
+      "text": "Months paid through posted pay runs. Click a row for the printable payslip.",
+      "empty": "No posted payslips yet."
+    },
+    "payslip_page": {
+      "back": "Back to {{run}}",
+      "heading": "Payslip for {{period}}",
+      "position": "Position",
+      "contract": "Contract",
+      "period": "Period",
+      "not_final": "This run is not posted yet, so the payslip can still change.",
+      "footer": "Pay run {{run}}. Figures are as calculated for the run and do not change afterwards."
+    },
+    "runs": {
+      "title": "Pay runs",
+      "subtitle": "Each month is calculated, checked, approved, posted to the books and then marked paid. Payslips are fixed once a run is submitted.",
+      "new": "New pay run",
+      "new_text": "Works out every employee's pay for the month from today's contracts, pay items and published rates. You can recalculate until you submit.",
+      "calculate": "Calculate",
+      "period_help": "One run per month. A reversed or cancelled month can be run again.",
+      "pick_month": "Choose a month.",
+      "empty": "No pay runs yet.",
+      "back": "All pay runs",
+      "approvals_of": "{{count}} of {{of}} approvals",
+      "approvals_of_one": "{{count}} of {{of}} approvals",
+      "recalculate": "Recalculate",
+      "calculated_hint": "Check the payslips and warnings below. If contracts, pay items or rates change, recalculate before submitting; a run that no longer matches its inputs can't be submitted.",
+      "totals": "Totals",
+      "no_flags": "No payslip has a warning.",
+      "details": "Run details",
+      "payslips_text": "Click a row for the printable payslip.",
+      "search": "Search by name or number",
+      "net_pay": "Net pay",
+      "journal_none": "The journal is written when the run is posted.",
+      "journal_posted": "Posting journal",
+      "journal_reversal": "Reversal journal",
+      "journal_text": "Totals by account for the month. Debits equal credits.",
+      "download_csv": "Download CSV",
+      "statutory_none": "No statutory component applied in this run.",
+      "statutory_total": "{{count}} employees, {{currency}} {{total}} in all",
+      "statutory_total_one": "{{count}} employee, {{currency}} {{total}} in all",
+      "bank_text": "Net pay to each employee's account, as recorded when the run was calculated.",
+      "bank_missing": "{{count}} employees have no bank account on record.",
+      "bank_missing_one": "{{count}} employee has no bank account on record.",
+      "no_account": "No account",
+      "reference_required": "Enter the payment reference.",
+      "statuses": {
+        "CALCULATED": "Calculated",
+        "UNDER_REVIEW": "Under review",
+        "APPROVED": "Approved",
+        "POSTED": "Posted",
+        "PAID": "Paid",
+        "REVERSED": "Reversed",
+        "CANCELLED": "Cancelled"
+      },
+      "actions": {
+        "CALCULATED": "Calculated",
+        "RECALCULATED": "Recalculated",
+        "SUBMITTED": "Submitted",
+        "APPROVED": "Approved",
+        "FULLY_APPROVED": "Final approval",
+        "RETURNED": "Returned",
+        "POSTED": "Posted",
+        "PAID": "Paid",
+        "REVERSED": "Reversed",
+        "CANCELLED": "Cancelled"
+      },
+      "tabs": {
+        "payslips": "Payslips",
+        "components": "Components",
+        "journal": "Journal",
+        "statutory": "Statutory schedules",
+        "bank": "Bank schedule",
+        "history": "History"
+      },
+      "fields": {
+        "period": "Month",
+        "year": "Year",
+        "last_step": "Last step",
+        "run_number": "Run number",
+        "dates": "Dates",
+        "calculated": "Calculated",
+        "submitted": "Submitted",
+        "approvals": "Approvals",
+        "posted": "Posted",
+        "paid": "Paid",
+        "reversed": "Reversed",
+        "cancelled": "Cancelled",
+        "warnings": "Warnings",
+        "account": "Account",
+        "debit": "Debit",
+        "credit": "Credit",
+        "employee_number": "Employee number",
+        "tin": "TIN",
+        "pension_number": "Pension number",
+        "membership": "Membership number",
+        "employee_share": "Employee",
+        "employer_share": "Employer",
+        "bank": "Bank",
+        "branch": "Branch",
+        "account_name": "Account name",
+        "account_number": "Account number",
+        "when": "When",
+        "action": "Step",
+        "by": "By",
+        "paid_on": "Paid on",
+        "reference": "Payment reference",
+        "note": "Note"
+      },
+      "steps": {
+        "submit": {
+          "title": "Submit for approval",
+          "action": "Submit",
+          "text": "{{period}}: {{count}} employees, net pay {{currency}} {{net}}. Approvers are told, and the payslips can't change unless the run is returned."
+        },
+        "approve": {
+          "title": "Approve pay run",
+          "action": "Approve",
+          "text": "Approve {{period}}: net pay {{currency}} {{net}} for {{count}} employees."
+        },
+        "return": {
+          "title": "Return pay run",
+          "action": "Return",
+          "text": "Send {{period}} back to be recalculated. Approvals given so far are cleared."
+        },
+        "post": {
+          "title": "Post pay run",
+          "action": "Post",
+          "text": "Writes the journal for {{period}} and fixes the figures. After this the run can only be reversed."
+        },
+        "reverse": {
+          "title": "Reverse pay run",
+          "action": "Reverse",
+          "text": "Writes a mirror journal for {{period}} and frees the month for a new run. Nothing is deleted."
+        },
+        "cancel": {
+          "title": "Cancel pay run",
+          "action": "Cancel run",
+          "text": "Stops the {{period}} run. It stays in the list as cancelled, and the month can be run again."
+        },
+        "paid": {
+          "title": "Mark as paid",
+          "action": "Mark paid",
+          "text": "Record when net pay of {{currency}} {{net}} went out, with the bank or batch reference."
+        }
+      }
+    }
+  },
+  "month_picker": {
+    "placeholder": "Pick a month",
+    "previous_year": "Previous year",
+    "next_year": "Next year"
+  },
+  "pdf": {
+    "download": "Download PDF",
+    "print": "Print",
+    "failed": "The PDF could not be made. Try again."
+  },
+  "salary": {
+    "title": "Salary history",
+    "text": "What the employee was paid and from when.",
+    "current": "Currently {{amount}} a month, since {{date}}.",
+    "record": "Record earlier salary",
+    "edit": "Edit salary record",
+    "dialog_text": "For salaries from before the employee's first contract in the system, from old files or the previous payroll. Later changes come from contract amendments.",
+    "empty": "No salary on record yet. It appears once a contract is in force.",
+    "footnote": "Raises and other changes are made by amending the contract; they appear here once the new version is in force.",
+    "until": "until {{date}}",
+    "to_date": "to date",
+    "upcoming": "not yet in force",
+    "allowances": "+ {{amount}} allowances",
+    "step": "step {{step}}",
+    "new_contract": "New contract",
+    "amendment": "Contract amendment",
+    "recorded": "Recorded",
+    "signed": "Signed",
+    "delete_title": "Delete this salary record?",
+    "delete_text": "The salary recorded from {{date}} will be removed from the history.",
+    "grade_placeholder": "e.g. TGS D",
+    "reason_placeholder": "e.g. Annual increment",
+    "fields": {
+      "period": "From",
+      "basic": "Basic salary",
+      "change": "Change",
+      "grade": "Grade",
+      "reason": "Reason",
+      "source": "Source",
+      "effective_from": "Effective from",
+      "currency": "Currency",
+      "position": "Position",
+      "note": "Note"
+    },
+    "changes": {
+      "START": "—",
+      "INCREASE": "Increase",
+      "DECREASE": "Decrease",
+      "REGRADE": "New grade, same pay",
+      "CURRENCY": "Currency changed"
+    },
+    "errors": {
+      "amount": "Enter an amount above zero, with at most two decimal places.",
+      "currency": "Use a three-letter code such as TZS."
+    }
+  },
+  "form": {
+    "this_field": "This field"
   }
 }

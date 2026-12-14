@@ -23,6 +23,12 @@ import {
   type PublicHoliday,
   type WorkLocation,
 } from "@/services/records"
+import {
+  fetchSalaryScale,
+  fetchSalaryScales,
+  type SalaryScale,
+  type SalaryScaleDetail,
+} from "@/services/salary-scales"
 
 export const TABS = [
   "structure",
@@ -30,6 +36,7 @@ export const TABS = [
   "cost-centres",
   "work-locations",
   "cadres",
+  "salary-scales",
   "calendar",
   "document-types",
   "levels",
@@ -54,6 +61,7 @@ export type OrganisationData = {
   costCentres: Paginated<CostCentre> | null
   workLocations: Paginated<WorkLocation> | null
   cadres: Paginated<Cadre> | null
+  salaryScales: Paginated<SalaryScale> | null
   /** Calendar tab: the year shown and its holidays */
   year: number
   holidays: PublicHoliday[]
@@ -90,6 +98,7 @@ export async function organisationLoader({
     costCentres: null,
     workLocations: null,
     cadres: null,
+    salaryScales: null,
     year: Number(params.get("year")) || new Date().getFullYear(),
     holidays: [],
     documentTypes: null,
@@ -136,10 +145,18 @@ export async function organisationLoader({
     })
   } else if (tab === "cadres") {
     data.cadres = await fetchCadres(activeFilter, { page, limit })
+  } else if (tab === "salary-scales") {
+    data.salaryScales = await fetchSalaryScales(activeFilter, { page, limit })
   } else if (tab === "calendar") {
     data.holidays = await fetchPublicHolidays(data.year)
   } else if (tab === "document-types") {
     data.documentTypes = await fetchDocumentTypes(true)
   }
   return data
+}
+
+export async function salaryScaleLoader({
+  params,
+}: LoaderFunctionArgs): Promise<SalaryScaleDetail> {
+  return fetchSalaryScale(params.uniqueId!)
 }

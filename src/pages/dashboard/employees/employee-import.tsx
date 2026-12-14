@@ -1,6 +1,8 @@
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { Link, useLoaderData } from "react-router"
 import { useTranslation } from "react-i18next"
+
+import { FileUpload, type UploadHandlerOptions } from "@/components/file-upload"
 import {
   ArrowLeftIcon,
   CheckCircle2Icon,
@@ -25,7 +27,6 @@ import {
   FieldDescription,
   FieldLabel,
 } from "@/components/ui/field"
-import { Input } from "@/components/ui/input"
 import { Switch } from "@/components/ui/switch"
 import {
   Table,
@@ -35,7 +36,6 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
-import { formatFileSize } from "@/lib/format"
 import { ROUTES } from "@/routes/routeConstants"
 import {
   importEmployees,
@@ -76,16 +76,37 @@ function downloadTemplate(columns: string[]) {
 const EmployeeImportPage = () => {
   const { t } = useTranslation()
   const columns = useLoaderData() as ImportColumns
-  const [file, setFile] = useState<File | null>(null)
   const [csv, setCsv] = useState<string | null>(null)
   const [ignoreDuplicates, setIgnoreDuplicates] = useState(false)
   const [result, setResult] = useState<ImportResult | null>(null)
   const [busy, setBusy] = useState<"check" | "import" | null>(null)
+  const resultRef = useRef<HTMLDivElement>(null)
 
-  async function pick(next: File | null) {
+  // The outcome renders above the form; bring it into view after each run.
+  useEffect(() => {
+    if (result) resultRef.current?.scrollIntoView({ behavior: "smooth" })
+  }, [result])
+
+  /** Reads the CSV in the browser; the bar follows the read. */
+  function read(next: File, { onProgress, signal }: UploadHandlerOptions) {
     setResult(null)
-    setFile(next)
-    setCsv(next ? await next.text() : null)
+    setCsv(null)
+    return new Promise<void>((resolve, reject) => {
+      const reader = new FileReader()
+      signal.addEventListener("abort", () => reader.abort())
+      reader.onprogress = (event) => {
+        if (event.lengthComputable) {
+          onProgress(Math.round((event.loaded / event.total) * 100))
+        }
+      }
+      reader.onload = () => {
+        setCsv(String(reader.result))
+        resolve()
+      }
+      reader.onerror = () =>
+        reject(new Error(t("employees.import.read_failed")))
+      reader.readAsText(next)
+    })
   }
 
   async function run(dryRun: boolean) {
@@ -128,6 +149,89 @@ const EmployeeImportPage = () => {
         </div>
       </div>
 
+      {result && (
+        <Card ref={resultRef} className="scroll-mt-6">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              {result.errorRows > 0 ? (
+                <XCircleIcon className="size-5 text-destructive" />
+              ) : (
+                <CheckCircle2Icon className="size-5 text-primary" />
+              )}
+              {result.message}
+            </CardTitle>
+            <CardDescription>
+              {result.saved
+                ? t("employees.import.saved_text")
+                : result.errorRows > 0
+                  ? t("employees.import.errors_text")
+                  : t("employees.import.ready_text")}
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead className="w-16">
+                    {t("employees.import.line")}
+                  </TableHead>
+                  <TableHead>{t("employees.fields.name")}</TableHead>
+                  <TableHead>{t("employees.fields.employeeNumber")}</TableHead>
+                  <TableHead>{t("employees.import.problems")}</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {result.rows.map((row) => (
+                  <TableRow
+                    key={row.line}
+                    className={
+                      row.errors.length > 0 ? "bg-destructive/5" : undefined
+                    }
+                  >
+                    <TableCell className="tabular-nums">{row.line}</TableCell>
+                    <TableCell className="font-medium">
+                      {row.name || "—"}
+                    </TableCell>
+                    <TableCell className="font-mono text-xs">
+                      {row.employeeNumber ?? "—"}
+                    </TableCell>
+                    <TableCell className="whitespace-normal">
+                      {row.errors.length === 0 ? (
+                        <span className="text-muted-foreground">
+                          {t("employees.import.row_ok")}
+                        </span>
+                      ) : (
+                        <ul className="space-y-1">
+                          {row.errors.map((error, i) => (
+                            <li key={i} className="text-sm">
+                              {error.column && (
+                                <span className="mr-2 font-mono text-xs text-muted-foreground">
+                                  {error.column}
+                                </span>
+                              )}
+                              {error.message}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+            {result.saved && (
+              <div className="mt-4">
+                <Button variant="outline" asChild>
+                  <Link to={ROUTES.EMPLOYEES}>
+                    {t("employees.import.view_list")}
+                  </Link>
+                </Button>
+              </div>
+            )}
+          </CardContent>
+        </Card>
+      )}
+
       <div className="grid items-start gap-6 lg:grid-cols-[2fr_3fr]">
         <Card>
           <CardHeader>
@@ -143,20 +247,13 @@ const EmployeeImportPage = () => {
               {t("employees.import.template")}
             </Button>
             <Field>
-              <FieldLabel htmlFor="import-file">
-                {t("employees.import.file")}
-              </FieldLabel>
-              <Input
-                id="import-file"
-                type="file"
+              <FieldLabel>{t("employees.import.file")}</FieldLabel>
+              <FileUpload
+                onUpload={read}
                 accept=".csv,text/csv"
-                onChange={(e) => void pick(e.target.files?.[0] ?? null)}
+                maxSize={2 * 1024 * 1024}
+                description={t("employees.import.file_hint")}
               />
-              {file && (
-                <FieldDescription>
-                  {file.name} · {formatFileSize(file.size)}
-                </FieldDescription>
-              )}
             </Field>
             <Field orientation="horizontal">
               <FieldContent>
@@ -245,89 +342,6 @@ const EmployeeImportPage = () => {
           </CardContent>
         </Card>
       </div>
-
-      {result && (
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              {result.errorRows > 0 ? (
-                <XCircleIcon className="size-5 text-destructive" />
-              ) : (
-                <CheckCircle2Icon className="size-5 text-primary" />
-              )}
-              {result.message}
-            </CardTitle>
-            <CardDescription>
-              {result.saved
-                ? t("employees.import.saved_text")
-                : result.errorRows > 0
-                  ? t("employees.import.errors_text")
-                  : t("employees.import.ready_text")}
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead className="w-16">
-                    {t("employees.import.line")}
-                  </TableHead>
-                  <TableHead>{t("employees.fields.name")}</TableHead>
-                  <TableHead>{t("employees.fields.employeeNumber")}</TableHead>
-                  <TableHead>{t("employees.import.problems")}</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {result.rows.map((row) => (
-                  <TableRow
-                    key={row.line}
-                    className={
-                      row.errors.length > 0 ? "bg-destructive/5" : undefined
-                    }
-                  >
-                    <TableCell className="tabular-nums">{row.line}</TableCell>
-                    <TableCell className="font-medium">
-                      {row.name || "—"}
-                    </TableCell>
-                    <TableCell className="font-mono text-xs">
-                      {row.employeeNumber ?? "—"}
-                    </TableCell>
-                    <TableCell className="whitespace-normal">
-                      {row.errors.length === 0 ? (
-                        <span className="text-muted-foreground">
-                          {t("employees.import.row_ok")}
-                        </span>
-                      ) : (
-                        <ul className="space-y-1">
-                          {row.errors.map((error, i) => (
-                            <li key={i} className="text-sm">
-                              {error.column && (
-                                <span className="mr-2 font-mono text-xs text-muted-foreground">
-                                  {error.column}
-                                </span>
-                              )}
-                              {error.message}
-                            </li>
-                          ))}
-                        </ul>
-                      )}
-                    </TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-            {result.saved && (
-              <div className="mt-4">
-                <Button variant="outline" asChild>
-                  <Link to={ROUTES.EMPLOYEES}>
-                    {t("employees.import.view_list")}
-                  </Link>
-                </Button>
-              </div>
-            )}
-          </CardContent>
-        </Card>
-      )}
     </div>
   )
 }

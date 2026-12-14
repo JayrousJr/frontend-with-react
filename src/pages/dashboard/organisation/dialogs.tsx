@@ -40,12 +40,12 @@ import {
   type OrganisationOptions,
   type Position,
 } from "@/services/organisation"
-
-const CODE_PATTERN = /^[\p{L}\p{N}\-_/.]{1,30}$/u
+import { gradeLabel, type SalaryGradeRef } from "@/services/salary-scales"
 
 function fields(t: TFunction) {
   return {
-    code: z.string().trim().regex(CODE_PATTERN, t("organisation.errors.code")),
+    // Shown only; the server generates codes.
+    code: z.string(),
     name: z
       .string()
       .trim()
@@ -139,7 +139,6 @@ export function UnitDialog({
         const changes: Parameters<typeof updateOrgUnit>[0] = {
           uniqueId: unit.uniqueId,
         }
-        if (values.code !== initial.code) changes.code = values.code
         if (values.name !== initial.name) changes.name = values.name
         if (description !== unit.description) changes.description = description
         if (values.typeUniqueId !== initial.typeUniqueId)
@@ -154,7 +153,6 @@ export function UnitDialog({
       } else {
         toast.success(
           await createOrgUnit({
-            code: values.code,
             name: values.name,
             description,
             typeUniqueId: values.typeUniqueId,
@@ -185,7 +183,9 @@ export function UnitDialog({
           control={control}
           name="code"
           label={t("organisation.fields.code")}
-          autoComplete="off"
+          readOnly
+          disabled
+          placeholder={t("organisation.code_generated")}
         />
         <TextField
           control={control}
@@ -244,6 +244,7 @@ const POSITION_FIELDS = [
   "reportsToUniqueId",
   "costCentreUniqueId",
   "cadreUniqueId",
+  "salaryGradeUniqueId",
   "approvedHeadcount",
   "effectiveFrom",
 ] as const
@@ -273,6 +274,7 @@ export function PositionDialog({
       reportsToUniqueId: z.string(),
       costCentreUniqueId: z.string(),
       cadreUniqueId: z.string(),
+      salaryGradeUniqueId: z.string(),
       approvedHeadcount: f.whole(0, 10000),
       effectiveFrom: f.date,
     })
@@ -288,6 +290,7 @@ export function PositionDialog({
     reportsToUniqueId: position?.reportsTo?.uniqueId ?? NONE,
     costCentreUniqueId: position?.costCentre?.uniqueId ?? NONE,
     cadreUniqueId: position?.cadre?.uniqueId ?? NONE,
+    salaryGradeUniqueId: position?.salaryGrade?.uniqueId ?? NONE,
     approvedHeadcount: position?.approvedHeadcount ?? 1,
     effectiveFrom: position?.effectiveFrom ?? todayIso(),
   }
@@ -303,7 +306,6 @@ export function PositionDialog({
         const changes: Parameters<typeof updatePosition>[0] = {
           uniqueId: position.uniqueId,
         }
-        if (values.code !== initial.code) changes.code = values.code
         if (values.title !== initial.title) changes.title = values.title
         if (description !== position.description)
           changes.description = description
@@ -315,6 +317,8 @@ export function PositionDialog({
           changes.costCentreUniqueId = fromNone(values.costCentreUniqueId)
         if (values.cadreUniqueId !== initial.cadreUniqueId)
           changes.cadreUniqueId = fromNone(values.cadreUniqueId)
+        if (values.salaryGradeUniqueId !== initial.salaryGradeUniqueId)
+          changes.salaryGradeUniqueId = fromNone(values.salaryGradeUniqueId)
         if (values.approvedHeadcount !== position.approvedHeadcount)
           changes.approvedHeadcount = values.approvedHeadcount
         if (values.effectiveFrom !== initial.effectiveFrom)
@@ -323,13 +327,13 @@ export function PositionDialog({
       } else {
         toast.success(
           await createPosition({
-            code: values.code,
             title: values.title,
             description,
             orgUnitUniqueId: values.orgUnitUniqueId,
             reportsToUniqueId: fromNone(values.reportsToUniqueId),
             costCentreUniqueId: fromNone(values.costCentreUniqueId),
             cadreUniqueId: fromNone(values.cadreUniqueId),
+            salaryGradeUniqueId: fromNone(values.salaryGradeUniqueId),
             approvedHeadcount: values.approvedHeadcount,
             effectiveFrom: values.effectiveFrom,
           })
@@ -360,7 +364,9 @@ export function PositionDialog({
           control={control}
           name="code"
           label={t("organisation.fields.code")}
-          autoComplete="off"
+          readOnly
+          disabled
+          placeholder={t("organisation.code_generated")}
         />
         <TextField
           control={control}
@@ -420,6 +426,20 @@ export function PositionDialog({
           )}
         />
       )}
+      {(options.grades.length > 0 || position?.salaryGrade) && (
+        <ComboboxField
+          control={control}
+          name="salaryGradeUniqueId"
+          label={t("organisation.fields.salary_grade")}
+          options={[
+            { value: NONE, label: t("organisation.none") },
+            ...withGrade(options.grades, position?.salaryGrade).map((g) => ({
+              value: g.uniqueId,
+              label: gradeLabel(g),
+            })),
+          ]}
+        />
+      )}
       <TextareaField
         control={control}
         name="description"
@@ -427,6 +447,15 @@ export function PositionDialog({
       />
     </FormDialog>
   )
+}
+
+function withGrade(
+  grades: SalaryGradeRef[],
+  current: SalaryGradeRef | null | undefined
+) {
+  if (!current || grades.some((g) => g.uniqueId === current.uniqueId))
+    return grades
+  return [current, ...grades]
 }
 
 // Cost centres
@@ -464,7 +493,6 @@ export function CostCentreDialog({
 
   async function submit(values: Output) {
     const input = {
-      code: values.code,
       name: values.name,
       description: values.description.trim() || null,
     }
@@ -502,7 +530,9 @@ export function CostCentreDialog({
           control={control}
           name="code"
           label={t("organisation.fields.code")}
-          autoComplete="off"
+          readOnly
+          disabled
+          placeholder={t("organisation.code_generated")}
         />
         <TextField
           control={control}

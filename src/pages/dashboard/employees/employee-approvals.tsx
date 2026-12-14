@@ -26,7 +26,8 @@ import {
 import { Field, FieldLabel } from "@/components/ui/field"
 import { Textarea } from "@/components/ui/textarea"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { formatDateTime } from "@/lib/format"
+import { countryName } from "@/lib/countries"
+import { formatCalendarDate, formatDateTime } from "@/lib/format"
 import {
   approveChange,
   cancelChange,
@@ -55,9 +56,11 @@ const STATUS_VARIANT: Record<
 }
 
 function useShowValue() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   return (field: string, value: string | null) => {
     if (value === null || value === "") return "—"
+    if (field === "nationality") return countryName(value, i18n.language)
+    if (field === "dateOfBirth") return formatCalendarDate(value)
     if (field === "nidaNumber") return formatNida(value) ?? value
     if (field === "tin") return formatTin(value) ?? value
     if (field === "pensionScheme") return t(`employees.values.${value}`)

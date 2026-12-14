@@ -1,4 +1,14 @@
+import {
+  fetchContracts,
+  fetchEmployeeContracts,
+  type ContractFlags,
+  type ContractSummary,
+} from "@/services/contracts"
+import { fetchSalaryHistory, type SalaryHistoryEntry } from "@/services/salary"
+import { fetchEmployeeExits, type ExitSummary } from "@/services/exits"
 import type { LoaderFunctionArgs } from "react-router"
+import { fetchEmployeePayItems, type PayItem } from "@/services/payroll"
+import { fetchEmployeePayslips, type EmployeePayslip } from "@/services/payruns"
 import { fetchAuditLogs, type AuditLog } from "@/services/organisation"
 import {
   EMPLOYEE_SORTS,
@@ -83,20 +93,57 @@ export type EmployeeData = EmployeeRecord & {
   history: AuditLog[] | null
   records: EmployeeRecords
   documentTypes: DocumentType[]
+  /** Null when the user may not read contracts */
+  contracts: (ContractSummary & ContractFlags)[] | null
+  /** Null when the user may not read exits */
+  exits: ExitSummary[] | null
+  /** Null when the user may not read payroll */
+  payItems: PayItem[] | null
+  /** Payslips from posted runs; null when the user may not read payroll */
+  payslips: EmployeePayslip[] | null
+  /** Null when the user may read neither contracts nor payroll */
+  salaryHistory: SalaryHistoryEntry[] | null
 }
 
 export async function employeeLoader({
   params,
 }: LoaderFunctionArgs): Promise<EmployeeData> {
   const id = params.uniqueId!
-  const [record, options, history, records, documentTypes] = await Promise.all([
+  const [
+    record,
+    options,
+    history,
+    records,
+    documentTypes,
+    contracts,
+    exits,
+    payItems,
+    payslips,
+    salaryHistory,
+  ] = await Promise.all([
     fetchEmployee(id),
     fetchEmployeeOptions(),
     fetchAuditLogs("Employee", id).catch(() => null),
     fetchEmployeeRecords(id),
     fetchDocumentTypes(),
+    fetchEmployeeContracts(id).catch(() => null),
+    fetchEmployeeExits(id).catch(() => null),
+    fetchEmployeePayItems(id, true).catch(() => null),
+    fetchEmployeePayslips(id).catch(() => null),
+    fetchSalaryHistory(id).catch(() => null),
   ])
-  return { ...record, options, history, records, documentTypes }
+  return {
+    ...record,
+    options,
+    history,
+    records,
+    documentTypes,
+    contracts,
+    exits,
+    payItems,
+    payslips,
+    salaryHistory,
+  }
 }
 
 export type EmployeeFormData = {
@@ -143,8 +190,19 @@ export async function approvalsLoader({
   return { status, requests }
 }
 
-export async function dueLoader(): Promise<DueLists> {
-  return fetchDueLists()
+export type DueData = DueLists & {
+  /** Contracts ending within 90 days; null when the user may not read contracts */
+  contracts: (ContractSummary & ContractFlags)[] | null
+}
+
+export async function dueLoader(): Promise<DueData> {
+  const [due, contracts] = await Promise.all([
+    fetchDueLists(),
+    fetchContracts({ expiringWithinDays: 90 }, { page: 1, limit: 100 })
+      .then((page) => page.data)
+      .catch(() => null),
+  ])
+  return { ...due, contracts }
 }
 
 export async function importLoader(): Promise<ImportColumns> {

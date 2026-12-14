@@ -7,7 +7,7 @@ import {
 } from "react-router"
 import { useTranslation } from "react-i18next"
 import type { ColumnDef } from "@tanstack/react-table"
-import { PlusIcon } from "lucide-react"
+import { FileUpIcon, PlusIcon } from "lucide-react"
 
 import { refLabel } from "@/components/form/refs"
 import { Button } from "@/components/ui/button"
@@ -23,6 +23,7 @@ import {
   type EmployeeSummary,
 } from "@/services/employees"
 import type { EmployeesData } from "./loader"
+import { Badge } from "@/components/ui/badge"
 import { EmployeeStatusBadge } from "./shared"
 import { employeePath, useValueOptions } from "./utils"
 
@@ -108,7 +109,16 @@ const EmployeesPage = () => {
     {
       id: "status",
       header: t("rbac.status"),
-      cell: ({ row }) => <EmployeeStatusBadge status={row.original.status} />,
+      cell: ({ row }) => (
+        <div className="flex flex-wrap gap-1">
+          <EmployeeStatusBadge status={row.original.status} />
+          {row.original.workStatus !== "AT_WORK" && (
+            <Badge variant="secondary">
+              {t(`employees.values.${row.original.workStatus}`)}
+            </Badge>
+          )}
+        </div>
+      ),
     },
   ]
 
@@ -124,12 +134,20 @@ const EmployeesPage = () => {
           </p>
         </div>
         {canManage && (
-          <Button asChild>
-            <Link to={ROUTES.EMPLOYEE_NEW}>
-              <PlusIcon />
-              {t("employees.add")}
-            </Link>
-          </Button>
+          <div className="flex gap-2">
+            <Button variant="outline" asChild>
+              <Link to={ROUTES.EMPLOYEE_IMPORT}>
+                <FileUpIcon />
+                {t("employees.import.title")}
+              </Link>
+            </Button>
+            <Button asChild>
+              <Link to={ROUTES.EMPLOYEE_NEW}>
+                <PlusIcon />
+                {t("employees.add")}
+              </Link>
+            </Button>
+          </div>
         )}
       </div>
 

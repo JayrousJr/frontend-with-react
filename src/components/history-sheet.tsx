@@ -160,6 +160,53 @@ export function HistoryTable({
   )
 }
 
+/**
+ * A record's change log as a timeline, newest first: one entry per change,
+ * with the changed fields underneath. Used in the narrow side sheet, where a
+ * table of four columns would be squeezed.
+ */
+export function HistoryList({
+  logs,
+  format,
+}: {
+  logs: AuditLog[]
+  format?: HistoryFormatter
+}) {
+  const { t } = useTranslation()
+  if (logs.length === 0) {
+    return (
+      <p className="py-6 text-center text-sm text-muted-foreground">
+        {t("organisation.history.empty")}
+      </p>
+    )
+  }
+  return (
+    <ol className="relative space-y-4 border-l pl-5">
+      {logs.map((log, i) => (
+        <li key={i} className="relative space-y-1.5">
+          <span className="absolute top-1.5 -left-[25px] size-2.5 rounded-full border-2 border-background bg-muted-foreground" />
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <Badge
+              variant={log.action === "DELETE" ? "destructive" : "secondary"}
+            >
+              {t(`organisation.history.actions.${log.action}`)}
+            </Badge>
+            <span className="text-xs text-muted-foreground tabular-nums">
+              {formatDateTime(log.createdAt)}
+            </span>
+            <span className="text-xs text-muted-foreground">
+              · {log.actorName ?? t("organisation.history.system")}
+            </span>
+          </div>
+          <div className="text-sm break-words">
+            <Changes log={log} format={format} />
+          </div>
+        </li>
+      ))}
+    </ol>
+  )
+}
+
 export function HistorySheet({
   title,
   logs,
@@ -172,13 +219,13 @@ export function HistorySheet({
   const { t } = useTranslation()
   return (
     <Sheet open onOpenChange={(open) => !open && onClose()}>
-      <SheetContent className="w-full overflow-y-auto sm:max-w-3xl">
+      <SheetContent className="w-full overflow-x-hidden overflow-y-auto sm:max-w-xl">
         <SheetHeader>
           <SheetTitle>{t("organisation.history.title")}</SheetTitle>
           <SheetDescription>{title}</SheetDescription>
         </SheetHeader>
         <div className="px-4 pb-6">
-          <HistoryTable logs={logs} />
+          <HistoryList logs={logs} />
         </div>
       </SheetContent>
     </Sheet>

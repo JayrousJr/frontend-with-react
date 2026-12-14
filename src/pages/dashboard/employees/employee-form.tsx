@@ -131,7 +131,7 @@ function Section({
         {description && <CardDescription>{description}</CardDescription>}
       </CardHeader>
       <CardContent>
-        <FieldGroup className="grid gap-4 sm:grid-cols-2">
+        <FieldGroup className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {children}
         </FieldGroup>
       </CardContent>
@@ -458,7 +458,7 @@ const EmployeeFormPage = () => {
 
   return (
     <form
-      className="mx-auto max-w-4xl space-y-6"
+      className="space-y-6"
       noValidate
       onSubmit={form.handleSubmit((values) => save(values, false))}
     >
@@ -598,7 +598,7 @@ const EmployeeFormPage = () => {
           disabled={masked}
           autoComplete="off"
         />
-        <div className="sm:col-span-2">
+        <div className="sm:col-span-full">
           <SwitchField
             control={control}
             name="heslbBeneficiary"
@@ -718,7 +718,7 @@ const EmployeeFormPage = () => {
               t("employees.form.from_position")
             )}
           />
-          <div className="sm:col-span-2">
+          <div className="sm:col-span-full">
             <TextField
               control={control}
               name="employment.appointmentAuthority"

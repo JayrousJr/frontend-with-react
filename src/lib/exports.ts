@@ -4,6 +4,9 @@ import {
   ShieldCheckIcon,
   TerminalSquareIcon,
   IdCardIcon,
+  FileSignatureIcon,
+  LogOutIcon,
+  WalletIcon,
 } from "lucide-react"
 import { ROUTES } from "@/routes/routeConstants"
 import { PERMISSIONS } from "@/lib/permissions"
@@ -71,6 +74,105 @@ export const navMain: NavMainItem[] = [
         url: ROUTES.EMPLOYEE_NEW,
         requiredPermissions: [PERMISSIONS.EMPLOYEES.MANAGE],
       },
+      {
+        id: "employees-import",
+        title: () => t("dashboards.navMain.employees.import"),
+        url: ROUTES.EMPLOYEE_IMPORT,
+        requiredPermissions: [PERMISSIONS.EMPLOYEES.MANAGE],
+      },
+      {
+        id: "employees-due",
+        title: () => t("dashboards.navMain.employees.due"),
+        url: ROUTES.EMPLOYEE_DUE,
+        requiredPermissions: [PERMISSIONS.EMPLOYEES.READ],
+      },
+      {
+        id: "employees-approvals",
+        title: () => t("dashboards.navMain.employees.approvals"),
+        url: ROUTES.EMPLOYEE_APPROVALS,
+        requiredPermissions: [PERMISSIONS.EMPLOYEES.READ],
+      },
+    ],
+  },
+  {
+    id: "contracts",
+    title: () => t("dashboards.navMain.contracts.title"),
+    url: "#",
+    icon: FileSignatureIcon,
+    requiredPermissions: [PERMISSIONS.CONTRACTS.READ],
+    items: [
+      {
+        id: "contracts-list",
+        title: () => t("dashboards.navMain.contracts.list"),
+        url: ROUTES.CONTRACTS,
+        requiredPermissions: [PERMISSIONS.CONTRACTS.READ],
+      },
+      {
+        id: "contracts-awaiting",
+        title: () => t("dashboards.navMain.contracts.awaiting"),
+        url: `${ROUTES.CONTRACTS}?view=awaiting`,
+        requiredPermissions: [PERMISSIONS.CONTRACTS.READ],
+      },
+      {
+        id: "contracts-expiring",
+        title: () => t("dashboards.navMain.contracts.expiring"),
+        url: `${ROUTES.CONTRACTS}?view=expiring`,
+        requiredPermissions: [PERMISSIONS.CONTRACTS.READ],
+      },
+    ],
+  },
+  {
+    id: "exits",
+    title: () => t("dashboards.navMain.exits.title"),
+    url: "#",
+    icon: LogOutIcon,
+    requiredPermissions: [PERMISSIONS.EXITS.READ],
+    items: [
+      {
+        id: "exits-open",
+        title: () => t("dashboards.navMain.exits.open"),
+        url: ROUTES.EXITS,
+        requiredPermissions: [PERMISSIONS.EXITS.READ],
+      },
+      {
+        id: "exits-awaiting",
+        title: () => t("dashboards.navMain.exits.awaiting"),
+        url: `${ROUTES.EXITS}?view=awaiting`,
+        requiredPermissions: [PERMISSIONS.EXITS.APPROVE],
+      },
+      {
+        id: "exits-all",
+        title: () => t("dashboards.navMain.exits.all"),
+        url: `${ROUTES.EXITS}?view=all`,
+        requiredPermissions: [PERMISSIONS.EXITS.READ],
+      },
+    ],
+  },
+  {
+    id: "payroll",
+    title: () => t("dashboards.navMain.payroll.title"),
+    url: "#",
+    icon: WalletIcon,
+    requiredPermissions: [PERMISSIONS.PAYROLL.READ],
+    items: [
+      {
+        id: "payroll-runs",
+        title: () => t("dashboards.navMain.payroll.runs"),
+        url: ROUTES.PAY_RUNS,
+        requiredPermissions: [PERMISSIONS.PAYROLL.READ],
+      },
+      {
+        id: "payroll-register",
+        title: () => t("dashboards.navMain.payroll.register"),
+        url: ROUTES.PAY_REGISTER,
+        requiredPermissions: [PERMISSIONS.PAYROLL.READ],
+      },
+      {
+        id: "payroll-components",
+        title: () => t("dashboards.navMain.payroll.components"),
+        url: ROUTES.PAY_COMPONENTS,
+        requiredPermissions: [PERMISSIONS.PAYROLL.READ],
+      },
     ],
   },
   {
@@ -96,6 +198,30 @@ export const navMain: NavMainItem[] = [
         id: "organisation-cost-centres",
         title: () => t("dashboards.navMain.organisation.cost_centres"),
         url: `${ROUTES.ORGANISATION}?tab=cost-centres`,
+        requiredPermissions: [PERMISSIONS.ORGANISATION.READ],
+      },
+      {
+        id: "organisation-work-locations",
+        title: () => t("dashboards.navMain.organisation.work_locations"),
+        url: `${ROUTES.ORGANISATION}?tab=work-locations`,
+        requiredPermissions: [PERMISSIONS.ORGANISATION.READ],
+      },
+      {
+        id: "organisation-cadres",
+        title: () => t("dashboards.navMain.organisation.cadres"),
+        url: `${ROUTES.ORGANISATION}?tab=cadres`,
+        requiredPermissions: [PERMISSIONS.ORGANISATION.READ],
+      },
+      {
+        id: "organisation-salary-scales",
+        title: () => t("dashboards.navMain.organisation.salary_scales"),
+        url: `${ROUTES.ORGANISATION}?tab=salary-scales`,
+        requiredPermissions: [PERMISSIONS.ORGANISATION.READ],
+      },
+      {
+        id: "organisation-calendar",
+        title: () => t("dashboards.navMain.organisation.calendar"),
+        url: `${ROUTES.ORGANISATION}?tab=calendar`,
         requiredPermissions: [PERMISSIONS.ORGANISATION.READ],
       },
       {

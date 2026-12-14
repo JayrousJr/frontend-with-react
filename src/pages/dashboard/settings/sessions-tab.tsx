@@ -99,7 +99,7 @@ const SessionsTab = () => {
           </p>
         ) : sessions.length === 0 ? (
           <p className="text-sm text-muted-foreground">
-            {t("session.no_session")}
+            {t("session.no_sessions")}
           </p>
         ) : (
           <div className="space-y-1">

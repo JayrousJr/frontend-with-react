@@ -47,11 +47,13 @@ export function TextareaField<T extends FieldValues>({
   control,
   name,
   label,
+  description,
   rows = 2,
 }: {
   control: Control<T>
   name: Path<T>
   label: string
+  description?: string
   rows?: number
 }) {
   return (
@@ -67,6 +69,7 @@ export function TextareaField<T extends FieldValues>({
             rows={rows}
             aria-invalid={fieldState.invalid || undefined}
           />
+          {description && <FieldDescription>{description}</FieldDescription>}
           <FieldError errors={[fieldState.error]} />
         </Field>
       )}
@@ -113,6 +116,7 @@ export function FormDialog({
   onSubmit,
   isSubmitting,
   submitLabel,
+  hideSubmit,
   wide,
   children,
 }: {
@@ -122,6 +126,8 @@ export function FormDialog({
   onSubmit: (e: React.FormEvent) => void
   isSubmitting: boolean
   submitLabel?: string
+  /** For dialogs that save some other way, e.g. when an upload finishes */
+  hideSubmit?: boolean
   wide?: boolean
   children: React.ReactNode
 }) {
@@ -146,11 +152,13 @@ export function FormDialog({
             <Button type="button" variant="outline" onClick={onClose}>
               {t("actions.cancel")}
             </Button>
-            <Button type="submit" disabled={isSubmitting}>
-              {isSubmitting
-                ? t("actions.saving")
-                : (submitLabel ?? t("actions.save"))}
-            </Button>
+            {!hideSubmit && (
+              <Button type="submit" disabled={isSubmitting}>
+                {isSubmitting
+                  ? t("actions.saving")
+                  : (submitLabel ?? t("actions.save"))}
+              </Button>
+            )}
           </DialogFooter>
         </form>
       </DialogContent>

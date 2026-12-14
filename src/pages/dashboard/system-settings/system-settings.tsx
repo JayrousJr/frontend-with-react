@@ -1,4 +1,4 @@
-import { useMemo } from "react"
+import { useEffect, useMemo, useState } from "react"
 import { zodResolver } from "@hookform/resolvers/zod"
 import {
   Controller,
@@ -15,6 +15,7 @@ import { toast } from "sonner"
 import { z } from "zod"
 
 import { ComboboxField } from "@/components/form/combobox-field"
+import { TextareaField } from "@/components/form/form-kit"
 import { TextField } from "@/components/form/text-field"
 import { Button } from "@/components/ui/button"
 import {
@@ -38,6 +39,10 @@ import { useSettings } from "@/context/settings-context"
 import { formatDateTime } from "@/lib/format"
 import { hasPermission, PERMISSIONS } from "@/lib/permissions"
 import { showSaveError } from "@/lib/form-errors"
+import { LogoSetting } from "./logo-setting"
+import { EMPLOYMENT_TYPES, SEPARATION_REASONS } from "@/services/employees"
+import { fetchPayComponentOptions, type PayComponent } from "@/services/payroll"
+import { ComboboxSelect } from "@/components/ui/combobox-select"
 import {
   JURISDICTIONS,
   ORG_CLASSIFICATIONS,
@@ -49,6 +54,41 @@ import {
 } from "@/services/settings"
 
 /** Mirrors the limits in backend/src/settings.rs; the server checks again. */
+/** "90, 60, 30, 7" as numbers, without repeats, largest first. */
+/** One checklist item per line, blanks and repeats dropped. */
+function parseLines(value: string): string[] {
+  const seen = new Set<string>()
+  return value
+    .split("\n")
+    .map((line) => line.trim())
+    .filter((line) => {
+      const key = line.toLowerCase()
+      if (!line || seen.has(key)) return false
+      seen.add(key)
+      return true
+    })
+}
+
+function parseDays(value: string): number[] {
+  const days = value
+    .split(",")
+    .map((d) => d.trim())
+    .filter(Boolean)
+    .map(Number)
+  return [...new Set(days)].sort((a, b) => b - a)
+}
+
+const CODE_PREFIXES = [
+  "orgUnitPrefix",
+  "positionPrefix",
+  "costCentrePrefix",
+  "workLocationPrefix",
+  "cadrePrefix",
+  "documentTypePrefix",
+  "salaryScalePrefix",
+  "payComponentPrefix",
+] as const
+
 function createSchema(t: TFunction) {
   const whole = (min: number, max: number) =>
     z.coerce
@@ -57,8 +97,20 @@ function createSchema(t: TFunction) {
       .min(min, t("systemSettings.errors.between", { min, max }))
       .max(max, t("systemSettings.errors.between", { min, max }))
 
+  const prefix = z
+    .string()
+    .trim()
+    .max(10, t("systemSettings.errors.too_long", { max: 10 }))
+    .regex(/^[A-Za-z0-9/-]*$/, t("systemSettings.errors.prefix"))
+
   const optional = (max: number) =>
     z.string().trim().max(max, t("systemSettings.errors.too_long", { max }))
+
+  const account = z
+    .string()
+    .trim()
+    .min(1, t("validation.required"))
+    .max(100, t("systemSettings.errors.too_long", { max: 100 }))
 
   return z.object({
     organisation: z.object({
@@ -120,6 +172,93 @@ function createSchema(t: TFunction) {
       licenceWarningDays: whole(1, 365),
       requireChangeApproval: z.boolean(),
     }),
+    codes: z.object({
+      orgUnitPrefix: prefix,
+      positionPrefix: prefix,
+      costCentrePrefix: prefix,
+      workLocationPrefix: prefix,
+      cadrePrefix: prefix,
+      documentTypePrefix: prefix,
+      salaryScalePrefix: prefix,
+      payComponentPrefix: prefix,
+      digits: whole(1, 10),
+    }),
+    contracts: z.object({
+      numberPrefix: z
+        .string()
+        .trim()
+        .max(10, t("systemSettings.errors.too_long", { max: 10 }))
+        .regex(/^[A-Za-z0-9/-]*$/, t("systemSettings.errors.prefix")),
+      numberDigits: whole(1, 10),
+      allowedTypes: z
+        .array(z.enum(EMPLOYMENT_TYPES))
+        .min(1, t("systemSettings.errors.contract_types")),
+      requireReview: z.boolean(),
+      separateDuties: z.boolean(),
+      // Typed as "90, 60, 30, 7"; sent as numbers, largest first.
+      reminderDays: z
+        .string()
+        .trim()
+        .refine(
+          (v) =>
+            v === "" ||
+            v
+              .split(",")
+              .every((d) => /^\d+$/.test(d.trim()) && +d >= 1 && +d <= 365),
+          t("systemSettings.errors.reminder_days")
+        )
+        .refine(
+          (v) => parseDays(v).length <= 6,
+          t("systemSettings.errors.reminder_days")
+        ),
+      maxProbationMonths: whole(0, 24),
+      maxFixedTermMonths: whole(0, 120),
+      defaultNoticeDays: whole(0, 365),
+      defaultFramework: optional(200),
+    }),
+    pay: z
+      .object({
+        useGrades: z.boolean(),
+        allowUngraded: z.boolean(),
+        separateDuties: z.boolean(),
+        prorate: z.boolean(),
+        approvalLevels: whole(1, 3),
+        netChangePercent: whole(0, 100),
+        salaryExpenseAccount: account,
+        contributionsExpenseAccount: account,
+        netPayAccount: account,
+        deductionsAccount: account,
+      })
+      .refine((p) => p.useGrades || p.allowUngraded, {
+        path: ["allowUngraded"],
+        message: t("systemSettings.errors.pay_basis"),
+      }),
+    exits: z.object({
+      requireApproval: z.boolean(),
+      separateDuties: z.boolean(),
+      // Typed one per line; sent as a list.
+      clearanceItems: z
+        .string()
+        .refine(
+          (v) => parseLines(v).length <= 30,
+          t("systemSettings.errors.clearance_count", { max: 30 })
+        )
+        .refine(
+          (v) => parseLines(v).every((line) => line.length <= 200),
+          t("systemSettings.errors.clearance_length", { max: 200 })
+        ),
+      dailyRateDivisor: whole(1, 31),
+      noticePayReasons: z.array(z.enum(SEPARATION_REASONS)),
+      noticeRecoveryReasons: z.array(z.enum(SEPARATION_REASONS)),
+      severanceReasons: z.array(z.enum(SEPARATION_REASONS)),
+      severanceDaysPerYear: whole(0, 60),
+      severanceMaxYears: whole(0, 50),
+      severanceMinMonths: whole(0, 120),
+      recoverLoans: z.boolean(),
+      leavePayComponent: z.string(),
+      noticePayComponent: z.string(),
+      severanceComponent: z.string(),
+    }),
     calendar: z.object({
       workingDays: z
         .array(z.enum(WEEKDAYS))
@@ -160,6 +299,19 @@ function toFormValues(settings: Settings): FormInput {
     security: { ...settings.security },
     retention: { ...settings.retention },
     employees: { ...settings.employees },
+    codes: { ...settings.codes },
+    pay: { ...settings.pay },
+    contracts: {
+      ...settings.contracts,
+      reminderDays: settings.contracts.reminderDays.join(", "),
+    },
+    exits: {
+      ...settings.exits,
+      clearanceItems: settings.exits.clearanceItems.join("\n"),
+      leavePayComponent: settings.exits.leavePayComponent ?? "",
+      noticePayComponent: settings.exits.noticePayComponent ?? "",
+      severanceComponent: settings.exits.severanceComponent ?? "",
+    },
     calendar: { ...settings.calendar },
   }
 }
@@ -267,6 +419,38 @@ const SERVER_FIELDS = [
   "employees.minimumAge",
   "employees.retirementAge",
   "employees.licenceWarningDays",
+  "codes.orgUnitPrefix",
+  "codes.positionPrefix",
+  "codes.costCentrePrefix",
+  "codes.workLocationPrefix",
+  "codes.cadrePrefix",
+  "codes.documentTypePrefix",
+  "codes.salaryScalePrefix",
+  "codes.payComponentPrefix",
+  "codes.digits",
+  "contracts.numberPrefix",
+  "contracts.numberDigits",
+  "contracts.allowedTypes",
+  "contracts.reminderDays",
+  "contracts.maxProbationMonths",
+  "contracts.maxFixedTermMonths",
+  "contracts.defaultNoticeDays",
+  "contracts.defaultFramework",
+  "pay.allowUngraded",
+  "pay.approvalLevels",
+  "pay.netChangePercent",
+  "pay.salaryExpenseAccount",
+  "pay.contributionsExpenseAccount",
+  "pay.netPayAccount",
+  "pay.deductionsAccount",
+  "exits.clearanceItems",
+  "exits.dailyRateDivisor",
+  "exits.severanceDaysPerYear",
+  "exits.severanceMaxYears",
+  "exits.severanceMinMonths",
+  "exits.leavePayComponent",
+  "exits.noticePayComponent",
+  "exits.severanceComponent",
   "calendar.workingDays",
   "calendar.weeklyHours",
 ] as const
@@ -277,6 +461,14 @@ const SystemSettingsPage = () => {
   const { refresh } = useSettings()
   const loaded = useLoaderData() as Awaited<ReturnType<typeof fetchSettings>>
   const canManage = hasPermission(user, PERMISSIONS.SETTINGS.MANAGE)
+  // Earning components for the final-pay pickers.
+  const [earnings, setEarnings] = useState<PayComponent[]>([])
+  useEffect(() => {
+    void fetchPayComponentOptions(["EARNING", "BENEFIT"]).then(
+      setEarnings,
+      () => {}
+    )
+  }, [])
   const readOnly = !canManage
 
   const schema = useMemo(() => createSchema(t), [t])
@@ -330,6 +522,17 @@ const SystemSettingsPage = () => {
           appName: values.general.appName,
           supportEmail: values.general.supportEmail || null,
         },
+        contracts: {
+          ...values.contracts,
+          reminderDays: parseDays(values.contracts.reminderDays),
+        },
+        exits: {
+          ...values.exits,
+          clearanceItems: parseLines(values.exits.clearanceItems),
+          leavePayComponent: values.exits.leavePayComponent || null,
+          noticePayComponent: values.exits.noticePayComponent || null,
+          severanceComponent: values.exits.severanceComponent || null,
+        },
       })
       form.reset(toFormValues(saved.data))
       await refresh()
@@ -342,10 +545,7 @@ const SystemSettingsPage = () => {
   const updatedAt = loaded.settings.updatedAt
 
   return (
-    <form
-      className="mx-auto w-full max-w-3xl space-y-6"
-      onSubmit={form.handleSubmit(onSubmit)}
-    >
+    <form className="w-full space-y-6" onSubmit={form.handleSubmit(onSubmit)}>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight">
@@ -463,6 +663,10 @@ const SystemSettingsPage = () => {
             control={control}
             name="organisation.physicalAddress"
             label={t("systemSettings.organisation.physical_address")}
+          />
+          <LogoSetting
+            logoUri={loaded.settings.organisation.logoUri}
+            canManage={canManage}
           />
         </Section>
 
@@ -603,7 +807,7 @@ const SystemSettingsPage = () => {
           title={t("systemSettings.employees.title")}
           description={t("systemSettings.employees.description")}
         >
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             <TextField
               control={control}
               name="employees.numberPrefix"
@@ -661,6 +865,398 @@ const SystemSettingsPage = () => {
             )}
             disabled={readOnly}
           />
+        </Section>
+
+        <Section
+          title={t("systemSettings.codes.title")}
+          description={t("systemSettings.codes.description")}
+        >
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            {CODE_PREFIXES.map((name) => (
+              <TextField
+                key={name}
+                control={control}
+                name={`codes.${name}`}
+                label={t(`systemSettings.codes.${name}`)}
+                autoComplete="off"
+              />
+            ))}
+            <TextField
+              control={control}
+              name="codes.digits"
+              label={t("systemSettings.codes.digits")}
+              type="number"
+              min={1}
+              max={10}
+            />
+          </div>
+        </Section>
+
+        <Section
+          title={t("systemSettings.contracts.title")}
+          description={t("systemSettings.contracts.description")}
+        >
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            <TextField
+              control={control}
+              name="contracts.numberPrefix"
+              label={t("systemSettings.contracts.number_prefix")}
+              autoComplete="off"
+            />
+            <TextField
+              control={control}
+              name="contracts.numberDigits"
+              label={t("systemSettings.contracts.number_digits")}
+              type="number"
+              min={1}
+              max={10}
+            />
+          </div>
+          <Controller
+            control={control}
+            name="contracts.allowedTypes"
+            render={({ field, fieldState }) => (
+              <Field data-invalid={fieldState.invalid || undefined}>
+                <FieldLabel>
+                  {t("systemSettings.contracts.allowed_types")}
+                </FieldLabel>
+                <div className="flex flex-wrap gap-2">
+                  {EMPLOYMENT_TYPES.map((type) => {
+                    const on = field.value.includes(type)
+                    return (
+                      <Button
+                        key={type}
+                        type="button"
+                        size="sm"
+                        variant={on ? "default" : "outline"}
+                        aria-pressed={on}
+                        disabled={readOnly}
+                        onClick={() =>
+                          field.onChange(
+                            on
+                              ? field.value.filter((v) => v !== type)
+                              : EMPLOYMENT_TYPES.filter(
+                                  (v) => v === type || field.value.includes(v)
+                                )
+                          )
+                        }
+                      >
+                        {t(`employees.values.${type}`)}
+                      </Button>
+                    )
+                  })}
+                </div>
+                <FieldError errors={[fieldState.error]} />
+              </Field>
+            )}
+          />
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            <TextField
+              control={control}
+              name="contracts.reminderDays"
+              label={t("systemSettings.contracts.reminder_days")}
+              placeholder="90, 60, 30, 7"
+              autoComplete="off"
+            />
+            <TextField
+              control={control}
+              name="contracts.defaultNoticeDays"
+              label={t("systemSettings.contracts.default_notice_days")}
+              type="number"
+              min={0}
+              max={365}
+            />
+            <TextField
+              control={control}
+              name="contracts.maxProbationMonths"
+              label={t("systemSettings.contracts.max_probation_months")}
+              type="number"
+              min={0}
+              max={24}
+            />
+            <TextField
+              control={control}
+              name="contracts.maxFixedTermMonths"
+              label={t("systemSettings.contracts.max_fixed_term_months")}
+              type="number"
+              min={0}
+              max={120}
+            />
+          </div>
+          <TextField
+            control={control}
+            name="contracts.defaultFramework"
+            label={t("systemSettings.contracts.default_framework")}
+            placeholder={t(
+              "systemSettings.contracts.default_framework_placeholder"
+            )}
+          />
+          <SwitchField
+            control={control}
+            name="contracts.requireReview"
+            label={t("systemSettings.contracts.require_review")}
+            description={t(
+              "systemSettings.contracts.require_review_description"
+            )}
+            disabled={readOnly}
+          />
+          <SwitchField
+            control={control}
+            name="contracts.separateDuties"
+            label={t("systemSettings.contracts.separate_duties")}
+            description={t(
+              "systemSettings.contracts.separate_duties_description"
+            )}
+            disabled={readOnly}
+          />
+        </Section>
+
+        <Section
+          title={t("systemSettings.pay.title")}
+          description={t("systemSettings.pay.description")}
+        >
+          <SwitchField
+            control={control}
+            name="pay.useGrades"
+            label={t("systemSettings.pay.use_grades")}
+            description={t("systemSettings.pay.use_grades_description")}
+            disabled={readOnly}
+          />
+          <SwitchField
+            control={control}
+            name="pay.allowUngraded"
+            label={t("systemSettings.pay.allow_ungraded")}
+            description={t("systemSettings.pay.allow_ungraded_description")}
+            disabled={readOnly}
+          />
+          <FieldError errors={[formState.errors.pay?.allowUngraded]} />
+          <SwitchField
+            control={control}
+            name="pay.prorate"
+            label={t("systemSettings.pay.prorate")}
+            description={t("systemSettings.pay.prorate_description")}
+            disabled={readOnly}
+          />
+          <SwitchField
+            control={control}
+            name="pay.separateDuties"
+            label={t("systemSettings.pay.separate_duties")}
+            description={t("systemSettings.pay.separate_duties_description")}
+            disabled={readOnly}
+          />
+          <div className="grid gap-4 sm:grid-cols-2">
+            <TextField
+              control={control}
+              name="pay.approvalLevels"
+              label={t("systemSettings.pay.approval_levels")}
+              type="number"
+              min={1}
+              max={3}
+            />
+            <TextField
+              control={control}
+              name="pay.netChangePercent"
+              label={t("systemSettings.pay.net_change_percent")}
+              type="number"
+              min={0}
+              max={100}
+            />
+          </div>
+          <p className="text-sm text-muted-foreground">
+            {t("systemSettings.pay.runs_help")}
+          </p>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <TextField
+              control={control}
+              name="pay.salaryExpenseAccount"
+              label={t("systemSettings.pay.salary_expense_account")}
+            />
+            <TextField
+              control={control}
+              name="pay.contributionsExpenseAccount"
+              label={t("systemSettings.pay.contributions_expense_account")}
+            />
+            <TextField
+              control={control}
+              name="pay.netPayAccount"
+              label={t("systemSettings.pay.net_pay_account")}
+            />
+            <TextField
+              control={control}
+              name="pay.deductionsAccount"
+              label={t("systemSettings.pay.deductions_account")}
+            />
+          </div>
+          <p className="text-sm text-muted-foreground">
+            {t("systemSettings.pay.accounts_help")}
+          </p>
+        </Section>
+
+        <Section
+          title={t("systemSettings.exits.title")}
+          description={t("systemSettings.exits.description")}
+        >
+          <SwitchField
+            control={control}
+            name="exits.requireApproval"
+            label={t("systemSettings.exits.require_approval")}
+            description={t("systemSettings.exits.require_approval_description")}
+            disabled={readOnly}
+          />
+          <SwitchField
+            control={control}
+            name="exits.separateDuties"
+            label={t("systemSettings.exits.separate_duties")}
+            description={t("systemSettings.exits.separate_duties_description")}
+            disabled={readOnly}
+          />
+          <TextareaField
+            control={control}
+            name="exits.clearanceItems"
+            label={t("systemSettings.exits.clearance_items")}
+            description={t("systemSettings.exits.clearance_items_description")}
+            rows={8}
+          />
+          <h3 className="pt-2 text-sm font-semibold">
+            {t("systemSettings.exits.final_pay")}
+          </h3>
+          <p className="text-sm text-muted-foreground">
+            {t("systemSettings.exits.final_pay_description")}
+          </p>
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <TextField
+              control={control}
+              name="exits.dailyRateDivisor"
+              label={t("systemSettings.exits.daily_rate_divisor")}
+              type="number"
+              min={1}
+              max={31}
+            />
+            <TextField
+              control={control}
+              name="exits.severanceDaysPerYear"
+              label={t("systemSettings.exits.severance_days_per_year")}
+              type="number"
+              min={0}
+              max={60}
+            />
+            <TextField
+              control={control}
+              name="exits.severanceMaxYears"
+              label={t("systemSettings.exits.severance_max_years")}
+              type="number"
+              min={0}
+              max={50}
+            />
+            <TextField
+              control={control}
+              name="exits.severanceMinMonths"
+              label={t("systemSettings.exits.severance_min_months")}
+              type="number"
+              min={0}
+              max={120}
+            />
+          </div>
+          <p className="text-sm text-muted-foreground">
+            {t("systemSettings.exits.daily_rate_help")}
+          </p>
+          {(
+            [
+              ["exits.severanceReasons", "severance_reasons"],
+              ["exits.noticePayReasons", "notice_pay_reasons"],
+              ["exits.noticeRecoveryReasons", "notice_recovery_reasons"],
+            ] as const
+          ).map(([name, key]) => (
+            <Controller
+              key={name}
+              control={control}
+              name={name}
+              render={({ field }) => (
+                <Field>
+                  <FieldLabel>{t(`systemSettings.exits.${key}`)}</FieldLabel>
+                  <FieldDescription>
+                    {t(`systemSettings.exits.${key}_description`)}
+                  </FieldDescription>
+                  <div className="flex flex-wrap gap-2">
+                    {SEPARATION_REASONS.map((reason) => {
+                      const on = field.value.includes(reason)
+                      return (
+                        <Button
+                          key={reason}
+                          type="button"
+                          size="sm"
+                          variant={on ? "default" : "outline"}
+                          aria-pressed={on}
+                          disabled={readOnly}
+                          onClick={() =>
+                            field.onChange(
+                              on
+                                ? field.value.filter((v) => v !== reason)
+                                : SEPARATION_REASONS.filter(
+                                    (v) =>
+                                      v === reason || field.value.includes(v)
+                                  )
+                            )
+                          }
+                        >
+                          {t(`employees.values.${reason}`)}
+                        </Button>
+                      )
+                    })}
+                  </div>
+                </Field>
+              )}
+            />
+          ))}
+          <SwitchField
+            control={control}
+            name="exits.recoverLoans"
+            label={t("systemSettings.exits.recover_loans")}
+            description={t("systemSettings.exits.recover_loans_description")}
+            disabled={readOnly}
+          />
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            {(
+              [
+                ["exits.leavePayComponent", "leave_pay_component"],
+                ["exits.noticePayComponent", "notice_pay_component"],
+                ["exits.severanceComponent", "severance_component"],
+              ] as const
+            ).map(([name, key]) => (
+              <Controller
+                key={name}
+                control={control}
+                name={name}
+                render={({ field, fieldState }) => (
+                  <Field data-invalid={fieldState.invalid || undefined}>
+                    <FieldLabel htmlFor={name}>
+                      {t(`systemSettings.exits.${key}`)}
+                    </FieldLabel>
+                    <ComboboxSelect
+                      id={name}
+                      value={field.value}
+                      disabled={readOnly}
+                      options={[
+                        {
+                          value: "",
+                          label: t("systemSettings.exits.no_component"),
+                        },
+                        ...earnings.map((c) => ({
+                          value: c.code,
+                          label: `${c.name} · ${c.code}`,
+                        })),
+                      ]}
+                      onValueChange={field.onChange}
+                    />
+                    <FieldError errors={[fieldState.error]} />
+                  </Field>
+                )}
+              />
+            ))}
+          </div>
+          <p className="text-sm text-muted-foreground">
+            {t("systemSettings.exits.components_help")}
+          </p>
         </Section>
 
         <Section

@@ -41,6 +41,8 @@ import {
 import type { PublicHoliday } from "@/services/records"
 import type { OrganisationData, Tab } from "./loader"
 import { PositionsTab } from "./positions-tab"
+import { SalaryScaleDialog, SalaryScalesTab } from "./salary-scales-tab"
+import type { SalaryScale } from "@/services/salary-scales"
 import { StructureTab } from "./structure-tab"
 
 type DialogState =
@@ -69,6 +71,7 @@ type DialogState =
   | { kind: "history"; title: string; logs: AuditLog[] }
   | { kind: "reference"; form: ReferenceForm }
   | { kind: "holiday"; holiday?: PublicHoliday }
+  | { kind: "salaryScale"; scale?: SalaryScale }
 
 /** What the reference-list dialog needs: see ReferenceDialog. */
 export type ReferenceForm = Omit<
@@ -257,6 +260,9 @@ const OrganisationPage = () => {
           <TabsTrigger value="cadres">
             {t("organisation.tabs.cadres")}
           </TabsTrigger>
+          <TabsTrigger value="salary-scales">
+            {t("organisation.tabs.salary_scales")}
+          </TabsTrigger>
           <TabsTrigger value="calendar">
             {t("organisation.tabs.calendar")}
           </TabsTrigger>
@@ -300,6 +306,16 @@ const OrganisationPage = () => {
         </TabsContent>
         <TabsContent value="cadres">
           {data.cadres && <CadresTab page={data.cadres} actions={actions} />}
+        </TabsContent>
+        <TabsContent value="salary-scales">
+          {data.salaryScales && (
+            <SalaryScalesTab
+              page={data.salaryScales}
+              actions={actions}
+              onAdd={() => setDialog({ kind: "salaryScale" })}
+              onEdit={(scale) => setDialog({ kind: "salaryScale", scale })}
+            />
+          )}
         </TabsContent>
         <TabsContent value="calendar">
           <CalendarTab
@@ -408,6 +424,13 @@ const OrganisationPage = () => {
         <HolidayDialog
           holiday={dialog.holiday}
           year={data.year}
+          onClose={close}
+          onSaved={() => refresh()}
+        />
+      )}
+      {dialog?.kind === "salaryScale" && (
+        <SalaryScaleDialog
+          scale={dialog.scale}
           onClose={close}
           onSaved={() => refresh()}
         />

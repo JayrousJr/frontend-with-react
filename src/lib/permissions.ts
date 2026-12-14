@@ -41,6 +41,22 @@ export const PERMISSIONS = {
     READ_SENSITIVE: "employees.read_sensitive",
     APPROVE: "employees.approve",
   },
+  CONTRACTS: {
+    READ: "contracts.read",
+    MANAGE: "contracts.manage",
+    REVIEW: "contracts.review",
+    APPROVE: "contracts.approve",
+  },
+  EXITS: {
+    READ: "exits.read",
+    MANAGE: "exits.manage",
+    APPROVE: "exits.approve",
+  },
+  PAYROLL: {
+    READ: "payroll.read",
+    MANAGE: "payroll.manage",
+    APPROVE: "payroll.approve",
+  },
 } as const
 
 /**

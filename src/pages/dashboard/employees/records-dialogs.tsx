@@ -1,21 +1,16 @@
-import { useMemo, useState } from "react"
+import { useMemo } from "react"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm, useWatch } from "react-hook-form"
 import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
 import { z } from "zod"
 
+import { FileUpload, type UploadHandlerOptions } from "@/components/file-upload"
 import { ComboboxField } from "@/components/form/combobox-field"
 import { FormDialog, TextareaField } from "@/components/form/form-kit"
 import { DATE_PATTERN, NONE, fromNone } from "@/components/form/refs"
 import { TextField } from "@/components/form/text-field"
-import {
-  Field,
-  FieldDescription,
-  FieldError,
-  FieldLabel,
-} from "@/components/ui/field"
-import { Input } from "@/components/ui/input"
+import { Field, FieldLabel } from "@/components/ui/field"
 import { countryOptions } from "@/lib/countries"
 import { showSaveError } from "@/lib/form-errors"
 import { formatFileSize, todayIso } from "@/lib/format"
@@ -104,8 +99,6 @@ export function DocumentDialog({
 }) {
   const { t } = useTranslation()
   const p = useSchemaParts()
-  const [file, setFile] = useState<File | null>(null)
-  const [fileError, setFileError] = useState<string | null>(null)
   const schema = useMemo(
     () =>
       z.object({
@@ -134,47 +127,51 @@ export function DocumentDialog({
   })
   const type = types.find((ty) => ty.uniqueId === typeId)
 
-  function pick(next: File | null) {
-    setFileError(null)
-    if (next && next.size > MAX_FILE_SIZE) {
-      setFileError(t("employees.documents.too_big"))
-      next = null
-    }
-    setFile(next)
-    if (next && !form.getValues("title")) {
-      form.setValue("title", next.name.replace(/\.[^.]+$/, ""))
-    }
-  }
-
+  /** Editing: saves the details. A new document saves by uploading. */
   async function submit(values: Values) {
-    if (!document && !file) {
-      setFileError(t("employees.documents.file_required"))
-      return
-    }
-    const fields = {
-      documentTypeUniqueId: values.documentTypeUniqueId,
-      title: values.title,
-      issuedOn: values.issuedOn || null,
-      expiresOn: values.expiresOn || null,
-      note: values.note || null,
-    }
+    if (!document) return
     try {
       toast.success(
-        document
-          ? await updateEmployeeDocument({
-              uniqueId: document.uniqueId,
-              ...fields,
-            })
-          : await uploadEmployeeDocument(employeeUniqueId, {
-              ...fields,
-              file: file!,
-            })
+        await updateEmployeeDocument({
+          uniqueId: document.uniqueId,
+          documentTypeUniqueId: values.documentTypeUniqueId,
+          title: values.title,
+          issuedOn: values.issuedOn || null,
+          expiresOn: values.expiresOn || null,
+          note: values.note || null,
+        })
       )
       onClose()
       await onSaved()
     } catch (err) {
       showSaveError(form, err, DOCUMENT_FIELDS)
     }
+  }
+
+  /** Checks the details, then sends them with the file, showing progress. */
+  async function upload(file: File, options: UploadHandlerOptions) {
+    if (!form.getValues("title").trim()) {
+      form.setValue("title", file.name.replace(/\.[^.]+$/, ""))
+    }
+    if (!(await form.trigger())) {
+      throw new Error(t("employees.documents.fix_fields"))
+    }
+    const values = form.getValues()
+    const result = await uploadEmployeeDocument(
+      employeeUniqueId,
+      {
+        file,
+        documentTypeUniqueId: values.documentTypeUniqueId,
+        title: values.title.trim(),
+        issuedOn: values.issuedOn || null,
+        expiresOn: values.expiresOn || null,
+        note: values.note.trim() || null,
+      },
+      options
+    )
+    toast.success(result.message)
+    onClose()
+    await onSaved()
   }
 
   const { control } = form
@@ -193,24 +190,8 @@ export function DocumentDialog({
       onClose={onClose}
       onSubmit={form.handleSubmit(submit)}
       isSubmitting={form.formState.isSubmitting}
+      hideSubmit={!document}
     >
-      {!document && (
-        <Field data-invalid={fileError ? true : undefined}>
-          <FieldLabel htmlFor="document-file">
-            {t("employees.documents.file")}
-          </FieldLabel>
-          <Input
-            id="document-file"
-            type="file"
-            accept={ACCEPT}
-            onChange={(e) => pick(e.target.files?.[0] ?? null)}
-          />
-          <FieldDescription>
-            {t("employees.documents.file_text")}
-          </FieldDescription>
-          {fileError && <FieldError>{fileError}</FieldError>}
-        </Field>
-      )}
       <ComboboxField
         control={control}
         name="documentTypeUniqueId"
@@ -248,6 +229,22 @@ export function DocumentDialog({
         name="note"
         label={t("employees.fields.note")}
       />
+      {!document && (
+        <Field>
+          <FieldLabel>{t("employees.documents.file")}</FieldLabel>
+          <FileUpload
+            onUpload={upload}
+            accept={ACCEPT}
+            maxSize={MAX_FILE_SIZE}
+            disabled={!typeId}
+            description={
+              typeId
+                ? t("employees.documents.file_text")
+                : t("employees.documents.type_first")
+            }
+          />
+        </Field>
+      )}
     </FormDialog>
   )
 }

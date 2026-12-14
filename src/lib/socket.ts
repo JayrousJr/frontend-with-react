@@ -16,7 +16,8 @@ export function connectSocket(): Socket | null {
 
   if (socket) return socket
 
-  const origin = new URL(API_URL).origin
+  // API_URL may be relative ("/api") when the dev server proxies it.
+  const origin = new URL(API_URL, window.location.href).origin
   socket = io(`${origin}/ws`, {
     auth: { token },
     transports: ["websocket"],

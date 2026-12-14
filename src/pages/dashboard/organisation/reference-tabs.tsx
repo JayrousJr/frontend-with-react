@@ -51,8 +51,6 @@ import {
 } from "@/services/records"
 import type { OrganisationActions } from "./organisation"
 
-const CODE_PATTERN = /^[\p{L}\p{N}\-_/.]{1,30}$/u
-
 /** One input of a reference-list form. */
 type FieldSpec = {
   name: string
@@ -95,10 +93,8 @@ export function ReferenceDialog({
   const { t } = useTranslation()
   const schema = useMemo(() => {
     const shape: Record<string, z.ZodType> = {
-      code: z
-        .string()
-        .trim()
-        .regex(CODE_PATTERN, t("organisation.errors.code")),
+      // Shown only; the server generates codes.
+      code: z.string(),
       name: z
         .string()
         .trim()
@@ -137,7 +133,6 @@ export function ReferenceDialog({
 
   async function submit(values: FormValues) {
     const cleaned: Record<string, unknown> = {
-      code: String(values.code).trim(),
       name: String(values.name).trim(),
     }
     for (const field of fields) {
@@ -172,7 +167,9 @@ export function ReferenceDialog({
           control={control}
           name="code"
           label={t("organisation.fields.code")}
-          autoComplete="off"
+          readOnly
+          disabled
+          placeholder={t("organisation.code_generated")}
         />
         <TextField
           control={control}
@@ -217,7 +214,7 @@ export function ReferenceDialog({
   )
 }
 
-function ActiveBadge({ active }: { active: boolean }) {
+export function ActiveBadge({ active }: { active: boolean }) {
   const { t } = useTranslation()
   return (
     <Badge variant={active ? "default" : "outline"}>
@@ -226,7 +223,7 @@ function ActiveBadge({ active }: { active: boolean }) {
   )
 }
 
-function RowActions({
+export function RowActions({
   canManage,
   onHistory,
   onEdit,
@@ -278,7 +275,7 @@ function RowActions({
 }
 
 /** A paginated reference list with search and an active filter. */
-function PagedListCard<T>({
+export function PagedListCard<T>({
   title,
   description,
   addLabel,
@@ -287,6 +284,7 @@ function PagedListCard<T>({
   columns,
   actions,
   onAdd,
+  onRowClick,
 }: {
   title: string
   description: string
@@ -296,6 +294,7 @@ function PagedListCard<T>({
   columns: ColumnDef<T>[]
   actions: OrganisationActions
   onAdd: () => void
+  onRowClick?: (row: T) => void
 }) {
   const { t } = useTranslation()
   const navigation = useNavigation()
@@ -346,6 +345,7 @@ function PagedListCard<T>({
           onClearFilters={() =>
             actions.setParams({ q: "", active: "", page: "" })
           }
+          onRowClick={onRowClick}
         />
       </CardContent>
     </Card>

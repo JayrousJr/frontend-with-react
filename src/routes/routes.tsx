@@ -13,14 +13,46 @@ import { fetchUser, fetchUsers } from "@/services/users"
 import { PERMISSIONS } from "@/lib/permissions"
 import { fetchSettings } from "@/services/settings"
 import { withSession } from "@/services/session"
-import { organisationLoader } from "@/pages/dashboard/organisation/loader"
 import {
+  organisationLoader,
+  salaryScaleLoader,
+} from "@/pages/dashboard/organisation/loader"
+import type { SalaryScaleDetail } from "@/services/salary-scales"
+import {
+  approvalsLoader,
+  dueLoader,
   employeeFormLoader,
   employeeLoader,
   employeesLoader,
+  importLoader,
   type EmployeeData,
   type EmployeeFormData,
 } from "@/pages/dashboard/employees/loader"
+import {
+  contractFormLoader,
+  contractLoader,
+  contractsLoader,
+  type ContractFormData,
+} from "@/pages/dashboard/contracts/loader"
+import type { ContractDetail } from "@/services/contracts"
+import {
+  certificateLoader,
+  exitFormLoader,
+  exitLoader,
+  exitsLoader,
+  type ExitFormData,
+} from "@/pages/dashboard/exits/loader"
+import type { ExitData } from "@/pages/dashboard/exits/loader"
+import {
+  payComponentLoader,
+  payComponentsLoader,
+  payRegisterLoader,
+  payRunLoader,
+  payRunsLoader,
+  payslipLoader,
+} from "@/pages/dashboard/payroll/loader"
+import type { PayComponentDetail } from "@/services/payroll"
+import type { PayRunDetail, PayslipDetail } from "@/services/payruns"
 import i18n from "@/config/i18n"
 
 async function lazyPage(importFn: () => Promise<{ default: ComponentType }>) {
@@ -168,6 +200,19 @@ export const routes = createBrowserRouter([
                     () => import("@/pages/dashboard/organisation/organisation")
                   ),
               },
+              {
+                path: ROUTES.SALARY_SCALE_DETAILS,
+                handle: {
+                  title: (data: unknown) =>
+                    (data as SalaryScaleDetail | undefined)?.name,
+                },
+                loader: withSession(salaryScaleLoader),
+                lazy: () =>
+                  lazyPage(
+                    () =>
+                      import("@/pages/dashboard/organisation/salary-scale-details")
+                  ),
+              },
             ],
           },
 
@@ -189,6 +234,25 @@ export const routes = createBrowserRouter([
                   ),
               },
               {
+                path: ROUTES.EMPLOYEE_APPROVALS,
+                handle: { title: () => i18n.t("employees.approvals.title") },
+                loader: withSession(approvalsLoader),
+                lazy: () =>
+                  lazyPage(
+                    () =>
+                      import("@/pages/dashboard/employees/employee-approvals")
+                  ),
+              },
+              {
+                path: ROUTES.EMPLOYEE_DUE,
+                handle: { title: () => i18n.t("employees.due.title") },
+                loader: withSession(dueLoader),
+                lazy: () =>
+                  lazyPage(
+                    () => import("@/pages/dashboard/employees/employee-due")
+                  ),
+              },
+              {
                 path: ROUTES.EMPLOYEE_DETAILS,
                 handle: {
                   title: (data: unknown) =>
@@ -207,6 +271,16 @@ export const routes = createBrowserRouter([
                   />
                 ),
                 children: [
+                  {
+                    path: ROUTES.EMPLOYEE_IMPORT,
+                    handle: { title: () => i18n.t("employees.import.title") },
+                    loader: withSession(importLoader),
+                    lazy: () =>
+                      lazyPage(
+                        () =>
+                          import("@/pages/dashboard/employees/employee-import")
+                      ),
+                  },
                   {
                     path: ROUTES.EMPLOYEE_NEW,
                     handle: { title: () => i18n.t("employees.add") },
@@ -232,6 +306,215 @@ export const routes = createBrowserRouter([
                       ),
                   },
                 ],
+              },
+            ],
+          },
+
+          /** Contracts (backend requires contracts.read; drafting needs contracts.manage) */
+          {
+            element: (
+              <PermissionRoute
+                requiredPermissions={[PERMISSIONS.CONTRACTS.READ]}
+              />
+            ),
+            children: [
+              {
+                path: ROUTES.CONTRACTS,
+                handle: { title: () => i18n.t("contracts.title") },
+                loader: withSession(contractsLoader),
+                lazy: () =>
+                  lazyPage(
+                    () => import("@/pages/dashboard/contracts/contracts")
+                  ),
+              },
+              {
+                element: (
+                  <PermissionRoute
+                    requiredPermissions={[
+                      PERMISSIONS.CONTRACTS.MANAGE,
+                      PERMISSIONS.EMPLOYEES.READ,
+                    ]}
+                  />
+                ),
+                children: [
+                  {
+                    path: ROUTES.CONTRACT_NEW,
+                    handle: { title: () => i18n.t("contracts.form.new_title") },
+                    loader: withSession(contractFormLoader),
+                    lazy: () =>
+                      lazyPage(
+                        () =>
+                          import("@/pages/dashboard/contracts/contract-form")
+                      ),
+                  },
+                  {
+                    path: ROUTES.CONTRACT_EDIT,
+                    handle: {
+                      title: (data: unknown) =>
+                        (data as ContractFormData | undefined)?.contract
+                          ?.contractNumber,
+                    },
+                    loader: withSession(contractFormLoader),
+                    lazy: () =>
+                      lazyPage(
+                        () =>
+                          import("@/pages/dashboard/contracts/contract-form")
+                      ),
+                  },
+                ],
+              },
+              {
+                path: ROUTES.CONTRACT_DETAILS,
+                handle: {
+                  title: (data: unknown) =>
+                    (data as ContractDetail | undefined)?.contractNumber,
+                },
+                loader: withSession(contractLoader),
+                lazy: () =>
+                  lazyPage(
+                    () => import("@/pages/dashboard/contracts/contract-details")
+                  ),
+              },
+            ],
+          },
+
+          /** Payroll (backend requires payroll.read; changes need payroll.manage) */
+          {
+            element: (
+              <PermissionRoute
+                requiredPermissions={[PERMISSIONS.PAYROLL.READ]}
+              />
+            ),
+            children: [
+              {
+                path: ROUTES.PAY_REGISTER,
+                handle: { title: () => i18n.t("payroll.register.title") },
+                loader: withSession(payRegisterLoader),
+                lazy: () =>
+                  lazyPage(
+                    () => import("@/pages/dashboard/payroll/pay-register")
+                  ),
+              },
+              {
+                path: ROUTES.PAY_COMPONENTS,
+                handle: { title: () => i18n.t("payroll.components.title") },
+                loader: withSession(payComponentsLoader),
+                lazy: () =>
+                  lazyPage(
+                    () => import("@/pages/dashboard/payroll/pay-components")
+                  ),
+              },
+              {
+                path: ROUTES.PAY_COMPONENT_DETAILS,
+                handle: {
+                  title: (data: unknown) =>
+                    (data as PayComponentDetail | undefined)?.name,
+                },
+                loader: withSession(payComponentLoader),
+                lazy: () =>
+                  lazyPage(
+                    () =>
+                      import("@/pages/dashboard/payroll/pay-component-details")
+                  ),
+              },
+              {
+                path: ROUTES.PAY_RUNS,
+                handle: { title: () => i18n.t("payroll.runs.title") },
+                loader: withSession(payRunsLoader),
+                lazy: () =>
+                  lazyPage(() => import("@/pages/dashboard/payroll/pay-runs")),
+              },
+              {
+                path: ROUTES.PAY_RUN_DETAILS,
+                handle: {
+                  title: (data: unknown) =>
+                    (data as PayRunDetail | undefined)?.runNumber,
+                },
+                loader: withSession(payRunLoader),
+                lazy: () =>
+                  lazyPage(
+                    () => import("@/pages/dashboard/payroll/pay-run-details")
+                  ),
+              },
+              {
+                path: ROUTES.PAYSLIP,
+                handle: {
+                  title: (data: unknown) =>
+                    (data as PayslipDetail | undefined)?.employeeName,
+                },
+                loader: withSession(payslipLoader),
+                lazy: () =>
+                  lazyPage(() => import("@/pages/dashboard/payroll/payslip")),
+              },
+            ],
+          },
+
+          /** Exits (backend requires exits.read; starting one needs exits.manage) */
+          {
+            element: (
+              <PermissionRoute requiredPermissions={[PERMISSIONS.EXITS.READ]} />
+            ),
+            children: [
+              {
+                path: ROUTES.EXITS,
+                handle: { title: () => i18n.t("exits.title") },
+                loader: withSession(exitsLoader),
+                lazy: () =>
+                  lazyPage(() => import("@/pages/dashboard/exits/exits")),
+              },
+              {
+                element: (
+                  <PermissionRoute
+                    requiredPermissions={[
+                      PERMISSIONS.EXITS.MANAGE,
+                      PERMISSIONS.EMPLOYEES.READ,
+                    ]}
+                  />
+                ),
+                children: [
+                  {
+                    path: ROUTES.EXIT_NEW,
+                    handle: { title: () => i18n.t("exits.form.new_title") },
+                    loader: withSession(exitFormLoader),
+                    lazy: () =>
+                      lazyPage(
+                        () => import("@/pages/dashboard/exits/exit-form")
+                      ),
+                  },
+                  {
+                    path: ROUTES.EXIT_EDIT,
+                    handle: {
+                      title: (data: unknown) =>
+                        (data as ExitFormData | undefined)?.employee.fullName,
+                    },
+                    loader: withSession(exitFormLoader),
+                    lazy: () =>
+                      lazyPage(
+                        () => import("@/pages/dashboard/exits/exit-form")
+                      ),
+                  },
+                ],
+              },
+              {
+                path: ROUTES.EXIT_DETAILS,
+                handle: {
+                  title: (data: unknown) =>
+                    (data as ExitData | undefined)?.exit.employee.fullName,
+                },
+                loader: withSession(exitLoader),
+                lazy: () =>
+                  lazyPage(
+                    () => import("@/pages/dashboard/exits/exit-details")
+                  ),
+              },
+              {
+                path: ROUTES.EXIT_CERTIFICATE,
+                handle: { title: () => i18n.t("exits.certificate.heading") },
+                loader: withSession(certificateLoader),
+                lazy: () =>
+                  lazyPage(
+                    () => import("@/pages/dashboard/exits/exit-certificate")
+                  ),
               },
             ],
           },

@@ -226,12 +226,37 @@
         "structure": "Muundo",
         "positions": "Nafasi",
         "cost_centres": "Vituo vya gharama",
-        "levels": "Ngazi"
+        "levels": "Ngazi",
+        "work_locations": "Vituo vya kazi",
+        "cadres": "Kada",
+        "calendar": "Kalenda",
+        "salary_scales": "Skeli za mishahara"
       },
       "employees": {
         "title": "Watumishi",
         "list": "Watumishi wote",
-        "add": "Ongeza mtumishi"
+        "add": "Ongeza mtumishi",
+        "import": "Ingiza kwa wingi",
+        "due": "Tarehe zinazokaribia",
+        "approvals": "Idhini"
+      },
+      "contracts": {
+        "title": "Mikataba",
+        "list": "Mikataba yote",
+        "awaiting": "Inayonisubiri",
+        "expiring": "Inaisha karibuni"
+      },
+      "exits": {
+        "title": "Kuondoka kazini",
+        "open": "Zinazoendelea",
+        "awaiting": "Zinazonisubiri",
+        "all": "Zote"
+      },
+      "payroll": {
+        "title": "Mishahara",
+        "register": "Rejista ya mishahara",
+        "components": "Vipengele vya malipo",
+        "runs": "Mizunguko ya mishahara"
       }
     }
   },
@@ -245,7 +270,71 @@
     "campaign_sent_title": "Kampeni imetumwa",
     "campaign_sent_message": "\"{{subject}}\" imetumwa kwa waliojisajili.",
     "campaign_failed_title": "Kampeni imeshindikana",
-    "campaign_failed_message": "\"{{subject}}\" haikutumwa. Kagua kampeni na ujaribu tena."
+    "campaign_failed_message": "\"{{subject}}\" haikutumwa. Kagua kampeni na ujaribu tena.",
+    "change_requested": {
+      "title": "Mabadiliko yanasubiri idhini",
+      "message": "{{employee}} ({{number}}) ana mabadiliko ya taarifa yanayosubiri idhini."
+    },
+    "change_approved": {
+      "title": "Mabadiliko yameidhinishwa",
+      "message": "Mabadiliko yako kwa {{employee}} ({{number}}) yameidhinishwa."
+    },
+    "change_rejected": {
+      "title": "Mabadiliko yamekataliwa",
+      "message": "Mabadiliko yako kwa {{employee}} ({{number}}) yamekataliwa."
+    },
+    "licence_expiring": {
+      "title": "Leseni inakaribia kuisha",
+      "message": "{{licence}} ya {{employee}} inaisha tarehe {{date}}."
+    },
+    "licence_expired": {
+      "title": "Leseni imeisha",
+      "message": "{{licence}} ya {{employee}} iliisha tarehe {{date}}."
+    },
+    "contract_submitted": {
+      "title": "Mkataba unakusubiri",
+      "message": "{{number}} ya {{employee}} inahitaji ukaguzi au idhini yako."
+    },
+    "contract_approved": {
+      "title": "Mkataba umeidhinishwa",
+      "message": "{{number}} ya {{employee}} imeidhinishwa na inaweza kutolewa."
+    },
+    "contract_returned": {
+      "title": "Mkataba umerudishwa",
+      "message": "{{number}} ya {{employee}} imerudishwa kwa marekebisho: {{note}}"
+    },
+    "contract_expiring": {
+      "title": "Mkataba unaisha karibuni",
+      "message": "Mkataba {{number}} wa {{employee}} unaisha tarehe {{date}}, baada ya siku {{days}}."
+    },
+    "contract_expired": {
+      "title": "Mkataba umeisha",
+      "message": "Mkataba {{number}} wa {{employee}} uliisha tarehe {{date}} na hauna mrithi."
+    },
+    "exit_submitted": {
+      "title": "Kuondoka kunakusubiri",
+      "message": "Kuondoka kwa {{employee}} ({{number}}), siku ya mwisho {{date}}, kunahitaji idhini yako."
+    },
+    "exit_approved": {
+      "title": "Kuondoka kumeidhinishwa",
+      "message": "Kuondoka kwa {{employee}} kumeidhinishwa. Ukamilishaji unaweza kuanza."
+    },
+    "exit_returned": {
+      "title": "Kuondoka kumerudishwa",
+      "message": "Kuondoka kwa {{employee}} kumerudishwa kwa marekebisho: {{note}}"
+    },
+    "pay_run_submitted": {
+      "title": "Mzunguko wa mishahara unakusubiri",
+      "message": "Mzunguko wa mishahara wa {{period}} ({{run}}) unahitaji idhini yako."
+    },
+    "pay_run_approved": {
+      "title": "Mzunguko wa mishahara umeidhinishwa",
+      "message": "Mzunguko wa mishahara wa {{period}} ({{run}}) umeidhinishwa na unaweza kuwekwa kwenye vitabu."
+    },
+    "pay_run_returned": {
+      "title": "Mzunguko wa mishahara umerudishwa",
+      "message": "Mzunguko wa mishahara wa {{period}} ({{run}}) umerudishwa: {{note}}"
+    }
   },
   "validation": {
     "required": "Inahitajika",
@@ -340,7 +429,14 @@
       "whole_number": "Weka namba kamili",
       "too_long": "Tumia herufi zisizozidi {{max}}",
       "currency": "Tumia msimbo wa sarafu wa herufi tatu, kwa mfano TZS",
-      "tin": "Weka TIN ya tarakimu tisa, kwa mfano 123-456-789"
+      "tin": "Weka TIN ya tarakimu tisa, kwa mfano 123-456-789",
+      "prefix": "Tumia herufi, tarakimu, - au / tu.",
+      "working_days": "Chagua angalau siku moja ya kazi.",
+      "contract_types": "Ruhusu angalau aina moja ya mkataba.",
+      "reminder_days": "Orodhesha hadi namba sita kati ya 1 na 365, zikitenganishwa kwa koma.",
+      "clearance_count": "Vipengele visizidi {{max}}.",
+      "clearance_length": "Kila kipengele kisizidi herufi {{max}}.",
+      "pay_basis": "Ruhusu mshahara wa daraja, usio na daraja, au vyote viwili."
     },
     "organisation": {
       "title": "Taasisi",
@@ -367,7 +463,122 @@
       "jurisdictions": {
         "MAINLAND": "Tanzania Bara",
         "ZANZIBAR": "Zanzibar"
+      },
+      "logo": "Nembo",
+      "logo_description": "Huchapishwa juu ya vyeti na nyaraka nyingine. Inahifadhiwa mara upakiaji unapokamilika.",
+      "logo_hint": "PNG, JPEG au WebP, hadi {{size}}. Nembo pana kwenye mandharinyuma nyeupe au angavu huchapishwa vizuri zaidi.",
+      "no_logo": "Hakuna nembo",
+      "remove_logo": "Ondoa nembo",
+      "logo_saved": "Nembo imehifadhiwa",
+      "logo_removed": "Nembo imeondolewa"
+    },
+    "employees": {
+      "title": "Watumishi",
+      "description": "Namba za watumishi, mipaka ya umri na ukaguzi wa mabadiliko.",
+      "number_prefix": "Kiambishi cha namba",
+      "number_digits": "Tarakimu za namba",
+      "minimum_age": "Umri wa chini wa kuajiriwa",
+      "retirement_age": "Umri wa kustaafu",
+      "licence_warning_days": "Tahadhari ya leseni (siku)",
+      "enforce_headcount": "Zingatia idadi iliyoidhinishwa",
+      "enforce_headcount_description": "Kataa kuajiri au kuhamishia kwenye nafasi iliyojaa.",
+      "require_change_approval": "Idhinisha mabadiliko ya taarifa",
+      "require_change_approval_description": "Mabadiliko ya majina, tarehe ya kuzaliwa, namba za utambulisho na taarifa za benki husubiri mtu wa pili mwenye ruhusa ya kuidhinisha."
+    },
+    "calendar": {
+      "title": "Kalenda ya kazi",
+      "description": "Hutumika kuhesabu siku za kazi kwa likizo na mahudhurio.",
+      "working_days": "Siku za kazi",
+      "weekly_hours": "Saa kwa wiki",
+      "days": {
+        "MONDAY": "Jtt",
+        "TUESDAY": "Jnn",
+        "WEDNESDAY": "Jtn",
+        "THURSDAY": "Alh",
+        "FRIDAY": "Ijm",
+        "SATURDAY": "Jms",
+        "SUNDAY": "Jpl"
       }
+    },
+    "contracts": {
+      "title": "Mikataba",
+      "description": "Namba, hatua za idhini na mipaka ya kisheria ya mikataba ya ajira.",
+      "number_prefix": "Kiambishi cha namba ya mkataba",
+      "number_digits": "Tarakimu za namba",
+      "allowed_types": "Aina za mikataba zinazotumika",
+      "reminder_days": "Kumbusha HR siku hizi kabla ya kuisha",
+      "default_notice_days": "Muda wa notisi wa kawaida (siku)",
+      "max_probation_months": "Majaribio marefu zaidi (miezi)",
+      "max_fixed_term_months": "Muda maalum mrefu zaidi (miezi, 0 bila kikomo)",
+      "default_framework": "Sheria inayotumika",
+      "default_framework_placeholder": "Acha wazi kutumia sheria ya kazi ya eneo la taasisi",
+      "require_review": "Ukaguzi kabla ya idhini",
+      "require_review_description": "Mkaguzi, kama msimamizi au mwanasheria, anakagua kila mkataba kabla haujaenda kwa mwidhinishaji.",
+      "separate_duties": "Tenganisha majukumu",
+      "separate_duties_description": "Aliyeandaa mkataba hawezi kuukagua wala kuuidhinisha."
+    },
+    "codes": {
+      "title": "Misimbo",
+      "description": "Mfumo unaipa kila rekodi mpya msimbo wa kiambishi na namba, kama POS0007. Kubadilisha kiambishi kunaathiri rekodi mpya tu.",
+      "orgUnitPrefix": "Vitengo",
+      "positionPrefix": "Vyeo",
+      "costCentrePrefix": "Vituo vya gharama",
+      "workLocationPrefix": "Maeneo ya kazi",
+      "cadrePrefix": "Kada",
+      "documentTypePrefix": "Aina za nyaraka",
+      "digits": "Tarakimu baada ya kiambishi",
+      "salaryScalePrefix": "Skeli za mishahara",
+      "payComponentPrefix": "Vipengele vya malipo"
+    },
+    "exits": {
+      "title": "Kuondoka kazini",
+      "description": "Jinsi kuondoka kwa mfanyakazi kunavyoidhinishwa na kukamilishwa.",
+      "require_approval": "Kuondoka kunahitaji idhini",
+      "require_approval_description": "Ikizimwa, kuondoka kukiwasilishwa kunakwenda moja kwa moja kwenye ukamilishaji.",
+      "separate_duties": "Mtu mwingine aidhinishe",
+      "separate_duties_description": "Aliyeanzisha kuondoka hawezi kukuidhinisha wala kukurudisha.",
+      "clearance_items": "Orodha ya ukamilishaji",
+      "clearance_items_description": "Kipengele kimoja kila mstari. Kila kuondoka kinachoidhinishwa kinaanza na orodha hii; vipengele vinaweza kuongezwa au kusamehewa.",
+      "final_pay": "Malipo ya mwisho",
+      "final_pay_description": "Kanuni zinazotumika malipo ya mwisho yanapoandaliwa. Kama malipo ya notisi na kiinua mgongo yanastahili inategemea sababu, muda wa utumishi na sheria, kwa hiyo orodha za sababu zinaanza tupu. Mwanasheria wako azithibitishe kabla ya kuzijaza. Chochote ambacho kanuni hazijumuishi kinaweza kuongezwa kwa mkono.",
+      "daily_rate_divisor": "Siku za mwezi kwa malipo ya siku",
+      "severance_days_per_year": "Siku za kiinua mgongo kwa mwaka",
+      "severance_max_years": "Miaka inayohesabiwa zaidi",
+      "severance_min_months": "Miezi ya utumishi inayohitajika",
+      "daily_rate_help": "Malipo ya siku kwa likizo na kiinua mgongo ni mshahara wa msingi wa mwezi ukigawanywa kwa namba ya kwanza. Notisi huhesabiwa kwa siku za kalenda na kuthaminiwa kwa msingi × 12 ÷ 365. ELRA kifungu 42 kinaweka kiinua mgongo kuwa siku 7 za mshahara wa msingi kwa kila mwaka uliokamilika, hadi miaka 10, baada ya miezi 12 ya utumishi.",
+      "severance_reasons": "Sababu zinazostahili kiinua mgongo",
+      "severance_reasons_description": "ELRA kifungu 42 kinahusu kusitishwa na mwajiri; hakijumuishi, miongoni mwa mengine, kufukuzwa kwa haki kwa utovu wa nidhamu na kustaafu.",
+      "notice_pay_reasons": "Sababu ambazo mwajiri hulipa notisi isiyotolewa",
+      "notice_pay_reasons_description": "Upungufu dhidi ya notisi ya mkataba hulipwa kama malipo badala ya notisi.",
+      "notice_recovery_reasons": "Sababu ambazo notisi isiyotolewa hukatwa",
+      "notice_recovery_reasons_description": "Upungufu hukatwa kwenye malipo ya mwisho, pale mkataba unaporuhusu.",
+      "recover_loans": "Kata salio la mikopo",
+      "recover_loans_description": "Kilichobaki cha kila mkopo au malipo ya awali hukatwa kwenye malipo ya mwisho badala ya rejesho la mwezi.",
+      "leave_pay_component": "Kipengele cha malipo ya likizo",
+      "notice_pay_component": "Kipengele cha malipo ya notisi",
+      "severance_component": "Kipengele cha kiinua mgongo",
+      "no_component": "Hakuna (mapato yanayotozwa kodi)",
+      "components_help": "Vipengele vya mapato vinavyoonyesha jinsi kila malipo yanavyotozwa kodi na kuingizwa kwenye hesabu. Ukiacha kimoja tupu, malipo yanahesabiwa kama mapato yanayotozwa kodi."
+    },
+    "pay": {
+      "title": "Mshahara",
+      "description": "Jinsi mshahara wa msingi unavyowekwa kwenye mikataba, jinsi miezi isiyokamilika inavyolipwa, nani huidhinisha mizunguko ya mishahara na akaunti ambazo mzunguko uliowekwa huandikwa. Skeli za mishahara ziko chini ya Muundo; vipengele vya malipo viko chini ya Mishahara.",
+      "use_grades": "Mshahara kutoka madaraja",
+      "use_grades_description": "Mikataba inaweza kupata mshahara wa msingi kutoka daraja la skeli ya mishahara.",
+      "allow_ungraded": "Mshahara usio na daraja",
+      "allow_ungraded_description": "Mikataba inaweza kuwa na kiasi bila daraja. Zima hii ili kila mkataba uwe na daraja.",
+      "prorate": "Gawanya mshahara wa sehemu ya mwezi",
+      "prorate_description": "Anayejiunga au kuondoka katikati ya mwezi hulipwa kwa siku za kalenda alizoajiriwa.",
+      "separate_duties": "Tenganisha kuandaa na kuidhinisha",
+      "separate_duties_description": "Aliyeandaa kiwango cha kisheria hawezi kukichapisha, na aliyekokotoa au kuwasilisha mzunguko wa mishahara hawezi kuuidhinisha.",
+      "approval_levels": "Idhini kwa kila mzunguko",
+      "net_change_percent": "Onyesha mabadiliko ya mshahara halisi zaidi ya (%)",
+      "runs_help": "Kila idhini hutoka kwa mtu tofauti mwenye haki ya kuidhinisha mishahara. Hati ya mshahara huonyeshwa mshahara halisi unapobadilika zaidi ya asilimia iliyotolewa ukilinganisha na mwezi wa mwisho uliowekwa; 0 huzima ukaguzi huu.",
+      "salary_expense_account": "Akaunti ya gharama za mishahara",
+      "contributions_expense_account": "Akaunti ya gharama za michango ya mwajiri",
+      "net_pay_account": "Akaunti ya mishahara halisi",
+      "deductions_account": "Akaunti ya makato yanayodaiwa",
+      "accounts_help": "Kuweka kwenye vitabu huweka debiti mapato na michango ya mwajiri kwenye akaunti za gharama, na krediti mishahara halisi na makato kwenye akaunti nyingine. Kipengele kinaweza kutaja akaunti zake badala yake."
     }
   },
   "organisation": {
@@ -377,7 +588,12 @@
       "structure": "Muundo",
       "positions": "Nafasi",
       "cost_centres": "Vituo vya gharama",
-      "levels": "Ngazi"
+      "levels": "Ngazi",
+      "work_locations": "Vituo vya kazi",
+      "cadres": "Kada",
+      "calendar": "Kalenda",
+      "document_types": "Aina za hati",
+      "salary_scales": "Skeli za mishahara"
     },
     "open": "Wazi",
     "closed": "Imefungwa",
@@ -420,7 +636,16 @@
       "legal_entity": "Taasisi ya kisheria",
       "active": "Inatumika",
       "filled": "Zilizojazwa",
-      "vacant": "Wazi"
+      "vacant": "Wazi",
+      "region": "Mkoa",
+      "address": "Anwani",
+      "cadre": "Kada",
+      "promotion_after_years": "Miaka kabla ya kupandishwa",
+      "scheme_of_service": "Muundo wa utumishi",
+      "entry_requirements": "Sifa za kuingilia",
+      "confidential": "Siri",
+      "has_expiry": "Ina tarehe ya kuisha",
+      "salary_grade": "Daraja la mshahara"
     },
     "unit": {
       "add": "Ongeza kitengo",
@@ -502,7 +727,61 @@
         "unitCount": "Vitengo",
         "usageCount": "Kinatumiwa na"
       }
-    }
+    },
+    "work_location": {
+      "text": "Vituo vya kazi na ofisi ambako watumishi hufanya kazi. Ajira inaweza kutaja kimoja.",
+      "add": "Ongeza kituo cha kazi",
+      "edit": "Hariri kituo cha kazi",
+      "search": "Tafuta vituo vya kazi",
+      "used_by": "Ajira",
+      "active_text": "Vituo visivyotumika vinabaki kwenye kumbukumbu za zamani lakini havichaguliwi kwa mpya.",
+      "delete_title": "Futa {{name}}?",
+      "delete_text": "Ni kwa vituo vilivyoongezwa kimakosa tu. Kinachotumika hakiwezi kufutwa; kiweke kisichotumika badala yake."
+    },
+    "cadre": {
+      "text": "Miundo ya utumishi kwa nafasi za umma. Nafasi inaweza kuwa ya kada moja, na kipindi cha kupandishwa huunda orodha ya wanaostahili kupandishwa.",
+      "add": "Ongeza kada",
+      "edit": "Hariri kada",
+      "search": "Tafuta kada",
+      "used_by": "Nafasi",
+      "active_text": "Kada zisizotumika zinabaki kwenye nafasi zilizonazo lakini hazichaguliwi tena.",
+      "delete_title": "Futa {{name}}?",
+      "delete_text": "Ni kwa kada zilizoongezwa kimakosa tu. Inayotumiwa na nafasi haiwezi kufutwa."
+    },
+    "document_type": {
+      "text": "Aina za hati ambazo HR huhifadhi. Aina za siri huonyeshwa tu kwa wanaoruhusiwa kuona namba za utambulisho.",
+      "add": "Ongeza aina ya hati",
+      "edit": "Hariri aina ya hati",
+      "used_by": "Hati",
+      "rules": "Masharti",
+      "confidential_text": "Huorodheshwa na kufunguliwa tu na wenye ruhusa ya taarifa nyeti za watumishi.",
+      "expiry_text": "Huomba tarehe ya kuisha hati ya aina hii inapopakiwa.",
+      "active_text": "Aina zisizotumika zinabaki kwenye hati zilizopo lakini hazichaguliwi kwa upakiaji mpya.",
+      "delete_title": "Futa {{name}}?",
+      "delete_text": "Ni kwa aina zilizoongezwa kimakosa tu. Yenye hati haiwezi kufutwa."
+    },
+    "calendar": {
+      "title": "Sikukuu za {{year}}",
+      "text": "Sikukuu hurukwa siku za kazi zinapohesabiwa. Eid na Maulid hufuata mwezi, hivyo ziongeze kwa mkono tarehe zikitangazwa.",
+      "add": "Ongeza sikukuu",
+      "edit": "Hariri sikukuu",
+      "add_standard": "Ongeza sikukuu za kawaida",
+      "previous": "Mwaka uliopita",
+      "next": "Mwaka ujao",
+      "date": "Tarehe",
+      "day": "Siku",
+      "empty": "Hakuna sikukuu za mwaka huu bado. Anza kwa kuongeza za kawaida.",
+      "delete_title": "Futa {{name}}?",
+      "delete_text": "Siku hiyo itahesabiwa kuwa siku ya kazi tena.",
+      "counter": "Hesabu siku za kazi",
+      "counter_text": "Hutumia siku za kazi kwenye mipangilio ya mfumo na sikukuu zilizo hapo juu, kama likizo itakavyofanya.",
+      "from": "Kuanzia",
+      "to": "Hadi",
+      "count": "Hesabu",
+      "result_one": "Siku {{count}} ya kazi, sikukuu {{holidays}} zimerukwa.",
+      "result_other": "Siku {{count}} za kazi, sikukuu {{holidays}} zimerukwa."
+    },
+    "code_generated": "Inatolewa ikihifadhiwa"
   },
   "employees": {
     "title": "Watumishi",
@@ -531,13 +810,20 @@
       "overview": "Muhtasari",
       "employment": "Ajira",
       "contacts": "Mawasiliano",
-      "history": "Historia"
+      "history": "Historia",
+      "documents": "Hati",
+      "qualifications": "Sifa",
+      "contracts": "Mikataba",
+      "exits": "Kuondoka",
+      "pay": "Malipo",
+      "salary": "Mshahara"
     },
     "sections": {
       "personal": "Taarifa binafsi",
       "identification": "Utambulisho",
       "contact": "Mawasiliano",
-      "employment": "Ajira"
+      "employment": "Ajira",
+      "bank": "Akaunti ya benki"
     },
     "fields": {
       "employeeNumber": "Namba ya mtumishi",
@@ -584,7 +870,34 @@
       "retirementDate": "Tarehe ya kustaafu",
       "kind": "Aina",
       "actingPosition": "Nafasi ya kukaimu",
-      "contact": "Mtu wa mawasiliano"
+      "contact": "Mtu wa mawasiliano",
+      "workLocation": "Kituo cha kazi",
+      "costCentre": "Kituo cha gharama",
+      "confirmationDate": "Alithibitishwa tarehe",
+      "appointmentAuthority": "Mamlaka ya uteuzi",
+      "bankName": "Benki",
+      "bankBranch": "Tawi",
+      "bankAccountName": "Jina la akaunti",
+      "bankAccountNumber": "Namba ya akaunti",
+      "heslbBeneficiary": "Mnufaika wa mkopo wa HESLB",
+      "workStatus": "Hali ya kazi",
+      "startDate": "Tarehe ya kuanza",
+      "documentType": "Aina ya hati",
+      "title": "Kichwa",
+      "issuedOn": "Ilitolewa tarehe",
+      "expiresOn": "Inaisha tarehe",
+      "level": "Kiwango",
+      "qualificationTitle": "Sifa",
+      "fieldOfStudy": "Fani",
+      "institution": "Taasisi",
+      "country": "Nchi",
+      "awardYear": "Mwaka wa kutunukiwa",
+      "grade": "Daraja",
+      "certificate": "Cheti kilichohifadhiwa",
+      "licenceName": "Leseni",
+      "issuingBody": "Mamlaka iliyotoa",
+      "licenceNumber": "Namba ya leseni",
+      "licenceCopy": "Nakala iliyohifadhiwa"
     },
     "values": {
       "PERMANENT": "Ya kudumu",
@@ -624,18 +937,48 @@
       "SIBLING": "Kaka au dada",
       "GUARDIAN": "Mlezi",
       "RELATIVE": "Ndugu mwingine",
-      "FRIEND": "Rafiki"
+      "FRIEND": "Rafiki",
+      "AT_WORK": "Yupo kazini",
+      "ON_LEAVE": "Likizo",
+      "SICK_LEAVE": "Likizo ya ugonjwa",
+      "STUDY_LEAVE": "Likizo ya masomo",
+      "SUSPENDED": "Amesimamishwa",
+      "SECONDED": "Ameazimwa",
+      "PRIMARY": "Msingi (PSLE)",
+      "CSEE": "Kidato cha nne (CSEE)",
+      "ACSEE": "Kidato cha sita (ACSEE)",
+      "CERTIFICATE": "Astashahada",
+      "DIPLOMA": "Stashahada",
+      "ADVANCED_DIPLOMA": "Stashahada ya juu",
+      "BACHELOR": "Shahada ya kwanza",
+      "POSTGRADUATE_DIPLOMA": "Stashahada ya uzamili",
+      "MASTERS": "Shahada ya uzamili",
+      "DOCTORATE": "Shahada ya uzamivu",
+      "PROFESSIONAL": "Kitaaluma",
+      "EARLY_RETIREMENT": "Kustaafu mapema",
+      "MEDICAL_RETIREMENT": "Kustaafu kwa ugonjwa",
+      "PROBATION_NOT_CONFIRMED": "Hakuthibitishwa baada ya majaribio",
+      "MUTUAL_AGREEMENT": "Makubaliano ya pande zote",
+      "ABSCONDED": "Kutoroka kazini",
+      "TRANSFER_OUT": "Uhamisho kwa mwajiri mwingine",
+      "PUBLIC_INTEREST": "Kuondolewa kwa manufaa ya umma"
     },
     "form": {
       "subtitle": "Taarifa za mtu na nafasi anayoajiriwa.",
       "number_auto": "Itatolewa ukihifadhi",
       "masked": "Namba za utambulisho zimefichwa kwa sehemu. Unahitaji ruhusa kuziona au kuzibadilisha zote.",
-      "employment_text": "Nafasi lazima iwe wazi siku ya kuajiriwa na, isipokuwa mipangilio inaruhusu, iwe na nafasi tupu."
+      "employment_text": "Nafasi lazima iwe wazi siku ya kuajiriwa na, isipokuwa mipangilio inaruhusu, iwe na nafasi tupu.",
+      "bank_text": "Mshahara unapolipwa. Inahitajika kabla ya mshahara wa kwanza.",
+      "heslb_text": "Washa kama HESLB imemtaka mwajiri kukata marejesho ya mkopo.",
+      "from_position": "Kutoka kwenye nafasi",
+      "authority_placeholder": "mf. Katibu Mkuu, barua Kumb. AB/123/01"
     },
     "errors": {
       "nida": "Weka namba ya NIDA ya tarakimu 20, kwa mfano 19900101-12345-00001-12",
       "pension_scheme": "Chagua mfuko wa namba hii",
-      "phone_or_email": "Weka namba ya simu au barua pepe"
+      "phone_or_email": "Weka namba ya simu au barua pepe",
+      "bank_account": "Tumia herufi au tarakimu 5 hadi 34.",
+      "bank_name": "Taja benki ya akaunti hii."
     },
     "duplicates": {
       "title": "Huenda ni mtu yule yule",
@@ -679,7 +1022,12 @@
       "cancel": "Futa",
       "cancel_title": "Futa nafasi hii?",
       "cancel_text": "Tumia hii kwa nafasi iliyosajiliwa kimakosa: {{position}}. Kama ni uhamisho au kupandishwa cheo, nafasi ya awali itaendelea mahali pake.",
-      "cancel_confirm": "Futa nafasi"
+      "cancel_confirm": "Futa nafasi",
+      "confirm": "Thibitisha",
+      "confirm_title": "Thibitisha ajira",
+      "confirm_text": "Kipindi cha majaribio kinaisha {{date}}. Chagua tarehe ajira ilipothibitishwa.",
+      "on_probation": "Kwenye majaribio",
+      "authority": "Mamlaka: {{authority}}"
     },
     "contacts": {
       "add": "Ongeza mtu wa mawasiliano",
@@ -688,6 +1036,159 @@
       "none": "Bado hakuna watu wa mawasiliano.",
       "delete_title": "Futa {{name}}?",
       "delete_text": "Mtu huyu ataondolewa kwenye kumbukumbu za mtumishi."
+    },
+    "expiry": {
+      "EXPIRED": "Imeisha",
+      "EXPIRING": "Inakaribia kuisha",
+      "VALID": "Halali",
+      "NO_EXPIRY": "Haiishi"
+    },
+    "work_status": {
+      "title": "Hali ya kazi",
+      "text": "Vipindi ambavyo mtumishi hayupo kwenye kazi zake za kawaida. Nje ya vipindi hivyo anahesabiwa yupo kazini.",
+      "add": "Sajili hali",
+      "edit": "Hariri hali",
+      "none": "Hakuna vipindi vilivyosajiliwa.",
+      "open_ended": "Hadi itakapotangazwa",
+      "dialog_text": "Acha tarehe ya mwisho wazi kama bado haijulikani.",
+      "delete_title": "Ondoa kipindi hiki?",
+      "delete_text": "Ni kwa vipindi vilivyosajiliwa kimakosa tu."
+    },
+    "documents": {
+      "text": "Vyeti, mikataba na mafaili mengine kwenye jalada binafsi.",
+      "upload": "Pakia hati",
+      "edit": "Hariri hati",
+      "none": "Hakuna hati bado.",
+      "file": "Faili",
+      "file_text": "PDF, picha, Word au Excel, hadi MB 10.",
+      "uploaded": "Imepakiwa",
+      "open": "Fungua",
+      "confidential_text": "Aina hii ni ya siri: wenye ruhusa ya taarifa nyeti pekee wataiona.",
+      "none_linked": "Hakuna",
+      "delete_title": "Futa {{name}}?",
+      "delete_text": "Faili litaondolewa. Sifa au leseni zinazoliunganisha zitabaki bila kiungo.",
+      "fix_fields": "Jaza taarifa zilizo juu, kisha ujaribu tena.",
+      "type_first": "Chagua aina ya nyaraka kwanza. PDF, picha, Word au Excel, hadi MB 10."
+    },
+    "qualifications": {
+      "title": "Sifa za elimu",
+      "text": "Sifa za kitaaluma na za elimu, ya juu kwanza.",
+      "add": "Ongeza sifa",
+      "edit": "Hariri sifa",
+      "none": "Hakuna sifa zilizosajiliwa.",
+      "verified": "Imethibitishwa",
+      "unverified": "Haijathibitishwa",
+      "verify": "Thibitisha",
+      "unverify": "Ondoa uthibitisho",
+      "title_placeholder": "mf. Shahada ya Biashara",
+      "delete_title": "Futa {{name}}?",
+      "delete_text": "Sifa itaondolewa kwenye kumbukumbu."
+    },
+    "licences": {
+      "title": "Leseni za kitaaluma",
+      "text": "Leseni na usajili wa kitaaluma. HR hukumbushwa kabla leseni haijaisha.",
+      "add": "Ongeza leseni",
+      "edit": "Hariri leseni",
+      "none": "Hakuna leseni zilizosajiliwa.",
+      "dialog_text": "Ikiwa na tarehe ya kuisha, HR hupata kikumbusho mapema.",
+      "name_placeholder": "mf. Leseni ya muuguzi aliyesajiliwa",
+      "delete_title": "Futa {{name}}?",
+      "delete_text": "Leseni itaondolewa kwenye kumbukumbu."
+    },
+    "import": {
+      "title": "Ingiza watumishi",
+      "subtitle": "Ongeza watumishi wengi kwa mara moja kutoka faili la CSV, hadi safu {{max}}.",
+      "file_title": "Faili",
+      "file_text": "Pakua kiolezo, jaza mtumishi mmoja kwa kila safu, kisha kagua faili. Hakuna kinachohifadhiwa hadi kila safu ipite.",
+      "template": "Pakua kiolezo",
+      "file": "Faili la CSV",
+      "ignore_duplicates": "Ingiza wanaoweza kujirudia",
+      "ignore_duplicates_text": "Hifadhi safu ambazo jina na tarehe ya kuzaliwa vinalingana na mtumishi aliyepo. Namba za utambulisho zinazolingana hukataliwa daima.",
+      "check": "Kagua faili",
+      "checking": "Inakagua...",
+      "import_one": "Ingiza mtumishi {{count}}",
+      "import_other": "Ingiza watumishi {{count}}",
+      "importing": "Inaingiza...",
+      "all_or_nothing": "Ama safu zote zinahifadhiwa ama hakuna.",
+      "columns_title": "Safu wima",
+      "columns_text": "Majina ya safu wima hayajali herufi kubwa. Nafasi, vituo vya kazi na vituo vya gharama hutajwa kwa msimbo.",
+      "column": "Safu wima",
+      "required": "Lazima",
+      "format": "Muundo",
+      "yes": "Ndiyo",
+      "line": "Mstari",
+      "problems": "Matatizo",
+      "row_ok": "Tayari",
+      "saved_text": "Watumishi sasa wako kwenye orodha.",
+      "errors_text": "Rekebisha safu zilizo hapa chini kisha kagua faili tena.",
+      "ready_text": "Kila safu imepita. Ingiza ili kuzihifadhi.",
+      "view_list": "Nenda kwa watumishi",
+      "formats": {
+        "dateOfBirth": "YYYY-MM-DD au DD/MM/YYYY",
+        "hireDate": "YYYY-MM-DD au DD/MM/YYYY",
+        "probationEndDate": "YYYY-MM-DD au DD/MM/YYYY",
+        "positionCode": "Msimbo wa nafasi iliyo wazi",
+        "employmentType": "PERMANENT, FIXED_TERM, SPECIFIC_TASK, PART_TIME, SEASONAL, CASUAL au INTERNSHIP",
+        "employeeNumber": "Ikiachwa wazi, namba hutengenezwa",
+        "gender": "MALE au FEMALE (M au F)",
+        "maritalStatus": "SINGLE, MARRIED, DIVORCED, WIDOWED au SEPARATED",
+        "nationality": "Msimbo wa nchi wa herufi mbili; TZ ikiachwa wazi",
+        "nidaNumber": "Tarakimu 20",
+        "tin": "Tarakimu 9",
+        "pensionScheme": "NSSF, PSSSF au OTHER",
+        "heslbBeneficiary": "Ndiyo au hapana",
+        "workLocationCode": "Msimbo wa kituo cha kazi",
+        "costCentreCode": "Msimbo wa kituo cha gharama",
+        "bankAccountNumber": "Herufi au tarakimu 5 hadi 34"
+      },
+      "read_failed": "Faili halikuweza kusomwa.",
+      "file_hint": "Faili la CSV lililotengenezwa kutoka kwenye kiolezo, hadi MB 2."
+    },
+    "approvals": {
+      "title": "Idhini za mabadiliko",
+      "subtitle": "Mabadiliko ya majina, namba za utambulisho na taarifa za benki husubiri hapa mtu wa pili.",
+      "employee": "Mtumishi",
+      "changes": "Mabadiliko",
+      "requested": "Yaliombwa",
+      "approve": "Idhinisha",
+      "reject": "Kataa",
+      "withdraw": "Ondoa ombi",
+      "approve_title": "Idhinisha mabadiliko",
+      "reject_title": "Kataa mabadiliko",
+      "note": "Maelezo (si lazima)",
+      "decision_text_one": "Badiliko {{count}} kwenye kumbukumbu za {{name}}.",
+      "decision_text_other": "Mabadiliko {{count}} kwenye kumbukumbu za {{name}}.",
+      "statuses": {
+        "PENDING": "Yanasubiri",
+        "APPROVED": "Yameidhinishwa",
+        "REJECTED": "Yamekataliwa",
+        "CANCELLED": "Yameondolewa"
+      }
+    },
+    "due": {
+      "title": "Tarehe zinazokaribia",
+      "subtitle": "Mikataba, majaribio, kustaafu, leseni na kupandishwa vyeo vinavyohitaji kushughulikiwa karibuni.",
+      "tabs": {
+        "probations": "Majaribio",
+        "retirements": "Kustaafu",
+        "licences": "Leseni",
+        "promotions": "Kupandishwa",
+        "contracts": "Mikataba"
+      },
+      "probations_text": "Vipindi vya majaribio vinavyoisha ndani ya siku 30 na havijathibitishwa, pamoja na vilivyopitwa.",
+      "retirements_text": "Watumishi wanaofikia umri wa kustaafu ulio kwenye mipangilio ndani ya miezi 12.",
+      "licences_text": "Leseni zilizoisha au zinazoisha ndani ya kipindi cha tahadhari kwenye mipangilio.",
+      "promotions_text": "Watumishi waliokaa kwenye nafasi zao muda wa kipindi cha kupandishwa cha kada yao, au watakaofikia ndani ya siku 90.",
+      "none": "Hakuna kinachokaribia.",
+      "when": "Lini",
+      "eligible_from": "Anastahili kuanzia",
+      "years_in_position": "Miaka kwenye nafasi",
+      "today": "Leo",
+      "in_days_one": "Baada ya siku {{count}}",
+      "in_days_other": "Baada ya siku {{count}}",
+      "overdue_one": "Imepitwa siku {{count}}",
+      "overdue_other": "Imepitwa siku {{count}}",
+      "contracts_text": "Mikataba inayotumika inayoisha ndani ya siku 90. Ihuishe au irekebishe kabla haijaisha."
     }
   },
   "history": {
@@ -695,5 +1196,1080 @@
     "action": "Kitendo",
     "changes": "Mabadiliko",
     "by": "Na"
+  },
+  "contracts": {
+    "title": "Mikataba",
+    "subtitle": "Mikataba ya ajira, kuanzia rasimu hadi kusainiwa, na kila marekebisho yakihifadhiwa kama toleo.",
+    "search": "Tafuta kwa namba, mfanyakazi au cheo",
+    "add": "Mkataba mpya",
+    "renew": "Huisha",
+    "discard": "Futa rasimu",
+    "discard_title": "Futa rasimu hii?",
+    "discard_text": "Rasimu {{number}} itafutwa. Matoleo ya awali hayataguswa.",
+    "version": "Toleo {{version}}",
+    "open_ended": "Bila ukomo",
+    "expired_ago_one": "Iliisha siku {{count}} iliyopita",
+    "expired_ago_other": "Iliisha siku {{count}} zilizopita",
+    "days_left_one": "Imebaki siku {{count}}",
+    "days_left_other": "Zimebaki siku {{count}}",
+    "per": {
+      "MONTHLY": "kwa mwezi",
+      "WEEKLY": "kwa wiki",
+      "DAILY": "kwa siku",
+      "HOURLY": "kwa saa"
+    },
+    "frequencies": {
+      "MONTHLY": "Kila mwezi",
+      "WEEKLY": "Kila wiki",
+      "DAILY": "Kila siku",
+      "HOURLY": "Kwa saa"
+    },
+    "statuses": {
+      "DRAFT": "Rasimu",
+      "IN_REVIEW": "Inakaguliwa",
+      "PENDING_APPROVAL": "Inasubiri idhini",
+      "APPROVED": "Imeidhinishwa",
+      "ISSUED": "Imetolewa",
+      "SIGNED": "Imesainiwa",
+      "ACTIVE": "Inatumika",
+      "SUPERSEDED": "Imebadilishwa",
+      "EXPIRED": "Imeisha muda",
+      "TERMINATED": "Imesitishwa",
+      "CANCELLED": "Imefutwa"
+    },
+    "actions": {
+      "CREATED": "Rasimu imeandaliwa",
+      "AMENDED": "Marekebisho yameanzishwa",
+      "SUBMITTED": "Imewasilishwa",
+      "REVIEWED": "Imekaguliwa",
+      "RETURNED": "Imerudishwa",
+      "WITHDRAWN": "Imeondolewa",
+      "APPROVED": "Imeidhinishwa",
+      "ISSUED": "Imetolewa",
+      "SIGNED": "Imesainiwa",
+      "ACTIVATED": "Imeanza kutumika",
+      "SUPERSEDED": "Imebadilishwa",
+      "EXPIRED": "Imeisha muda",
+      "TERMINATED": "Imesitishwa",
+      "RESTORED": "Imerejeshwa",
+      "CANCELLED": "Imefutwa"
+    },
+    "views": {
+      "all": "Mikataba yote",
+      "awaiting": "Inayonisubiri",
+      "expiring": "Inaisha ndani ya siku {{days}}"
+    },
+    "history_filter": "Matoleo",
+    "include_history": "Jumuisha yaliyobadilishwa na kufutwa",
+    "fields": {
+      "contractNumber": "Mkataba",
+      "employee": "Mfanyakazi",
+      "position": "Cheo",
+      "contractType": "Aina",
+      "startDate": "Tarehe ya kuanza",
+      "endDate": "Tarehe ya kuisha",
+      "basicSalary": "Mshahara wa msingi",
+      "signedOn": "Tarehe ya kusaini",
+      "document": "Nakala iliyosainiwa",
+      "employerName": "Mwajiri",
+      "weeklyHours": "Saa kwa wiki",
+      "workingSchedule": "Ratiba ya kazi",
+      "probationMonths": "Majaribio (miezi)",
+      "noticePeriodDays": "Muda wa notisi (siku)",
+      "governingFramework": "Sheria inayotumika",
+      "otherTerms": "Masharti mengine",
+      "allowance": "Posho au faida",
+      "amount": "Kiasi",
+      "version": "Toleo",
+      "amendmentReason": "Sababu ya marekebisho",
+      "when": "Lini",
+      "step": "Hatua",
+      "by": "Na",
+      "note": "Maelezo",
+      "currency": "Sarafu",
+      "payFrequency": "Hulipwa",
+      "salaryGrade": "Daraja la mshahara",
+      "salaryStep": "Hatua",
+      "pay_component": "Kipengele cha malipo"
+    },
+    "steps": {
+      "note_required": "Weka sababu kwanza.",
+      "reason": "Sababu",
+      "note": "Maelezo (si lazima)",
+      "submit": {
+        "title": "Wasilisha kwa ukaguzi",
+        "text": "{{number}} ya {{name}} inaenda hatua inayofuata. Huwezi kuihariri isiporudishwa au kuondolewa.",
+        "action": "Wasilisha"
+      },
+      "review": {
+        "title": "Thibitisha ukaguzi",
+        "text": "{{number}} ya {{name}} inaenda kwa idhini.",
+        "action": "Imekaguliwa"
+      },
+      "approve": {
+        "title": "Idhinisha mkataba",
+        "text": "{{number}} ya {{name}} itakuwa tayari kutolewa kwa mfanyakazi.",
+        "action": "Idhinisha"
+      },
+      "return": {
+        "title": "Rudisha kwa marekebisho",
+        "text": "{{number}} inarudi kuwa rasimu. Aliyeiandaa ataona sababu yako.",
+        "action": "Rudisha"
+      },
+      "withdraw": {
+        "title": "Ondoa kuwa rasimu",
+        "text": "{{number}} inaondoka kwenye foleni ya idhini na kurudi kuwa rasimu ili ibadilishwe.",
+        "action": "Ondoa"
+      },
+      "issue": {
+        "title": "Toa kwa mfanyakazi",
+        "text": "Rekodi kwamba {{number}} imepewa {{name}} ili aisaini.",
+        "action": "Toa"
+      },
+      "cancel": {
+        "title": "Futa mkataba",
+        "text": "{{number}} ya {{name}} itafutwa na haitatumika tena.",
+        "action": "Futa mkataba"
+      }
+    },
+    "sign": {
+      "title": "Rekodi saini",
+      "text_now": "Mkataba unaanza kutumika mara unaposainiwa kwa sababu tarehe yake ya kuanza imepita. Mkataba unaoubadilisha unaisha siku moja kabla.",
+      "text_later": "Mkataba utaanza kutumika tarehe yake ya kuanza. Kazi ya kila siku itauwasha asubuhi hiyo.",
+      "action": "Rekodi saini",
+      "no_document": "Hakuna nakala",
+      "document_hint": "Chagua nakala iliyopo kwenye faili la mfanyakazi, au pakia nakala iliyochanganuliwa hapa chini.",
+      "upload": "Pakia nakala iliyosainiwa",
+      "upload_text": "PDF au picha, hadi MB 10. Inahifadhiwa kwenye kichupo cha Nyaraka cha mfanyakazi.",
+      "copy_title": "Mkataba uliosainiwa {{number}} v{{version}}",
+      "no_type": "Aina ya nyaraka ya mkataba haipo au imezimwa."
+    },
+    "amend": {
+      "title": "Rekebisha mkataba",
+      "text": "Hii inaanzisha toleo {{version}} la {{number}} kama rasimu, likiwa na masharti ya sasa. Toleo lililosainiwa linaendelea kutumika hadi jipya lisainiwe.",
+      "action": "Rekebisha",
+      "reason": "Sababu ya marekebisho",
+      "placeholder": "mf. Mapitio ya mshahara ya 2027"
+    },
+    "returned_by": "Imerudishwa na {{name}} tarehe {{date}}",
+    "amendment_of": "Inarekebisha toleo {{version}}",
+    "sections": {
+      "terms": "Masharti",
+      "terms_draft": "Yanaweza kuhaririwa mkataba ukiwa rasimu.",
+      "terms_frozen": "Yamefungwa. Mabadiliko yanahitaji marekebisho.",
+      "allowances": "Posho na faida",
+      "approval": "Idhini",
+      "versions": "Matoleo",
+      "versions_text": "Kila marekebisho ni toleo jipya. Fungua moja kuona masharti yake.",
+      "history": "Historia",
+      "history_text": "Kila hatua ambayo toleo hili limepitia."
+    },
+    "hours_one": "Saa {{count}}",
+    "hours_other": "Saa {{count}}",
+    "months_one": "Mwezi {{count}}",
+    "months_other": "Miezi {{count}}",
+    "days_one": "Siku {{count}}",
+    "days_other": "Siku {{count}}",
+    "no_probation": "Hakuna",
+    "no_allowances": "Hakuna posho.",
+    "in_kind": "Kwa vitu",
+    "trail": {
+      "prepared": "Imeandaliwa",
+      "submitted": "Imewasilishwa",
+      "reviewed": "Imekaguliwa",
+      "approved": "Imeidhinishwa",
+      "issued": "Imetolewa",
+      "signed": "Imesainiwa",
+      "ended": "Imeisha"
+    },
+    "no_copy": "Hakuna nakala",
+    "ended_by_separation": "Imeishia kwa mfanyakazi kuondoka",
+    "original": "Asili",
+    "system": "Mfumo",
+    "employee": {
+      "current": "{{number}} inatumika.",
+      "none_active": "Hakuna mkataba unaotumika.",
+      "empty": "Bado hakuna mikataba."
+    },
+    "form": {
+      "required": "Inahitajika",
+      "whole_number": "Weka namba kamili isiyozidi {{max}}",
+      "money": "Weka kiasi kama 1250000 au 1250000.50",
+      "currency": "Tumia herufi tatu kama TZS",
+      "hours": "Weka hadi saa 45, kwa desimali moja tu",
+      "end_required": "Aina hii ya mkataba inahitaji tarehe ya kuisha",
+      "no_end": "Mkataba wa kudumu hauna tarehe ya kuisha",
+      "end_after_start": "Tarehe ya kuisha haiwezi kuwa kabla ya kuanza",
+      "new_title": "Mkataba mpya",
+      "edit_title": "Hariri {{number}} (toleo {{version}})",
+      "renew_title": "Huisha {{number}}",
+      "save": "Hifadhi rasimu",
+      "draft_note": "Mkataba unahifadhiwa kama rasimu. Hakuna kinachotumwa kwa idhini hadi uuwasilishe.",
+      "amendment": "Marekebisho",
+      "engagement": "Ajira",
+      "engagement_text": "Mikataba ya muda maalum, msimu na mafunzo kazini inahitaji tarehe ya kuisha. Mikataba ya kudumu haiwezi kuwa nayo.",
+      "pay": "Malipo na saa",
+      "schedule_placeholder": "mf. Jumatatu hadi Ijumaa, 08:00 hadi 17:00",
+      "allowances_text": "Acha kiasi wazi kwa faida ya vitu, kama nyumba.",
+      "add_allowance": "Ongeza",
+      "allowance_placeholder": "mf. Usafiri",
+      "remove_allowance": "Ondoa",
+      "legal": "Wahusika na sheria",
+      "pay_basis": "Jinsi mshahara unavyowekwa",
+      "basis": {
+        "GRADED": "Kutoka daraja la mshahara",
+        "UNGRADED": "Bila daraja (kiasi kinaandikwa)"
+      },
+      "graded_text": "Mshahara wa msingi unatoka kwenye daraja. Daraja lenye hatua linaweka kiasi; daraja la kiwango linapokea kiasi kilicho ndani ya kiwango chake.",
+      "ungraded_text": "Andika mshahara wa msingi uliokubaliwa na mfanyakazi.",
+      "pick_grade": "Chagua daraja",
+      "no_grades": "Bado hakuna madaraja. Yaongeze kwenye Taasisi, Skeli za mishahara.",
+      "step_option": "Hatua {{step}}: {{amount}}",
+      "from_step": "Inawekwa na hatua",
+      "from_scale": "Kutoka kwenye skeli",
+      "band_hint": "Kati ya {{min}} na {{max}}.",
+      "within_band": "Lazima iwe kati ya {{min}} na {{max}} kwa daraja hili.",
+      "no_component": "Hakijaunganishwa"
+    },
+    "step_n": "hatua {{step}}",
+    "paid_as": "Hulipwa kama {{name}}"
+  },
+  "exits": {
+    "title": "Kuondoka kazini",
+    "subtitle": "Wafanyakazi wanaoondoka, kuanzia notisi, idhini na ukamilishaji hadi mwisho wa ajira.",
+    "search": "Tafuta kwa jina au namba",
+    "start": "Anzisha kuondoka",
+    "separate_directly": "Rekodi kuondoka kwa zamani",
+    "discard": "Futa rasimu",
+    "discard_title": "Ufute rasimu hii?",
+    "discard_text": "Rasimu ya kuondoka ya {{name}} itaondolewa. Rekodi ya mfanyakazi haibadiliki.",
+    "returned_by": "Imerudishwa na {{name}} tarehe {{date}}",
+    "views": {
+      "open": "Zinazoendelea",
+      "awaiting": "Zinazonisubiri",
+      "all": "Zote"
+    },
+    "statuses": {
+      "DRAFT": "Rasimu",
+      "PENDING_APPROVAL": "Inasubiri idhini",
+      "APPROVED": "Ukamilishaji",
+      "COMPLETED": "Imekamilika",
+      "CANCELLED": "Imefutwa"
+    },
+    "actions": {
+      "CREATED": "Imeanzishwa",
+      "SUBMITTED": "Imewasilishwa",
+      "APPROVED": "Imeidhinishwa",
+      "RETURNED": "Imerudishwa",
+      "WITHDRAWN": "Imeondolewa",
+      "COMPLETED": "Imekamilika",
+      "CANCELLED": "Imefutwa",
+      "REVERSED": "Kuondoka kumebatilishwa"
+    },
+    "fields": {
+      "employee": "Mfanyakazi",
+      "position": "Cheo",
+      "reason": "Sababu",
+      "noticeDate": "Tarehe ya notisi",
+      "lastWorkingDay": "Siku ya mwisho ya kazi",
+      "hireDate": "Tarehe ya kuajiriwa",
+      "requiredNotice": "Notisi inayotakiwa",
+      "noticeGiven": "Notisi iliyotolewa",
+      "note": "Maelezo",
+      "when": "Lini",
+      "step": "Hatua",
+      "by": "Na"
+    },
+    "notice": {
+      "short_one": "Pungufu siku {{count}}",
+      "short_other": "Pungufu siku {{count}}",
+      "shortfall": "Notisi ya {{given}}, pungufu {{short}} ya mkataba. Malipo ya mwisho yatahitaji kufidia tofauti.",
+      "enough": "Notisi ya {{given}}, inayotosheleza mkataba."
+    },
+    "form": {
+      "new_title": "Anzisha kuondoka",
+      "edit_title": "Hariri kuondoka",
+      "save": "Hifadhi rasimu",
+      "details": "Kwa nini na lini",
+      "details_text": "Kuondoka kunaanza kama rasimu. Rekodi ya mfanyakazi haibadiliki hadi kukamilika.",
+      "dates": "Tarehe za kuzingatia",
+      "contract_end": "Mkataba unaisha",
+      "retirement_date": "Anafikia umri wa kustaafu",
+      "use": "Tumia",
+      "after_hire": "Lazima iwe siku ya kuajiriwa au baadaye, {{date}}.",
+      "notice_after_last": "Notisi haiwezi kuja baada ya siku ya mwisho ya kazi."
+    },
+    "reason_help": {
+      "RESIGNATION": "Mfanyakazi anatoa notisi. Rekodi siku notisi ilitolewa; notisi isiyofanyiwa kazi itaonekana kwenye malipo ya mwisho.",
+      "END_OF_CONTRACT": "Mkataba wa muda maalum unaisha na haurudiwi. Siku ya mwisho kwa kawaida ni tarehe ya mwisho ya mkataba.",
+      "RETIREMENT": "Kustaafu kwa lazima kwa umri uliowekwa kwenye mipangilio. Ijulishe mfuko wa pensheni kabla ya siku ya mwisho.",
+      "EARLY_RETIREMENT": "Kustaafu kwa hiari kabla ya umri wa lazima, pale mfuko wa pensheni unaporuhusu.",
+      "MEDICAL_RETIREMENT": "Kustaafu kwa sababu za kiafya baada ya bodi ya matibabu kuthibitisha kwamba hawezi kuendelea.",
+      "TERMINATION": "Mwajiri anasitisha ajira kwa sababu halali (uwezo, mwenendo au mahitaji ya kiutendaji) kwa utaratibu wa haki (ELRA kif.37).",
+      "PROBATION_NOT_CONFIRMED": "Ajira haithibitishwi mwisho wa kipindi cha majaribio.",
+      "DISMISSAL": "Kufukuzwa kazi kwa utovu mkubwa wa nidhamu baada ya kikao cha nidhamu. Hakuna kipindi cha notisi.",
+      "REDUNDANCY": "Kupunguzwa kazi kwa mahitaji ya kiutendaji. Mashauriano (ELRA kif.38) na kiinua mgongo vinahusika.",
+      "MUTUAL_AGREEMENT": "Pande zote mbili zinakubaliana kumaliza ajira kwa masharti yaliyokubaliwa. Weka makubaliano yaliyosainiwa kwenye nyaraka za mfanyakazi.",
+      "ABSCONDED": "Mfanyakazi aliacha kuja kazini bila ruhusa wala maelezo. Tumia siku ya mwisho alipokuwa kazini.",
+      "TRANSFER_OUT": "Mfanyakazi anahamia kwa mwajiri mwingine, kama taasisi nyingine ya utumishi wa umma, na utumishi wake unaendelea huko.",
+      "PUBLIC_INTEREST": "Kuondolewa kwa manufaa ya umma kwa mujibu wa kanuni za utumishi wa umma.",
+      "DEATH": "Mfanyakazi amefariki. Tumia tarehe ya kifo kama siku ya mwisho ya kazi; mafao yanakwenda kwa ndugu au mirathi.",
+      "OTHER": "Sababu nyingine yoyote. Ieleze kwenye maelezo."
+    },
+    "sections": {
+      "details": "Taarifa za kuondoka",
+      "approval": "Idhini",
+      "history": "Historia"
+    },
+    "trail": {
+      "prepared": "Imeanzishwa",
+      "submitted": "Imewasilishwa",
+      "approved": "Imeidhinishwa",
+      "completed": "Imekamilika"
+    },
+    "steps": {
+      "note_required": "Toa sababu.",
+      "reason": "Sababu",
+      "note": "Maelezo (si lazima)",
+      "submit": {
+        "title": "Wasilisha",
+        "text": "Peleka kuondoka kwa {{name}} kwa idhini.",
+        "action": "Wasilisha"
+      },
+      "approve": {
+        "title": "Idhinisha",
+        "text": "Idhinisha kuondoka kwa {{name}}. Orodha ya ukamilishaji itaanza.",
+        "action": "Idhinisha"
+      },
+      "return": {
+        "title": "Rudisha",
+        "text": "Rudisha kuondoka kwa {{name}} kwa aliyekuanzisha.",
+        "action": "Rudisha"
+      },
+      "withdraw": {
+        "title": "Ondoa",
+        "text": "Rudisha kuondoka kwa {{name}} kuwa rasimu.",
+        "action": "Ondoa"
+      },
+      "complete": {
+        "title": "Kamilisha kuondoka",
+        "text": "Maliza ajira ya {{name}} siku ya mwisho ya kazi. Nafasi yake inaisha na mkataba unafungwa.",
+        "action": "Kamilisha"
+      },
+      "cancel": {
+        "title": "Futa kuondoka",
+        "text": "Simamisha kuondoka kwa {{name}}, kwa mfano barua ya kujiuzulu ikiondolewa. Mfanyakazi anabaki kazini.",
+        "action": "Futa kuondoka"
+      }
+    },
+    "clearance": {
+      "title": "Ukamilishaji",
+      "progress": "{{done}} kati ya {{total}} vimekamilika",
+      "statuses": {
+        "PENDING": "Inasubiri",
+        "CLEARED": "Imekamilika",
+        "WAIVED": "Imesamehewa"
+      },
+      "waive_title": "Samehe kipengele",
+      "waive": "Samehe",
+      "add_title": "Ongeza kipengele",
+      "add": "Ongeza",
+      "item": "Kipengele",
+      "item_placeholder": "mf. Vitabu vya maktaba vimerudishwa",
+      "waiting_one": "Kimebaki kipengele {{count}}",
+      "waiting_other": "Vimebaki vipengele {{count}}",
+      "waiting_text": "Kamilisha au samehe kila kipengele, kisha kamilisha kuondoka.",
+      "not_started": "Orodha inaanza kuondoka kukiidhinishwa.",
+      "done_by": "Kimefanywa na",
+      "clear": "Kamilisha",
+      "remove": "Ondoa kipengele",
+      "undo": "Rudisha"
+    },
+    "interview": {
+      "title": "Mahojiano ya kuondoka",
+      "text": "Alichosema mfanyakazi kuhusu kuondoka. Wanaoweza kusoma taarifa za kuondoka tu ndio wanaona.",
+      "date": "Tarehe ya mahojiano",
+      "by": "Aliyehoji",
+      "rehire": "Anafaa kuajiriwa tena",
+      "rehire_values": {
+        "UNDECIDED": "Haijaamuliwa",
+        "YES": "Ndiyo",
+        "NO": "Hapana"
+      },
+      "notes": "Maelezo",
+      "notes_placeholder": "Sababu za kuondoka, maoni kuhusu kazi, usimamizi, mshahara na mazingira",
+      "edit": "Hariri mahojiano",
+      "record": "Rekodi mahojiano",
+      "none": "Hakuna mahojiano yaliyorekodiwa."
+    },
+    "certificate": {
+      "issue": "Toa cheti",
+      "reissue": "Toa cheti upya",
+      "text": "Cheti cha utumishi kinaonyesha mwajiri, tarehe za ajira na vyeo alivyoshika (ELRA kif.44(2)).",
+      "issue_action": "Toa",
+      "show_reason": "Onyesha sababu ya kuondoka",
+      "show_reason_text": "Pale tu mfanyakazi anapoomba.",
+      "print": "Chapisha cheti",
+      "title": "Cheti cha utumishi",
+      "view": "Angalia",
+      "back": "Rudi kwenye kuondoka",
+      "heading": "Cheti cha utumishi",
+      "body": "Hii ni kuthibitisha kwamba {{name}} (namba ya mfanyakazi {{number}}) aliajiriwa na {{employer}} kuanzia {{from}} hadi {{to}}.",
+      "positions": "Katika kipindi hicho alishika vyeo vifuatavyo:",
+      "position": "Cheo",
+      "unit": "Kitengo",
+      "from": "Kuanzia",
+      "to": "Hadi",
+      "reason": "Sababu ya kuondoka: {{reason}}.",
+      "signature": "Sahihi na muhuri",
+      "issued": "Kimetolewa tarehe {{date}}"
+    },
+    "employee": {
+      "open": "Kuondoka kunaendelea, siku ya mwisho ya kazi {{date}}.",
+      "none": "Hakuna kuondoka kunakoendelea.",
+      "view": "Fungua"
+    },
+    "final_pay": {
+      "title": "Malipo ya mwisho",
+      "none": "Hakuna kilichoandaliwa bado. Malipo ya mwisho yanajumuisha likizo isiyochukuliwa, notisi, kiinua mgongo na stahiki nyingine, ukiondoa salio la mikopo.",
+      "wait": "Malipo ya mwisho yanaandaliwa baada ya kuondoka kuidhinishwa.",
+      "paid_in": "Yalilipwa katika mzunguko wa mishahara wa {{period}}",
+      "prepare": "Andaa malipo ya mwisho",
+      "prepare_title": "Andaa malipo ya mwisho",
+      "prepare_text": "Hukokotoa anachodai {{name}} kutoka kwenye mkataba, taarifa za kuondoka na kanuni za Mipangilio. Unaweza kuongeza au kubadilisha mistari baadaye.",
+      "recalculate": "Kokotoa upya",
+      "recalculate_title": "Badilisha na ukokotoe upya",
+      "add_line": "Ongeza mstari",
+      "edit_line": "Hariri mstari",
+      "edit_calculated": "Mstari huu ulikokotolewa kwa kanuni. Ukiubadilisha, ukokotoaji upya utauacha kama ulivyouweka.",
+      "remove_line": "Ondoa mstari",
+      "approve": "Idhinisha",
+      "approve_title": "Idhinisha malipo ya mwisho",
+      "approve_text": "Yatalipwa katika mzunguko wa mishahara wa {{period}}, ambapo kodi na michango hukokotolewa.",
+      "return": "Rudisha",
+      "return_title": "Rudisha malipo ya mwisho kwenye rasimu",
+      "return_text": "Hayatalipwa {{period}} hadi yaidhinishwe tena.",
+      "delete": "Futa malipo ya mwisho",
+      "delete_title": "Futa malipo ya mwisho?",
+      "delete_text": "Mistari itaondolewa. Unaweza kuandaa malipo ya mwisho tena baadaye.",
+      "statuses": {
+        "DRAFT": "Rasimu",
+        "APPROVED": "Yameidhinishwa",
+        "PAID": "Yamelipwa"
+      },
+      "types": {
+        "LEAVE_PAY": "Malipo ya likizo",
+        "NOTICE_PAY": "Malipo badala ya notisi",
+        "SEVERANCE": "Kiinua mgongo",
+        "TRANSPORT": "Nauli",
+        "OTHER_EARNING": "Malipo mengine",
+        "NOTICE_RECOVERY": "Notisi isiyotolewa",
+        "LOAN_BALANCE": "Salio la mkopo",
+        "OTHER_DEDUCTION": "Makato mengine"
+      },
+      "payment": "malipo",
+      "deduction": "makato",
+      "manual": "Imeandikwa",
+      "contract": "Mkataba",
+      "basic": "Mshahara wa msingi",
+      "daily_rate": "Malipo kwa siku",
+      "service": "Muda wa utumishi",
+      "service_value": "Miaka {{years}}, miezi {{months}}",
+      "notice_short": "Upungufu wa notisi",
+      "leave_days": "Siku za likizo zisizochukuliwa",
+      "prepared": "Imeandaliwa",
+      "approved": "Imeidhinishwa",
+      "pay_run": "Mzunguko wa mishahara",
+      "payslip": "Hati ya mshahara",
+      "no_lines": "Hakuna mistari. Ongeza stahiki, au angalia kanuni katika Mipangilio.",
+      "total_earnings": "Malipo",
+      "total_deductions": "Makato",
+      "net_before_tax": "Halisi kabla ya kodi",
+      "tax_note": "PAYE, pensheni na makato mengine ya kisheria hukokotolewa katika mzunguko wa mishahara wa {{period}}, pamoja na mshahara wa siku zilizofanyiwa kazi.",
+      "fields": {
+        "type": "Aina",
+        "description": "Maelezo",
+        "component": "Kipengele cha malipo",
+        "days": "Siku",
+        "rate": "Kiwango kwa siku",
+        "amount": "Kiasi",
+        "loan": "Mkopo",
+        "loan_placeholder": "Chagua mkopo",
+        "no_loans": "Mfanyakazi huyu hana mikopo.",
+        "component_placeholder": "Hakuna",
+        "no_component": "Hakuna",
+        "component_help": "Huonyesha jinsi malipo yanavyotozwa kodi na kuingizwa kwenye hesabu. Bila kipengele yanahesabiwa kama mapato yanayotozwa kodi.",
+        "component_help_deduction": "Huonyesha makato yanapoingizwa kwenye hesabu. Bila kipengele yanaenda kwenye akaunti ya makato ya kawaida.",
+        "description_help": "Huonekana kwenye hati ya mshahara.",
+        "pay_period": "Lipa katika mwezi wa",
+        "pay_period_help": "Mzunguko wake wa mishahara ndio unaolipa. Si kabla ya mwezi wa siku ya mwisho ya kazi.",
+        "leave_help": "Likizo ya mwaka iliyopatikana na haikuchukuliwa, hadi likizo itakapofuatiliwa ndani ya mfumo."
+      },
+      "due_in": "Italipwa katika mzunguko wa mishahara wa {{period}}"
+    }
+  },
+  "salaryScales": {
+    "text": "Skeli za mishahara zinazotumiwa na taasisi. Mikataba na nafasi zinaweza kuelekeza kwenye daraja; mikataba pia inaweza kuwa na kiasi bila daraja ikiwa mipangilio inaruhusu.",
+    "search": "Tafuta skeli",
+    "add": "Ongeza skeli",
+    "edit": "Hariri skeli",
+    "details": "Taarifa",
+    "dialog_text": "Taasisi ya umma inaingiza skeli iliyochapishwa; kampuni inaingiza viwango vyake.",
+    "delete_title": "Futa {{name}}?",
+    "delete_text": "Skeli na madaraja yake yataondolewa. Skeli inayotumiwa na mikataba au nafasi haiwezi kufutwa; isitishe badala yake.",
+    "active_text": "Skeli zilizositishwa zinabaki kwenye mikataba iliyopo lakini haziwezi kuchaguliwa kwa mipya.",
+    "name_placeholder": "mf. TGS 2025 au Viwango vya kampuni",
+    "reference_placeholder": "mf. Waraka Na. 1 wa 2025",
+    "kind_fixed": "Aina na sarafu haziwezi kubadilika sasa kwa kuwa skeli ina madaraja.",
+    "revision_note": "Kubadilisha kiasi kunaathiri mikataba itakayoandaliwa kuanzia hapo. Mikataba iliyokwisha hifadhiwa inabaki na kiasi ilichopewa; rekebisha mkataba ili kuuhamishia kiasi kipya.",
+    "usage": "Mikataba {{contracts}} · nafasi {{positions}}",
+    "kinds": {
+      "STEPPED": "Hatua",
+      "BANDED": "Viwango"
+    },
+    "kind_help": {
+      "STEPPED": "Kila daraja lina hatua zenye namba, kila moja na kiasi maalum, kama skeli za serikali.",
+      "BANDED": "Kila daraja lina kiasi cha chini na cha juu; kila mkataba unataja kiasi kilicho katikati."
+    },
+    "grades_text": {
+      "STEPPED": "Kiasi kwa {{currency}}, safu moja kwa kila hatua.",
+      "BANDED": "Kiasi kwa {{currency}}, cha chini na cha juu kwa kila kiwango."
+    },
+    "fields": {
+      "kind": "Aina",
+      "currency": "Sarafu",
+      "pay_frequency": "Hulipwa",
+      "reference": "Kumbukumbu",
+      "effective_from": "Kiasi kinatumika kuanzia",
+      "grades": "Madaraja",
+      "used_by": "Inatumiwa na"
+    },
+    "errors": {
+      "currency": "Tumia msimbo wa herufi tatu kama TZS.",
+      "money": "Weka kiasi, chenye nafasi mbili za desimali au chache.",
+      "steps_required": "Ongeza angalau hatua moja.",
+      "steps_ascending": "Hatua haiwezi kuwa chini ya iliyotangulia.",
+      "max_below_min": "Kiasi cha juu hakiwezi kuwa chini ya cha chini."
+    },
+    "grade": {
+      "add": "Ongeza daraja",
+      "edit": "Hariri daraja",
+      "empty": "Bado hakuna madaraja.",
+      "name": "Daraja",
+      "rank": "Mpangilio",
+      "steps": "Hatua ({{currency}})",
+      "step": "Hatua",
+      "step_n": "Hatua {{n}}",
+      "amount": "Kiasi",
+      "add_step": "Ongeza hatua",
+      "remove_step": "Ondoa hatua",
+      "fill": "Jaza",
+      "fill_first": "Kiasi cha hatua 1",
+      "fill_increment": "Ongezeko kwa kila hatua",
+      "fill_count": "Hatua",
+      "min": "Cha chini",
+      "max": "Cha juu",
+      "min_currency": "Cha chini ({{currency}})",
+      "max_currency": "Cha juu ({{currency}})",
+      "active_text": "Madaraja yaliyositishwa yanabaki kwenye mikataba iliyopo lakini hayawezi kuchaguliwa kwa mipya.",
+      "used_note_one": "Mkataba {{count}} unatumia daraja hili. Unabaki na kiasi chake.",
+      "used_note_other": "Mikataba {{count}} inatumia daraja hili. Inabaki na viasi vyake.",
+      "delete_title": "Futa daraja {{name}}?",
+      "delete_text": "Daraja linalotumiwa na mikataba au nafasi haliwezi kufutwa; lisitishe badala yake.",
+      "dialog_text": {
+        "STEPPED": "Daraja kwenye {{scale}}, lenye kiasi kwa {{currency}} kwa kila hatua. Tumia Jaza hatua zinapopanda kwa kiasi sawa.",
+        "BANDED": "Kiwango kwenye {{scale}}, chenye kiasi cha chini na cha juu kwa {{currency}}."
+      },
+      "name_placeholder": {
+        "STEPPED": "mf. TGS D",
+        "BANDED": "mf. Kiwango 3"
+      }
+    }
+  },
+  "payroll": {
+    "statutory": "Ya kisheria",
+    "not_statutory": "Si ya kisheria",
+    "kinds": {
+      "EARNING": "Mapato",
+      "BENEFIT": "Manufaa yasiyo ya fedha",
+      "DEDUCTION": "Makato",
+      "EMPLOYER_CONTRIBUTION": "Mchango wa mwajiri"
+    },
+    "kind_help": {
+      "EARNING": "Fedha zinazolipwa juu ya mshahara wa msingi, kama posho ya nyumba au usafiri.",
+      "BENEFIT": "Manufaa yanayotolewa bila fedha, kama gari au nyumba. Hayalipwi, lakini yanaweza kuhesabiwa kwenye kodi.",
+      "DEDUCTION": "Fedha zinazokatwa kwenye mshahara. Makato ya kisheria hufuata viwango vilivyochapishwa; mengine, kama mikopo na ada za chama, huwekwa kwa kila mfanyakazi.",
+      "EMPLOYER_CONTRIBUTION": "Gharama anayolipa mwajiri juu ya mshahara, kama WCF au SDL. Haikatwi kwenye mshahara wa mfanyakazi."
+    },
+    "eligibility": {
+      "ALL": "Kila mfanyakazi",
+      "PENSION_SCHEME": "Wanachama wa mfuko wa pensheni",
+      "PENSION_SCHEME_named": "Wanachama wa {{scheme}}",
+      "HESLB_BENEFICIARY": "Wanufaika wa mkopo wa HESLB",
+      "ENROLLED": "Waliosajiliwa tu"
+    },
+    "methods": {
+      "PERCENTAGE": "Asilimia",
+      "FIXED": "Kiasi maalum",
+      "BANDS": "Madaraja ya kodi"
+    },
+    "bases": {
+      "BASIC": "Mshahara wa msingi",
+      "GROSS": "Jumla ya mapato",
+      "TAXABLE": "Mapato yanayotozwa kodi",
+      "PENSIONABLE": "Mapato ya pensheni",
+      "WCF": "Msingi wa WCF",
+      "SDL": "Msingi wa SDL"
+    },
+    "bases_of": {
+      "BASIC": "ya mshahara wa msingi",
+      "GROSS": "ya jumla ya mapato",
+      "TAXABLE": "ya mapato yanayotozwa kodi",
+      "PENSIONABLE": "ya mapato ya pensheni",
+      "WCF": "ya msingi wa WCF",
+      "SDL": "ya msingi wa SDL"
+    },
+    "sections": {
+      "EARNING": "Mapato",
+      "BENEFIT": "Manufaa yasiyo ya fedha",
+      "DEDUCTION": "Makato",
+      "EMPLOYER": "Mchango wa mwajiri"
+    },
+    "flags": {
+      "taxable": "Inatozwa kodi",
+      "pensionable": "Ya pensheni"
+    },
+    "errors": {
+      "percent": "Weka asilimia, hadi nafasi 4 za desimali.",
+      "rate_required": "Weka kiwango cha mfanyakazi au cha mwajiri.",
+      "amount_required": "Weka kiasi cha mfanyakazi au cha mwajiri.",
+      "bands_required": "Ongeza angalau daraja moja.",
+      "bands_ascending": "Kila daraja lianze juu ya lililotangulia."
+    },
+    "fields": {
+      "kind": "Aina",
+      "isStatutory": "Ya kisheria",
+      "authority": "Mamlaka",
+      "eligibility": "Inamhusu",
+      "pensionScheme": "Mfuko wa pensheni",
+      "calcOrder": "Mpangilio wa hesabu",
+      "taxable": "Inahesabiwa kwenye kodi",
+      "pensionable": "Inahesabiwa kwenye pensheni",
+      "wcfApplicable": "Inahesabiwa kwenye WCF",
+      "sdlApplicable": "Inahesabiwa kwenye SDL",
+      "taxDeductible": "Inakatwa kabla ya kodi",
+      "rate_today": "Kiwango cha leo",
+      "employees": "Wafanyakazi",
+      "effectiveFrom": "Inaanza kutumika",
+      "method": "Njia",
+      "base": "Inahesabiwa kwenye",
+      "employeeRate": "Kiwango cha mfanyakazi (%)",
+      "employerRate": "Kiwango cha mwajiri (%)",
+      "employeeAmount": "Kiasi cha mfanyakazi",
+      "employerAmount": "Kiasi cha mwajiri",
+      "minimumAmount": "Kiasi cha chini",
+      "maximumAmount": "Kiasi cha juu",
+      "minHeadcount": "Inaanza kwa idadi ya wafanyakazi",
+      "bands": "Madaraja",
+      "sourceReference": "Chanzo",
+      "note": "Maelezo",
+      "expenseAccount": "Akaunti ya gharama",
+      "liabilityAccount": "Akaunti ya madeni"
+    },
+    "components": {
+      "title": "Vipengele vya malipo",
+      "subtitle": "Kila kinachoingia kwenye hati ya mshahara: posho, manufaa, makato ya kisheria kama PAYE, NSSF na NHIF, na gharama za mwajiri kama WCF na SDL. Viwango vya kisheria vina matoleo na hutumika baada ya kuchapishwa tu.",
+      "search": "Tafuta kwa msimbo, jina au mamlaka",
+      "add": "Ongeza kipengele",
+      "edit": "Hariri kipengele",
+      "dialog_text": "Msimbo hutolewa na mfumo. Aina na hali ya kisheria hufungwa kipengele kikishaanza kutumika.",
+      "name_placeholder": "mf. Posho ya nyumba",
+      "authority_placeholder": "mf. TRA, NSSF, NHIF",
+      "kind_fixed": "Aina haiwezi kubadilishwa tena kwa sababu kipengele kinatumika.",
+      "statutory_text": "Makato ya kisheria hukokotolewa kutoka viwango vilivyochapishwa. Acha hiki kimezimwa kwa mikopo, ada za chama na makato mengine yaliyokubaliwa.",
+      "counts_in": "Inahesabiwa kwenye",
+      "tax_deductible_text": "Hukatwa kwenye mapato yanayotozwa kodi kabla ya PAYE, kama michango ya pensheni.",
+      "calc_order_text": "Namba ndogo hukokotolewa kwanza. PAYE hufanyika baada ya makato yanayopunguza mapato yanayotozwa kodi.",
+      "active_text": "Vipengele visivyotumika haviwezi kupewa wafanyakazi wala mikataba.",
+      "per_employee": "Huwekwa kwa mfanyakazi au mkataba",
+      "per_employee_deduction": "Huwekwa kwa kila mfanyakazi",
+      "details": "Maelezo",
+      "how_paid": "Jinsi kinavyolipwa",
+      "how_paid_earning": "Kiasi kinatoka kwenye posho za mkataba zilizounganishwa na kipengele hiki, au vipengele vya malipo kwenye kichupo cha Malipo cha mfanyakazi.",
+      "how_paid_deduction": "Kiasi kinatoka kwenye vipengele vya malipo kwenye kichupo cha Malipo cha kila mfanyakazi. Mkopo unaweza kuwa na jumla ili uone kilichobaki.",
+      "delete_title": "Futa {{name}}?",
+      "delete_text": "Ni kipengele ambacho hakijawahi kuchapishwa, kutolewa wala kuunganishwa tu kinachoweza kufutwa. Kiwango chake cha rasimu kinafutwa pamoja nacho.",
+      "account_default": "Chaguo-msingi kutoka mipangilio",
+      "accounts_text": "Mahali mzunguko uliowekwa unapoandika kipengele hiki. Acha wazi kutumia akaunti chaguo-msingi za mipangilio.",
+      "accounts_benefit": "Manufaa yasiyo ya fedha hayalipwi kwa fedha, kwa hiyo hayaingii kwenye jarida."
+    },
+    "templates": {
+      "open": "Ongeza kutoka kiolezo",
+      "title": "Violezo vya kisheria (Tanzania Bara)",
+      "text": "Kila kiolezo huongeza kipengele chenye kiwango cha rasimu. Hakuna kinachotumika kwenye mshahara hadi mwenye haki ya kuidhinisha akague takwimu na kuchapisha kiwango.",
+      "check": "Takwimu hizi ni mwanzo tu. Kagua kila moja dhidi ya Sheria ya Fedha ya sasa na matangazo ya mfuko husika kabla ya kuchapisha.",
+      "figures": "Takwimu za rasimu",
+      "source": "Mahali pa kukagua",
+      "add": "Ongeza",
+      "added": "Imeongezwa"
+    },
+    "rates": {
+      "title": "Matoleo ya viwango",
+      "text": "Kila toleo hutumika kuanzia tarehe yake hadi toleo jipya lichapishwe. Matoleo yaliyochapishwa hayawezi kubadilishwa.",
+      "empty": "Bado hakuna viwango. Ongeza kiwango cha rasimu, kisha ukichapishe.",
+      "none": "Hakuna kiwango kilichochapishwa",
+      "summary_bands": "Madaraja {{count}} {{base}}",
+      "summary_bands_one": "Daraja {{count}} {{base}}",
+      "summary_percent": "{{parts}} {{base}}",
+      "employee_part": "Mfanyakazi {{value}}",
+      "employer_part": "Mwajiri {{value}}",
+      "statuses": {
+        "DRAFT": "Rasimu",
+        "UPCOMING": "Inakuja",
+        "IN_FORCE": "Inatumika",
+        "ENDED": "Imekwisha"
+      },
+      "add": "Ongeza kiwango cha rasimu",
+      "edit": "Hariri kiwango cha rasimu",
+      "dialog_text": "Kiwango cha rasimu cha {{name}}. Hakitumiki kwenye mshahara hadi kichapishwe.",
+      "version": "Toleo",
+      "period": "Kipindi",
+      "figures": "Viwango",
+      "limits": "Mipaka",
+      "open_ended": "wazi",
+      "no_source": "Bado hakuna chanzo",
+      "published_by": "Kimechapishwa na {{name}}",
+      "drafted_by": "Rasimu ya {{name}}",
+      "publish": "Chapisha",
+      "publish_title": "Chapisha {{name}} v{{version}}?",
+      "publish_text": "Kinatumika kuanzia {{date}} na kufunga toleo lililotangulia. Kiwango kilichochapishwa hakiwezi kuhaririwa wala kufutwa.",
+      "delete_title": "Futa rasimu v{{version}}?",
+      "delete_text": "Rasimu inaondolewa. Matoleo yaliyochapishwa hayaguswi.",
+      "bands_text": "Kiwango cha kila daraja kinatumika kwenye sehemu ya mshahara kati ya kikomo chake cha chini na cha daraja linalofuata.",
+      "band_from": "Kuanzia",
+      "band_to": "Hadi",
+      "band_rate": "Kiwango (%)",
+      "band_above": "na zaidi",
+      "add_band": "Ongeza daraja",
+      "remove_band": "Ondoa daraja",
+      "min_short": "chini {{value}}",
+      "max_short": "juu {{value}}",
+      "min_headcount_short": "kuanzia wafanyakazi {{count}}",
+      "min_headcount_short_one": "kuanzia mfanyakazi {{count}}",
+      "source_text": "Sheria, gazeti la serikali au tangazo ambalo takwimu zimetoka. Linahitajika kabla ya kuchapisha.",
+      "source_placeholder": "mf. Sheria ya Kodi ya Mapato, Jedwali la Kwanza (Sheria ya Fedha 2026)"
+    },
+    "items": {
+      "title": "Vipengele vya malipo vya mfanyakazi",
+      "text": "Posho, makato, mikopo na usajili unaomhusu mfanyakazi huyu juu ya mkataba.",
+      "add": "Ongeza kipengele",
+      "edit": "Hariri kipengele",
+      "dialog_text": "Chagua kipengele. Vipengele vya kisheria vinavyomhusu kila mtu huongezwa na mfumo wenyewe.",
+      "component": "Kipengele",
+      "amount": "Kiasi",
+      "amount_per_period": "Kiasi kwa mwezi",
+      "total_amount": "Jumla ya kurejesha",
+      "reference": "Kumbukumbu",
+      "reference_placeholder": "mf. namba ya mkataba wa mkopo",
+      "membership_number": "Namba ya uanachama",
+      "start": "Inaanza",
+      "end": "Inaisha",
+      "from_rate": "Kutoka kiwango",
+      "of_total": "kati ya {{total}}",
+      "empty": "Hakuna vipengele vya malipo.",
+      "enrolment_text": "Inamsajili mfanyakazi. Kiasi kinatoka kwenye kiwango kilichochapishwa cha kipengele.",
+      "kind_text": {
+        "EARNING": "Hulipwa kila mwezi kati ya tarehe hizi.",
+        "BENEFIT": "Huhesabiwa kila mwezi kati ya tarehe hizi lakini hailipwi.",
+        "DEDUCTION": "Hukatwa kila mwezi kati ya tarehe hizi. Weka jumla kwa mkopo ili kufuatilia kilichobaki."
+      },
+      "delete_title": "Futa {{name}}?",
+      "delete_text": "Kipengele kinaondolewa kwenye mshahara wa mfanyakazi huyu.",
+      "recovered_of": "{{recovered}} kati ya {{total}} zimerejeshwa"
+    },
+    "preview": {
+      "title": "Hakiki ya hati ya mshahara",
+      "text": "Imekokotolewa kutoka mkataba, vipengele vya malipo na viwango vilivyochapishwa vya mwezi huo. Hakuna kinachohifadhiwa.",
+      "not_employed": "Hakuwa ameajiriwa mwezi huu."
+    },
+    "payslip": {
+      "basic": "Mshahara wa msingi",
+      "in_kind": "Bila fedha",
+      "basis_percent": "{{rate}} ya {{base}}",
+      "basis_bands": "Madaraja kwenye {{base}}",
+      "basis_fixed": "Kiasi maalum",
+      "limited": "kikomo kimetumika",
+      "item": "Kipengele",
+      "basis": "Msingi",
+      "amount": "Kiasi ({{currency}})",
+      "earnings": "Mapato",
+      "deductions": "Makato",
+      "employer": "Michango ya mwajiri",
+      "none": "Hakuna",
+      "total_earnings": "Jumla ya mapato",
+      "total_deductions": "Jumla ya makato",
+      "total_employer": "Jumla ya michango ya mwajiri",
+      "net": "Mshahara halisi",
+      "employer_cost": "Gharama kwa mwajiri",
+      "bases": {
+        "basic": "Msingi",
+        "gross": "Jumla",
+        "taxable": "Inayotozwa kodi",
+        "pensionable": "Ya pensheni",
+        "wcf": "Msingi wa WCF",
+        "sdl": "Msingi wa SDL"
+      },
+      "prorated": "Amelipwa siku {{days}} kati ya {{of}}.",
+      "base": "Msingi",
+      "total": "Jumla"
+    },
+    "warnings": {
+      "title": "Kagua kabla ya kulipa",
+      "NO_CONTRACT": "Hakuna mkataba unaotumika, kwa hiyo hakuna mshahara wa msingi.",
+      "FREQUENCY_NOT_MONTHLY": "Mkataba unalipa kwa {{subject}}, kwa hiyo mshahara wa msingi haujajumuishwa kwenye hesabu hii ya mwezi.",
+      "OTHER_CURRENCY": "Mkataba uko kwa {{subject}}, si sarafu ya mishahara.",
+      "UNMAPPED_ALLOWANCE": "{{subject}} haijaunganishwa na kipengele cha malipo, kwa hiyo inachukuliwa kuwa inatozwa kodi.",
+      "NO_PENSION_SCHEME": "Hakuna mfuko wa pensheni kwenye taarifa za mfanyakazi.",
+      "NO_PENSION_NUMBER": "Hakuna namba ya uanachama wa pensheni kwenye taarifa za mfanyakazi.",
+      "NO_TIN": "Hakuna TIN kwenye taarifa za mfanyakazi.",
+      "NO_BANK_ACCOUNT": "Hakuna akaunti ya benki kwenye taarifa za mfanyakazi.",
+      "NEGATIVE_NET": "Makato ni zaidi ya mapato.",
+      "NO_RATE": "{{subject}} haina kiwango kilichochapishwa kwa mwezi huu na imeachwa.",
+      "NET_CHANGE": "Mshahara halisi umebadilika {{subject}} ukilinganisha na mwezi wa mwisho uliowekwa.",
+      "LOAN_FINAL_INSTALMENT": "{{subject}}: awamu ya mwisho, ndogo kuliko kawaida."
+    },
+    "register": {
+      "title": "Rejista ya mishahara",
+      "subtitle": "Kiasi ambacho kila mfanyakazi angelipwa kwa mwezi, kutoka mikataba, vipengele vya malipo na viwango vilivyochapishwa. Hakuna kinachohifadhiwa hapa; mzunguko wa mishahara hukokotoa na kuhifadhi mwezi.",
+      "period": "Mwezi",
+      "setup_warnings": "Mipangilio ya kukamilisha",
+      "summary": "{{from}} hadi {{to}}",
+      "summary_text": "Wafanyakazi {{count}}, kiasi kwa {{currency}}",
+      "summary_text_one": "Mfanyakazi {{count}}, kiasi kwa {{currency}}",
+      "employees": "Wafanyakazi",
+      "employee": "Mfanyakazi",
+      "totals": {
+        "gross": "Jumla",
+        "deductions": "Makato",
+        "net": "Halisi",
+        "employer": "Michango ya mwajiri",
+        "cost": "Gharama"
+      },
+      "with_warnings": "Wafanyakazi {{count}} wanahitaji kukaguliwa. Bofya safu kuona hati ya mshahara.",
+      "with_warnings_one": "Mfanyakazi {{count}} anahitaji kukaguliwa. Bofya safu kuona hati ya mshahara.",
+      "click_row": "Bofya safu kuona hati ya mshahara.",
+      "days": "siku {{days}}/{{of}}",
+      "empty": "Hakuna aliyeajiriwa mwezi huu.",
+      "by_component": "Kwa kipengele",
+      "count": "Wafanyakazi",
+      "simulation_note": "Hakuna kilichowekwa wala kulipwa hapa. Anzisha mzunguko wa mishahara kupitisha mwezi kwenye idhini."
+    },
+    "history": {
+      "title": "Hati za mishahara",
+      "text": "Miezi iliyolipwa kupitia mizunguko iliyowekwa. Bofya safu kupata hati ya kuchapisha.",
+      "empty": "Bado hakuna hati za mishahara zilizowekwa."
+    },
+    "payslip_page": {
+      "back": "Rudi {{run}}",
+      "heading": "Hati ya mshahara ya {{period}}",
+      "position": "Cheo",
+      "contract": "Mkataba",
+      "period": "Kipindi",
+      "not_final": "Mzunguko huu bado haujawekwa, kwa hiyo hati hii bado inaweza kubadilika.",
+      "footer": "Mzunguko wa mishahara {{run}}. Takwimu ni kama zilivyokokotolewa kwa mzunguko na hazibadiliki baadaye."
+    },
+    "runs": {
+      "title": "Mizunguko ya mishahara",
+      "subtitle": "Kila mwezi hukokotolewa, hukaguliwa, huidhinishwa, huwekwa kwenye vitabu kisha huwekwa kuwa umelipwa. Hati za mishahara hufungwa mzunguko unapowasilishwa.",
+      "new": "Mzunguko mpya",
+      "new_text": "Hukokotoa mshahara wa kila mfanyakazi kwa mwezi kutoka mikataba, vipengele vya malipo na viwango vilivyochapishwa leo. Unaweza kukokotoa upya hadi utakapowasilisha.",
+      "calculate": "Kokotoa",
+      "period_help": "Mzunguko mmoja kwa mwezi. Mwezi uliobatilishwa au kusitishwa unaweza kuendeshwa tena.",
+      "pick_month": "Chagua mwezi.",
+      "empty": "Bado hakuna mizunguko ya mishahara.",
+      "back": "Mizunguko yote",
+      "approvals_of": "Idhini {{count}} kati ya {{of}}",
+      "approvals_of_one": "Idhini {{count}} kati ya {{of}}",
+      "recalculate": "Kokotoa upya",
+      "calculated_hint": "Kagua hati za mishahara na tahadhari hapa chini. Mikataba, vipengele vya malipo au viwango vikibadilika, kokotoa upya kabla ya kuwasilisha; mzunguko usiolingana tena na taarifa zake hauwezi kuwasilishwa.",
+      "totals": "Jumla",
+      "no_flags": "Hakuna hati ya mshahara yenye tahadhari.",
+      "details": "Maelezo ya mzunguko",
+      "payslips_text": "Bofya safu kupata hati ya kuchapisha.",
+      "search": "Tafuta kwa jina au namba",
+      "net_pay": "Mshahara halisi",
+      "journal_none": "Jarida huandikwa mzunguko unapowekwa kwenye vitabu.",
+      "journal_posted": "Jarida la kuweka",
+      "journal_reversal": "Jarida la kubatilisha",
+      "journal_text": "Jumla kwa kila akaunti kwa mwezi. Debiti ni sawa na krediti.",
+      "download_csv": "Pakua CSV",
+      "statutory_none": "Hakuna kipengele cha kisheria kilichotumika kwenye mzunguko huu.",
+      "statutory_total": "Wafanyakazi {{count}}, jumla {{currency}} {{total}}",
+      "statutory_total_one": "Mfanyakazi {{count}}, jumla {{currency}} {{total}}",
+      "bank_text": "Mshahara halisi kwenda akaunti ya kila mfanyakazi, kama ilivyorekodiwa mzunguko ulipokokotolewa.",
+      "bank_missing": "Wafanyakazi {{count}} hawana akaunti ya benki kwenye kumbukumbu.",
+      "bank_missing_one": "Mfanyakazi {{count}} hana akaunti ya benki kwenye kumbukumbu.",
+      "no_account": "Hakuna akaunti",
+      "reference_required": "Weka kumbukumbu ya malipo.",
+      "statuses": {
+        "CALCULATED": "Imekokotolewa",
+        "UNDER_REVIEW": "Inakaguliwa",
+        "APPROVED": "Imeidhinishwa",
+        "POSTED": "Imewekwa",
+        "PAID": "Imelipwa",
+        "REVERSED": "Imebatilishwa",
+        "CANCELLED": "Imesitishwa"
+      },
+      "actions": {
+        "CALCULATED": "Imekokotolewa",
+        "RECALCULATED": "Imekokotolewa upya",
+        "SUBMITTED": "Imewasilishwa",
+        "APPROVED": "Imeidhinishwa",
+        "FULLY_APPROVED": "Idhini ya mwisho",
+        "RETURNED": "Imerudishwa",
+        "POSTED": "Imewekwa",
+        "PAID": "Imelipwa",
+        "REVERSED": "Imebatilishwa",
+        "CANCELLED": "Imesitishwa"
+      },
+      "tabs": {
+        "payslips": "Hati za mishahara",
+        "components": "Vipengele",
+        "journal": "Jarida",
+        "statutory": "Ratiba za kisheria",
+        "bank": "Ratiba ya benki",
+        "history": "Historia"
+      },
+      "fields": {
+        "period": "Mwezi",
+        "year": "Mwaka",
+        "last_step": "Hatua ya mwisho",
+        "run_number": "Namba ya mzunguko",
+        "dates": "Tarehe",
+        "calculated": "Imekokotolewa",
+        "submitted": "Imewasilishwa",
+        "approvals": "Idhini",
+        "posted": "Imewekwa",
+        "paid": "Imelipwa",
+        "reversed": "Imebatilishwa",
+        "cancelled": "Imesitishwa",
+        "warnings": "Tahadhari",
+        "account": "Akaunti",
+        "debit": "Debiti",
+        "credit": "Krediti",
+        "employee_number": "Namba ya mfanyakazi",
+        "tin": "TIN",
+        "pension_number": "Namba ya pensheni",
+        "membership": "Namba ya uanachama",
+        "employee_share": "Mfanyakazi",
+        "employer_share": "Mwajiri",
+        "bank": "Benki",
+        "branch": "Tawi",
+        "account_name": "Jina la akaunti",
+        "account_number": "Namba ya akaunti",
+        "when": "Lini",
+        "action": "Hatua",
+        "by": "Na",
+        "paid_on": "Imelipwa tarehe",
+        "reference": "Kumbukumbu ya malipo",
+        "note": "Maelezo"
+      },
+      "steps": {
+        "submit": {
+          "title": "Wasilisha kwa idhini",
+          "action": "Wasilisha",
+          "text": "{{period}}: wafanyakazi {{count}}, mshahara halisi {{currency}} {{net}}. Waidhinishaji wataarifiwa, na hati za mishahara haziwezi kubadilika mpaka mzunguko urudishwe."
+        },
+        "approve": {
+          "title": "Idhinisha mzunguko",
+          "action": "Idhinisha",
+          "text": "Idhinisha {{period}}: mshahara halisi {{currency}} {{net}} kwa wafanyakazi {{count}}."
+        },
+        "return": {
+          "title": "Rudisha mzunguko",
+          "action": "Rudisha",
+          "text": "Rudisha {{period}} ili ukokotolewe upya. Idhini zilizotolewa hadi sasa zinafutwa."
+        },
+        "post": {
+          "title": "Weka mzunguko kwenye vitabu",
+          "action": "Weka",
+          "text": "Huandika jarida la {{period}} na kufunga takwimu. Baada ya hapo mzunguko unaweza kubatilishwa tu."
+        },
+        "reverse": {
+          "title": "Batilisha mzunguko",
+          "action": "Batilisha",
+          "text": "Huandika jarida linalopingana la {{period}} na kuachia mwezi kwa mzunguko mpya. Hakuna kinachofutwa."
+        },
+        "cancel": {
+          "title": "Sitisha mzunguko",
+          "action": "Sitisha mzunguko",
+          "text": "Husitisha mzunguko wa {{period}}. Unabaki kwenye orodha kama umesitishwa, na mwezi unaweza kuendeshwa tena."
+        },
+        "paid": {
+          "title": "Weka kuwa umelipwa",
+          "action": "Weka umelipwa",
+          "text": "Rekodi lini mshahara halisi wa {{currency}} {{net}} ulitoka, pamoja na kumbukumbu ya benki au ya kundi."
+        }
+      }
+    }
+  },
+  "month_picker": {
+    "placeholder": "Chagua mwezi",
+    "previous_year": "Mwaka uliopita",
+    "next_year": "Mwaka ujao"
+  },
+  "pdf": {
+    "download": "Pakua PDF",
+    "print": "Chapisha",
+    "failed": "PDF haikuweza kutengenezwa. Jaribu tena."
+  },
+  "salary": {
+    "title": "Historia ya mshahara",
+    "text": "Mfanyakazi alilipwa kiasi gani na kuanzia lini.",
+    "current": "Sasa {{amount}} kwa mwezi, tangu {{date}}.",
+    "record": "Rekodi mshahara wa awali",
+    "edit": "Hariri rekodi ya mshahara",
+    "dialog_text": "Kwa mishahara ya kabla ya mkataba wa kwanza wa mfanyakazi kwenye mfumo, kutoka kwenye mafaili ya zamani au mfumo wa mishahara uliopita. Mabadiliko ya baadaye yanatoka kwenye marekebisho ya mkataba.",
+    "empty": "Bado hakuna mshahara uliorekodiwa. Utaonekana mkataba ukianza kutumika.",
+    "footnote": "Nyongeza na mabadiliko mengine hufanywa kwa kurekebisha mkataba; huonekana hapa toleo jipya likianza kutumika.",
+    "until": "hadi {{date}}",
+    "to_date": "hadi sasa",
+    "upcoming": "bado haujaanza kutumika",
+    "allowances": "+ posho {{amount}}",
+    "step": "ngazi {{step}}",
+    "new_contract": "Mkataba mpya",
+    "amendment": "Marekebisho ya mkataba",
+    "recorded": "Imerekodiwa",
+    "signed": "Umesainiwa",
+    "delete_title": "Futa rekodi hii ya mshahara?",
+    "delete_text": "Mshahara uliorekodiwa kuanzia {{date}} utaondolewa kwenye historia.",
+    "grade_placeholder": "mf. TGS D",
+    "reason_placeholder": "mf. Nyongeza ya mwaka",
+    "fields": {
+      "period": "Kuanzia",
+      "basic": "Mshahara wa msingi",
+      "change": "Mabadiliko",
+      "grade": "Daraja",
+      "reason": "Sababu",
+      "source": "Chanzo",
+      "effective_from": "Kuanzia tarehe",
+      "currency": "Sarafu",
+      "position": "Cheo",
+      "note": "Maelezo"
+    },
+    "changes": {
+      "START": "—",
+      "INCREASE": "Nyongeza",
+      "DECREASE": "Punguzo",
+      "REGRADE": "Daraja jipya, malipo yale yale",
+      "CURRENCY": "Sarafu imebadilika"
+    },
+    "errors": {
+      "amount": "Weka kiasi zaidi ya sifuri, chenye desimali zisizozidi mbili.",
+      "currency": "Tumia msimbo wa herufi tatu kama TZS."
+    }
+  },
+  "form": {
+    "this_field": "Sehemu hii"
   }
 }
