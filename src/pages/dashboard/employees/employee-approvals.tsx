@@ -11,6 +11,7 @@ import type { ColumnDef } from "@tanstack/react-table"
 import { CheckIcon, XIcon } from "lucide-react"
 import { toast } from "sonner"
 
+import { WaitingFor } from "@/components/approval-panel"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
@@ -147,7 +148,12 @@ function DecisionDialog({
 
 const EmployeeApprovalsPage = () => {
   const { t } = useTranslation()
-  const { requests, status } = useLoaderData() as ApprovalsData
+  const { requests, status, approvals } = useLoaderData() as ApprovalsData
+  // The approval flow says who decides; requests from before flows existed
+  // fall back to the permission.
+  const decides = (r: ChangeRequest) =>
+    r.status === "PENDING" &&
+    (approvals[r.uniqueId] ? approvals[r.uniqueId].canDecide : r.canDecide)
   const navigation = useNavigation()
   const revalidator = useRevalidator()
   const [, setParams] = useSearchParams()
@@ -254,6 +260,17 @@ const EmployeeApprovalsPage = () => {
         )
       },
     },
+    ...(status === "PENDING"
+      ? [
+          {
+            id: "waiting",
+            header: t("approvals.waiting_for"),
+            cell: ({ row }) => (
+              <WaitingFor approval={approvals[row.original.uniqueId]} />
+            ),
+          } satisfies ColumnDef<ChangeRequest>,
+        ]
+      : []),
     {
       id: "actions",
       header: () => <div className="text-right">{t("rbac.actions")}</div>,
@@ -262,7 +279,7 @@ const EmployeeApprovalsPage = () => {
         if (r.status !== "PENDING") return null
         return (
           <div className="flex justify-end gap-2 whitespace-nowrap">
-            {r.canDecide && (
+            {decides(r) && (
               <>
                 <Button
                   size="sm"
@@ -281,7 +298,7 @@ const EmployeeApprovalsPage = () => {
                 </Button>
               </>
             )}
-            {r.canCancel && !r.canDecide && (
+            {r.canCancel && !decides(r) && (
               <Button size="sm" variant="ghost" onClick={() => withdraw(r)}>
                 {t("employees.approvals.withdraw")}
               </Button>

@@ -145,7 +145,7 @@ export function PayComponentDialog({
       name: component?.name ?? "",
       kind: component?.kind ?? "EARNING",
       isStatutory: component?.isStatutory ?? false,
-      taxable: component?.taxable ?? true,
+      taxable: component?.taxable ?? false,
       pensionable: component?.pensionable ?? false,
       wcfApplicable: component?.wcfApplicable ?? true,
       sdlApplicable: component?.sdlApplicable ?? true,
@@ -225,15 +225,7 @@ export function PayComponentDialog({
       isSubmitting={form.formState.isSubmitting}
       wide
     >
-      <div className="grid gap-4 sm:grid-cols-[1fr_2fr]">
-        <TextField
-          control={control}
-          name="code"
-          label={t("organisation.fields.code")}
-          readOnly
-          disabled
-          placeholder={t("organisation.code_generated")}
-        />
+      <div className="grid gap-4">
         <TextField
           control={control}
           name="name"

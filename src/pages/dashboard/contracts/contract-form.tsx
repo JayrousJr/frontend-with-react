@@ -342,7 +342,7 @@ const ContractFormPage = () => {
     { value: "", label: t("contracts.form.no_component") },
     ...payComponents.map((c) => ({
       value: c.uniqueId,
-      label: `${c.name} (${c.code})`,
+      label: c.name,
     })),
   ]
   const schema = useSchema(data)

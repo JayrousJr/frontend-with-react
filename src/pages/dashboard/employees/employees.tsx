@@ -16,6 +16,7 @@ import { useAuth } from "@/context/auth-context"
 import { formatCalendarDate } from "@/lib/format"
 import { PERMISSIONS, hasPermission } from "@/lib/permissions"
 import { ROUTES } from "@/routes/routeConstants"
+import { importPath } from "../imports/utils"
 import {
   EMPLOYEE_SORTS,
   EMPLOYEE_STATUSES,
@@ -136,9 +137,9 @@ const EmployeesPage = () => {
         {canManage && (
           <div className="flex gap-2">
             <Button variant="outline" asChild>
-              <Link to={ROUTES.EMPLOYEE_IMPORT}>
+              <Link to={importPath("EMPLOYEES")}>
                 <FileUpIcon />
-                {t("employees.import.title")}
+                {t("employees.import_button")}
               </Link>
             </Button>
             <Button asChild>

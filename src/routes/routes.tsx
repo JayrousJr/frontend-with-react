@@ -4,6 +4,7 @@ import { useAuth } from "@/context/auth-context"
 import AuthLayout from "@/layouts/auth-layout"
 import DashboardLayout from "@/layouts/dashboard-layout"
 import { createBrowserRouter, Navigate } from "react-router"
+import { setRouteTree } from "./route-tree"
 import { ROUTES, AUTH_ROUTES } from "./routeConstants"
 import ProtectedRoute from "./protected-route"
 import PublicOnlyRoute from "./public-only-route"
@@ -24,7 +25,6 @@ import {
   employeeFormLoader,
   employeeLoader,
   employeesLoader,
-  importLoader,
   type EmployeeData,
   type EmployeeFormData,
 } from "@/pages/dashboard/employees/loader"
@@ -43,6 +43,28 @@ import {
   type ExitFormData,
 } from "@/pages/dashboard/exits/loader"
 import type { ExitData } from "@/pages/dashboard/exits/loader"
+import {
+  leaveBalancesLoader,
+  leaveCalendarLoader,
+  leaveRequestLoader,
+  leaveRequestsLoader,
+  leaveTypeLoader,
+  leaveTypesLoader,
+} from "@/pages/dashboard/leave/loader"
+import type { LeaveRequest, LeaveType } from "@/services/leave"
+import { flowsLoader, inboxLoader } from "@/pages/dashboard/approvals/loader"
+import {
+  importLoader,
+  importsLoader,
+  type ImportData,
+} from "@/pages/dashboard/imports/loader"
+import {
+  rosterLoader,
+  rostersLoader,
+  shiftSetupLoader,
+  swapsLoader,
+  type RosterData,
+} from "@/pages/dashboard/shifts/loader"
 import {
   payComponentLoader,
   payComponentsLoader,
@@ -272,16 +294,6 @@ export const routes = createBrowserRouter([
                 ),
                 children: [
                   {
-                    path: ROUTES.EMPLOYEE_IMPORT,
-                    handle: { title: () => i18n.t("employees.import.title") },
-                    loader: withSession(importLoader),
-                    lazy: () =>
-                      lazyPage(
-                        () =>
-                          import("@/pages/dashboard/employees/employee-import")
-                      ),
-                  },
-                  {
                     path: ROUTES.EMPLOYEE_NEW,
                     handle: { title: () => i18n.t("employees.add") },
                     loader: withSession(employeeFormLoader),
@@ -449,6 +461,159 @@ export const routes = createBrowserRouter([
             ],
           },
 
+          /** Leave (backend requires leave.read; recording needs leave.manage) */
+          {
+            element: (
+              <PermissionRoute requiredPermissions={[PERMISSIONS.LEAVE.READ]} />
+            ),
+            children: [
+              {
+                path: ROUTES.LEAVE,
+                handle: { title: () => i18n.t("leave.title") },
+                loader: withSession(leaveRequestsLoader),
+                lazy: () =>
+                  lazyPage(
+                    () => import("@/pages/dashboard/leave/leave-requests")
+                  ),
+              },
+              {
+                path: ROUTES.LEAVE_CALENDAR,
+                handle: { title: () => i18n.t("leave.calendar.title") },
+                loader: withSession(leaveCalendarLoader),
+                lazy: () =>
+                  lazyPage(
+                    () => import("@/pages/dashboard/leave/leave-calendar")
+                  ),
+              },
+              {
+                path: ROUTES.LEAVE_BALANCES,
+                handle: { title: () => i18n.t("leave.balances.title") },
+                loader: withSession(leaveBalancesLoader),
+                lazy: () =>
+                  lazyPage(
+                    () => import("@/pages/dashboard/leave/leave-balances")
+                  ),
+              },
+              {
+                path: ROUTES.LEAVE_TYPES,
+                handle: { title: () => i18n.t("leave.types.title") },
+                loader: withSession(leaveTypesLoader),
+                lazy: () =>
+                  lazyPage(() => import("@/pages/dashboard/leave/leave-types")),
+              },
+              {
+                path: ROUTES.LEAVE_TYPE,
+                handle: {
+                  title: (data: unknown) =>
+                    (data as LeaveType | undefined)?.name,
+                },
+                loader: withSession(leaveTypeLoader),
+                lazy: () =>
+                  lazyPage(() => import("@/pages/dashboard/leave/leave-type")),
+              },
+              {
+                path: ROUTES.LEAVE_DETAILS,
+                handle: {
+                  title: (data: unknown) =>
+                    (data as LeaveRequest | undefined)?.number,
+                },
+                loader: withSession(leaveRequestLoader),
+                lazy: () =>
+                  lazyPage(
+                    () => import("@/pages/dashboard/leave/leave-request")
+                  ),
+              },
+            ],
+          },
+
+          /** Approvals: anyone's inbox; setting flows up needs approvals.configure */
+          {
+            path: ROUTES.APPROVALS,
+            handle: { title: () => i18n.t("approvals.inbox.title") },
+            loader: withSession(inboxLoader),
+            lazy: () =>
+              lazyPage(() => import("@/pages/dashboard/approvals/inbox")),
+          },
+          {
+            element: (
+              <PermissionRoute
+                requiredPermissions={[PERMISSIONS.APPROVALS.CONFIGURE]}
+              />
+            ),
+            children: [
+              {
+                path: ROUTES.APPROVAL_FLOWS,
+                handle: { title: () => i18n.t("approvals.flows.title") },
+                loader: withSession(flowsLoader),
+                lazy: () =>
+                  lazyPage(() => import("@/pages/dashboard/approvals/flows")),
+              },
+            ],
+          },
+
+          /** Imports (each kind checks its own permission on the server) */
+          {
+            path: ROUTES.IMPORTS,
+            handle: { title: () => i18n.t("imports.title") },
+            loader: withSession(importsLoader),
+            lazy: () =>
+              lazyPage(() => import("@/pages/dashboard/imports/imports")),
+          },
+          {
+            path: ROUTES.IMPORT,
+            handle: {
+              title: (data: unknown) =>
+                (data as ImportData | undefined)?.info.title,
+            },
+            loader: withSession(importLoader),
+            lazy: () =>
+              lazyPage(() => import("@/pages/dashboard/imports/import")),
+          },
+
+          /** Shifts (backend requires shifts.read; planning needs shifts.manage) */
+          {
+            element: (
+              <PermissionRoute
+                requiredPermissions={[PERMISSIONS.SHIFTS.READ]}
+              />
+            ),
+            children: [
+              {
+                path: ROUTES.SHIFT_ROSTERS,
+                handle: { title: () => i18n.t("shifts.rosters.title") },
+                loader: withSession(rostersLoader),
+                lazy: () =>
+                  lazyPage(() => import("@/pages/dashboard/shifts/rosters")),
+              },
+              {
+                path: ROUTES.ROSTER,
+                handle: {
+                  title: (data: unknown) =>
+                    (data as RosterData | undefined)?.roster.orgUnit.name,
+                },
+                loader: withSession(rosterLoader),
+                lazy: () =>
+                  lazyPage(() => import("@/pages/dashboard/shifts/roster")),
+              },
+              {
+                path: ROUTES.SHIFT_SWAPS,
+                handle: { title: () => i18n.t("shifts.swaps.title") },
+                loader: withSession(swapsLoader),
+                lazy: () =>
+                  lazyPage(() => import("@/pages/dashboard/shifts/swaps")),
+              },
+              {
+                path: ROUTES.SHIFT_SETUP,
+                handle: { title: () => i18n.t("shifts.setup.title") },
+                loader: withSession(shiftSetupLoader),
+                lazy: () =>
+                  lazyPage(
+                    () => import("@/pages/dashboard/shifts/shift-setup")
+                  ),
+              },
+            ],
+          },
+
           /** Exits (backend requires exits.read; starting one needs exits.manage) */
           {
             element: (
@@ -577,3 +742,5 @@ export const routes = createBrowserRouter([
     element: <Navigate to={ROUTES.NOT_FOUND} replace />,
   },
 ])
+
+setRouteTree(routes.routes)

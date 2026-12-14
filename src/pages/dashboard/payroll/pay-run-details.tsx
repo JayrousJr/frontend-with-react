@@ -22,6 +22,8 @@ import {
 } from "lucide-react"
 import { toast } from "sonner"
 
+import { ApprovalPanel } from "@/components/approval-panel"
+import { useApproval } from "@/hooks/use-approval"
 import { DetailTable } from "@/components/detail-table"
 import { FormDialog } from "@/components/form/form-kit"
 import { Badge } from "@/components/ui/badge"
@@ -90,7 +92,21 @@ const STEP_ICONS: Record<PayRunStep, React.ComponentType> = {
 
 const PayRunDetailsPage = () => {
   const { t } = useTranslation()
-  const run = useLoaderData() as PayRunDetail
+  const loaded = useLoaderData() as PayRunDetail
+  const approval = useApproval("PAY_RUN", loaded.uniqueId, loaded)
+  // In review, the approval flow says who decides; runs submitted before
+  // flows existed, and approved runs being sent back, use the permission.
+  const reviewing = loaded.status === "UNDER_REVIEW"
+  const decides = approval === null ? loaded.canApprove : !!approval?.canDecide
+  const run = {
+    ...loaded,
+    canApprove: reviewing && decides,
+    canReturn: reviewing
+      ? approval === null
+        ? loaded.canReturn
+        : decides
+      : loaded.canReturn,
+  }
   const revalidator = useRevalidator()
   const [params, setParams] = useSearchParams()
   const [step, setStep] = useState<PayRunStep | null>(null)
@@ -310,6 +326,8 @@ const PayRunDetailsPage = () => {
         </Card>
       </div>
 
+      <ApprovalPanel approval={approval} />
+
       <Tabs
         value={tab}
         onValueChange={(next) => setParams({ tab: next }, { replace: true })}
@@ -491,7 +509,6 @@ function ComponentsTable({ run }: { run: PayRunDetail }) {
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>{t("organisation.fields.code")}</TableHead>
               <TableHead>{t("payroll.payslip.item")}</TableHead>
               <TableHead>{t("payroll.fields.kind")}</TableHead>
               <TableHead className="text-right">
@@ -505,8 +522,7 @@ function ComponentsTable({ run }: { run: PayRunDetail }) {
           <TableBody>
             {run.components.map((c) => (
               <TableRow key={`${c.section}-${c.code}`}>
-                <TableCell className="font-medium">{c.code}</TableCell>
-                <TableCell>
+                <TableCell className="font-medium">
                   {c.code === BASIC_CODE ? t("payroll.payslip.basic") : c.name}
                 </TableCell>
                 <TableCell>{t(`payroll.sections.${c.section}`)}</TableCell>

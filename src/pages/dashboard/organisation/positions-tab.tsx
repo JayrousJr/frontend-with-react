@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next"
 import type { ColumnDef } from "@tanstack/react-table"
 import { PlusIcon } from "lucide-react"
 
+import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
   Card,
@@ -34,11 +35,13 @@ export function PositionsTab({
       id: "title",
       header: t("organisation.fields.title"),
       cell: ({ row }) => (
-        <div>
-          <div className="font-medium">{row.original.title}</div>
-          <div className="text-xs text-muted-foreground">
-            {row.original.code}
-          </div>
+        <div className="flex flex-wrap items-center gap-2 font-medium">
+          {row.original.title}
+          {row.original.isUnitHead && (
+            <Badge variant="outline">
+              {t("organisation.position.unit_head")}
+            </Badge>
+          )}
         </div>
       ),
     },

@@ -5,7 +5,6 @@ import { toast } from "sonner"
 import { ArrowLeftIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
-import { Checkbox } from "@/components/ui/checkbox"
 import {
   Card,
   CardContent,
@@ -14,15 +13,14 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 import { ComboboxSelect } from "@/components/ui/combobox-select"
-import { Separator } from "@/components/ui/separator"
 import { useAuth } from "@/context/auth-context"
-import {
-  PERMISSIONS,
-  hasPermission,
-  groupPermissionsByDomain,
-} from "@/lib/permissions"
+import { PERMISSIONS, hasPermission } from "@/lib/permissions"
 import { ROUTES } from "@/routes/routeConstants"
-import { assignUserRole, setUserPermissions, type User } from "@/services/users"
+import { assignUserRole, type User } from "@/services/users"
+import { setUserEmployee } from "@/services/approvals"
+import { EmployeePicker } from "@/components/employee-picker"
+import { employeePath } from "../employees/utils"
+import { UserPermissionsCard } from "./user-permissions"
 import {
   fetchRoles,
   fetchAllPermissions,
@@ -32,6 +30,86 @@ import {
 
 type LoaderData = { user: User }
 
+/**
+ * Which employee the account belongs to. Line manager and unit head
+ * approval steps reach people through this link.
+ */
+function EmployeeLinkCard({
+  user,
+  onSaved,
+}: {
+  user: User
+  onSaved: () => void
+}) {
+  const { t } = useTranslation()
+  const [chosen, setChosen] = useState("")
+  const [busy, setBusy] = useState(false)
+
+  async function save(employee: string | null) {
+    setBusy(true)
+    try {
+      toast.success(await setUserEmployee(user.uniqueId, employee))
+      setChosen("")
+      onSaved()
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : t("general_error"))
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>{t("usersPage.employee.title")}</CardTitle>
+        <CardDescription>{t("usersPage.employee.text")}</CardDescription>
+      </CardHeader>
+      <CardContent className="space-y-3">
+        {user.employee ? (
+          <div className="flex flex-wrap items-center gap-3">
+            <Link
+              to={employeePath(user.employee.uniqueId)}
+              className="font-medium hover:underline"
+            >
+              {user.employee.fullName}
+            </Link>
+            <span className="font-mono text-sm text-muted-foreground">
+              {user.employee.employeeNumber}
+            </span>
+            <Button
+              size="sm"
+              variant="outline"
+              disabled={busy}
+              onClick={() => void save(null)}
+            >
+              {t("usersPage.employee.unlink")}
+            </Button>
+          </div>
+        ) : (
+          <p className="text-sm text-muted-foreground">
+            {t("usersPage.employee.none")}
+          </p>
+        )}
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="w-80 max-w-full">
+            <EmployeePicker
+              id="user-employee"
+              value={chosen}
+              onChange={setChosen}
+              exclude={user.employee ? [user.employee.uniqueId] : undefined}
+            />
+          </div>
+          <Button disabled={busy || !chosen} onClick={() => void save(chosen)}>
+            {user.employee
+              ? t("usersPage.employee.change")
+              : t("usersPage.employee.link")}
+          </Button>
+        </div>
+      </CardContent>
+    </Card>
+  )
+}
+
 const UserDetailsPage = () => {
   const { t } = useTranslation()
   const { user: currentUser } = useAuth()
@@ -39,6 +117,9 @@ const UserDetailsPage = () => {
   const revalidator = useRevalidator()
 
   const canManageRoles = hasPermission(currentUser, PERMISSIONS.ROLES.MANAGE)
+  const canLinkEmployee =
+    hasPermission(currentUser, PERMISSIONS.USERS.UPDATE) ||
+    hasPermission(currentUser, PERMISSIONS.APPROVALS.CONFIGURE)
   const canManagePermissions = hasPermission(
     currentUser,
     PERMISSIONS.PERMISSIONS.MANAGE
@@ -52,17 +133,7 @@ const UserDetailsPage = () => {
   const [roles, setRoles] = useState<Role[]>([])
   const [allPermissions, setAllPermissions] = useState<PermissionEntity[]>([])
   const [selectedRole, setSelectedRole] = useState(user.role.name)
-  const [directGrants, setDirectGrants] = useState<Set<string>>(
-    new Set(user.permissions.map((p) => p.name))
-  )
   const [isAssigning, setIsAssigning] = useState(false)
-  const [isSavingGrants, setIsSavingGrants] = useState(false)
-
-  // Loader data changes after revalidation — keep local editors in sync
-  useEffect(() => {
-    setSelectedRole(user.role.name)
-    setDirectGrants(new Set(user.permissions.map((p) => p.name)))
-  }, [user])
 
   useEffect(() => {
     async function load() {
@@ -71,7 +142,7 @@ const UserDetailsPage = () => {
           const res = await fetchRoles({ page: 1, limit: 100 })
           setRoles(res.data)
         }
-        if (canManagePermissions && canReadPermissions) {
+        if (canReadPermissions) {
           setAllPermissions(await fetchAllPermissions())
         }
       } catch (err) {
@@ -93,28 +164,6 @@ const UserDetailsPage = () => {
     } finally {
       setIsAssigning(false)
     }
-  }
-
-  async function handleSaveGrants() {
-    setIsSavingGrants(true)
-    try {
-      const res = await setUserPermissions(user.uniqueId, [...directGrants])
-      toast.success(res.message)
-      revalidator.revalidate()
-    } catch (err) {
-      toast.error(err instanceof Error ? err.message : t("general_error"))
-    } finally {
-      setIsSavingGrants(false)
-    }
-  }
-
-  function toggleGrant(permissionName: string, checked: boolean) {
-    setDirectGrants((prev) => {
-      const next = new Set(prev)
-      if (checked) next.add(permissionName)
-      else next.delete(permissionName)
-      return next
-    })
   }
 
   return (
@@ -183,6 +232,13 @@ const UserDetailsPage = () => {
         </CardContent>
       </Card>
 
+      {canLinkEmployee && (
+        <EmployeeLinkCard
+          user={user}
+          onSaved={() => void revalidator.revalidate()}
+        />
+      )}
+
       {canManageRoles && (
         <Card>
           <CardHeader>
@@ -210,89 +266,15 @@ const UserDetailsPage = () => {
         </Card>
       )}
 
-      {canManagePermissions && allPermissions.length > 0 && (
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between">
-            <div>
-              <CardTitle>{t("rbac.direct_permissions")}</CardTitle>
-              <CardDescription>
-                {t("rbac.direct_permissions_text")}
-              </CardDescription>
-            </div>
-            <Button onClick={handleSaveGrants} disabled={isSavingGrants}>
-              {isSavingGrants ? t("actions.saving") : t("actions.save")}
-            </Button>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            {Object.entries(groupPermissionsByDomain(allPermissions)).map(
-              ([domain, domainPermissions]) => (
-                <div key={domain}>
-                  <p className="mb-1 text-xs font-semibold text-muted-foreground uppercase">
-                    {domain}
-                  </p>
-                  <div className="grid gap-1 sm:grid-cols-2 lg:grid-cols-3">
-                    {domainPermissions.map((permission) => (
-                      <label
-                        key={permission.uniqueId}
-                        className="flex cursor-pointer items-center gap-2 rounded-md p-1.5 text-sm hover:bg-muted"
-                      >
-                        <Checkbox
-                          checked={directGrants.has(permission.name)}
-                          onCheckedChange={(checked) =>
-                            toggleGrant(permission.name, checked === true)
-                          }
-                        />
-                        <code>{permission.name}</code>
-                      </label>
-                    ))}
-                  </div>
-                </div>
-              )
-            )}
-          </CardContent>
-        </Card>
-      )}
-
-      <Card>
-        <CardHeader>
-          <CardTitle>{t("rbac.effective_permissions")}</CardTitle>
-          <CardDescription>
-            {t("rbac.effective_permissions_text")}
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          {user.allPermissions.length === 0 ? (
-            <p className="text-sm text-muted-foreground">
-              {t("rbac.no_permissions")}
-            </p>
-          ) : (
-            <>
-              <div className="flex flex-wrap gap-1.5">
-                {user.allPermissions.map((permission) => (
-                  <Badge key={permission.uniqueId} variant="secondary">
-                    {permission.name}
-                  </Badge>
-                ))}
-              </div>
-              {user.permissions.length > 0 && (
-                <>
-                  <Separator className="my-4" />
-                  <p className="mb-2 text-xs text-muted-foreground">
-                    {t("rbac.direct_permissions")}
-                  </p>
-                  <div className="flex flex-wrap gap-1.5">
-                    {user.permissions.map((permission) => (
-                      <Badge key={permission.uniqueId} variant="outline">
-                        {permission.name}
-                      </Badge>
-                    ))}
-                  </div>
-                </>
-              )}
-            </>
-          )}
-        </CardContent>
-      </Card>
+      <UserPermissionsCard
+        key={`${user.uniqueId}:${user.updatedAt}:${user.permissions
+          .map((p) => p.name)
+          .join(",")}`}
+        user={user}
+        allPermissions={allPermissions}
+        canEdit={canManagePermissions}
+        onSaved={() => void revalidator.revalidate()}
+      />
     </div>
   )
 }

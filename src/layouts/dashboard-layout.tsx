@@ -21,21 +21,24 @@ import {
 } from "@/components/ui/sidebar"
 import { cn } from "@/lib/utils"
 import { Moon, Sun } from "lucide-react"
-import { Outlet, useLocation, useNavigation } from "react-router"
+import { Outlet, useLocation, useMatches, useNavigation } from "react-router"
+import { buildCrumbs } from "@/lib/breadcrumbs"
+import { getRouteTree } from "@/routes/route-tree"
 
 const DashboardLayout = () => {
   const navigation = useNavigation()
   const { pathname } = useLocation()
 
   const isLoading = navigation.state === "loading"
-  const pathSegments = pathname.split("/").filter(Boolean)
-  const breadcrumbs = pathSegments.map((segment, index) => {
-    const href = "/" + pathSegments.slice(0, index + 1).join("/")
-    const label = segment.charAt(0).toUpperCase() + segment.slice(1)
-    return { href, label }
-  })
   const { theme, setTheme } = useTheme()
   const { t } = useTranslation()
+  const matches = useMatches()
+  const breadcrumbs = buildCrumbs(
+    pathname,
+    matches,
+    getRouteTree(),
+    t("breadcrumbs.details")
+  )
   return (
     <div className="min-h-screen">
       <div
@@ -61,16 +64,15 @@ const DashboardLayout = () => {
                       {index > 0 && <BreadcrumbSeparator />}
                       <BreadcrumbItem>
                         {index === breadcrumbs.length - 1 ? (
-                          <BreadcrumbPage className="truncate">
-                            {crumb.label.length > 20
-                              ? crumb.label.substring(0, 6) + "..."
-                              : crumb.label}
+                          <BreadcrumbPage className="block max-w-64 truncate">
+                            {crumb.label}
                           </BreadcrumbPage>
                         ) : (
-                          <BreadcrumbLink href={crumb.href}>
-                            {crumb.label.length > 20
-                              ? crumb.label.substring(0, 6) + "..."
-                              : crumb.label}
+                          <BreadcrumbLink
+                            href={crumb.href}
+                            className="block max-w-48 truncate"
+                          >
+                            {crumb.label}
                           </BreadcrumbLink>
                         )}
                       </BreadcrumbItem>

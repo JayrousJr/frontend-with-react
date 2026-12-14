@@ -1,6 +1,7 @@
 /* eslint-disable react-refresh/only-export-components */
 import * as React from "react"
 import i18next from "i18next"
+import { applyBrand } from "@/lib/brand"
 import { setDisplaySettings } from "@/lib/format"
 import {
   DEFAULT_PUBLIC_SETTINGS,
@@ -30,6 +31,7 @@ export function SettingsProvider({ children }: { children: React.ReactNode }) {
   const apply = React.useCallback((next: PublicSettings) => {
     // Before the re-render, so every date and amount in it uses the new values.
     setDisplaySettings(next)
+    applyBrand(next.primaryColor)
     setSettings(next)
   }, [])
 

@@ -47,6 +47,18 @@ export const PERMISSIONS = {
     REVIEW: "contracts.review",
     APPROVE: "contracts.approve",
   },
+  LEAVE: {
+    READ: "leave.read",
+    MANAGE: "leave.manage",
+    APPROVE: "leave.approve",
+    CONFIGURE: "leave.configure",
+  },
+  SHIFTS: {
+    READ: "shifts.read",
+    MANAGE: "shifts.manage",
+    APPROVE: "shifts.approve",
+    CONFIGURE: "shifts.configure",
+  },
   EXITS: {
     READ: "exits.read",
     MANAGE: "exits.manage",
@@ -56,6 +68,9 @@ export const PERMISSIONS = {
     READ: "payroll.read",
     MANAGE: "payroll.manage",
     APPROVE: "payroll.approve",
+  },
+  APPROVALS: {
+    CONFIGURE: "approvals.configure",
   },
 } as const
 

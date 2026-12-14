@@ -16,8 +16,8 @@ export function AppBrand() {
       <SidebarMenuItem>
         <SidebarMenuButton size="lg" asChild>
           <Link to={ROUTES.DASHBOARD}>
-            <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary">
-              <img src={logo} alt="" className="size-5" />
+            <div className="bg-ransparent flex aspect-square size-6 items-center justify-center rounded-lg">
+              <img src={logo} alt="" className="size-" />
             </div>
             <span className="truncate font-medium">{settings.appName}</span>
           </Link>

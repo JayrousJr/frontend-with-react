@@ -88,6 +88,8 @@ export type Position = {
   effectiveFrom: string
   effectiveTo: string | null
   isOpen: boolean
+  /** Heads its unit: unit head approval steps go to whoever holds it */
+  isUnitHead: boolean
   directReportCount: number
   /** Substantive holders today; acting holders do not count */
   filledCount: number

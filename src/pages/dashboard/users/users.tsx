@@ -1,6 +1,7 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import {
   Link,
+  useNavigate,
   useLoaderData,
   useNavigation,
   useRevalidator,
@@ -9,11 +10,20 @@ import {
 import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
 import type { ColumnDef } from "@tanstack/react-table"
-import { EyeIcon, Trash2Icon } from "lucide-react"
+import { EyeIcon, PlusIcon, Trash2Icon } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
+import { EmployeePicker } from "@/components/employee-picker"
+import { FormDialog } from "@/components/form/form-kit"
+import { ComboboxSelect } from "@/components/ui/combobox-select"
+import { Field, FieldDescription, FieldLabel } from "@/components/ui/field"
+import { Input } from "@/components/ui/input"
+import { DetailTable } from "@/components/detail-table"
+import { fetchEmployee, type Employee } from "@/services/employees"
+import { fetchRoles } from "@/services/roles"
 import {
   Card,
+  CardAction,
   CardContent,
   CardDescription,
   CardHeader,
@@ -33,7 +43,7 @@ import {
 import { useAuth } from "@/context/auth-context"
 import { PERMISSIONS, hasPermission } from "@/lib/permissions"
 import { ROUTES } from "@/routes/routeConstants"
-import { deleteUser, type User } from "@/services/users"
+import { createUser, deleteUser, type User } from "@/services/users"
 
 type LoaderData = {
   users: {
@@ -47,6 +57,149 @@ type LoaderData = {
   }
 }
 
+/**
+ * A new account for an employee. The names come from the employee's record
+ * and the email from their work (or else personal) address; the server
+ * makes a password and emails it to them. Permissions are ticked on the
+ * user's page afterwards.
+ */
+function AddUserDialog({
+  onClose,
+  onCreated,
+}: {
+  onClose: () => void
+  onCreated: (uniqueId: string) => void
+}) {
+  const { t } = useTranslation()
+  const [employee, setEmployee] = useState("")
+  const [person, setPerson] = useState<Employee | null>(null)
+  const [email, setEmail] = useState("")
+  const [roleName, setRoleName] = useState("USER")
+  const [roles, setRoles] = useState<{ value: string; label: string }[]>([])
+  const [busy, setBusy] = useState(false)
+
+  useEffect(() => {
+    let live = true
+    fetchRoles({ page: 1, limit: 100 }, { isActive: true })
+      .then(
+        (page) =>
+          live &&
+          setRoles(page.data.map((r) => ({ value: r.name, label: r.name })))
+      )
+      .catch(() => live && setRoles([{ value: "USER", label: "USER" }]))
+    return () => {
+      live = false
+    }
+  }, [])
+
+  async function choose(uniqueId: string) {
+    setEmployee(uniqueId)
+    setPerson(null)
+    if (!uniqueId) return
+    try {
+      const { employee: found } = await fetchEmployee(uniqueId)
+      setPerson(found)
+      setEmail(found.workEmail ?? found.personalEmail ?? "")
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : t("general_error"))
+    }
+  }
+
+  return (
+    <FormDialog
+      title={t("usersPage.add.title")}
+      description={t("usersPage.add.text")}
+      onClose={onClose}
+      isSubmitting={busy}
+      submitLabel={t("usersPage.add.submit")}
+      onSubmit={async (e) => {
+        e.preventDefault()
+        if (!person || !email.trim()) {
+          toast.error(t("usersPage.add.required"))
+          return
+        }
+        setBusy(true)
+        try {
+          const created = await createUser({
+            employeeUniqueId: employee,
+            email: email.trim(),
+            roleName: roleName || null,
+          })
+          toast.success(created.message)
+          onClose()
+          onCreated(created.uniqueId)
+        } catch (err) {
+          toast.error(err instanceof Error ? err.message : t("general_error"))
+        } finally {
+          setBusy(false)
+        }
+      }}
+    >
+      <Field>
+        <FieldLabel htmlFor="new-user-employee">
+          {t("usersPage.add.employee")}
+        </FieldLabel>
+        <EmployeePicker
+          id="new-user-employee"
+          value={employee}
+          onChange={(v) => void choose(v)}
+        />
+        <FieldDescription>{t("usersPage.add.employee_hint")}</FieldDescription>
+      </Field>
+      {person && (
+        <>
+          <DetailTable
+            rows={[
+              {
+                label: t("usersPage.name"),
+                value: [person.firstName, person.lastName].join(" "),
+              },
+              {
+                label: t("usersPage.add.employee_number"),
+                value: person.employeeNumber,
+              },
+            ]}
+          />
+          <Field>
+            <FieldLabel htmlFor="new-user-email">
+              {t("usersPage.email")}
+            </FieldLabel>
+            <Input
+              id="new-user-email"
+              type="email"
+              autoComplete="off"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+            />
+            <FieldDescription>
+              {person.workEmail || person.personalEmail
+                ? t("usersPage.add.email_hint")
+                : t("usersPage.add.email_missing")}
+            </FieldDescription>
+          </Field>
+          <Field>
+            <FieldLabel htmlFor="new-user-role">
+              {t("usersPage.role")}
+            </FieldLabel>
+            <ComboboxSelect
+              id="new-user-role"
+              options={
+                roles.length ? roles : [{ value: "USER", label: "USER" }]
+              }
+              value={roleName}
+              onValueChange={setRoleName}
+            />
+            <FieldDescription>{t("usersPage.add.role_hint")}</FieldDescription>
+          </Field>
+          <p className="text-sm text-muted-foreground">
+            {t("usersPage.add.password_note")}
+          </p>
+        </>
+      )}
+    </FormDialog>
+  )
+}
+
 const UsersPage = () => {
   const { t } = useTranslation()
   const { user: currentUser } = useAuth()
@@ -55,6 +208,9 @@ const UsersPage = () => {
   const navigation = useNavigation()
   const [searchParams, setSearchParams] = useSearchParams()
   const [deletingUser, setDeletingUser] = useState<User | null>(null)
+  const [adding, setAdding] = useState(false)
+  const navigate = useNavigate()
+  const canCreate = hasPermission(currentUser, PERMISSIONS.USERS.CREATE)
 
   const canDelete = hasPermission(currentUser, PERMISSIONS.USERS.DELETE)
 
@@ -169,6 +325,14 @@ const UsersPage = () => {
       <Card>
         <CardHeader>
           <CardTitle>{t("usersPage.title")}</CardTitle>
+          {canCreate && (
+            <CardAction>
+              <Button onClick={() => setAdding(true)}>
+                <PlusIcon />
+                {t("usersPage.add.button")}
+              </Button>
+            </CardAction>
+          )}
           <CardDescription>
             {t("usersPage.total", { count: users.total })}
           </CardDescription>
@@ -218,6 +382,15 @@ const UsersPage = () => {
           />
         </CardContent>
       </Card>
+
+      {adding && (
+        <AddUserDialog
+          onClose={() => setAdding(false)}
+          onCreated={(uniqueId) =>
+            navigate(ROUTES.USER_DETAILS.replace(":uniqueId", uniqueId))
+          }
+        />
+      )}
 
       <AlertDialog
         open={deletingUser !== null}

@@ -123,3 +123,74 @@ export async function uploadAvatar(
   )
   return data.data
 }
+
+// -- Signature --
+
+export type Signature = { uniqueId: string; uri: string }
+
+const MY_SIGNATURE = /* GraphQL */ `
+  query MySignature {
+    me {
+      signature {
+        uniqueId
+        uri
+      }
+    }
+  }
+`
+
+const SET_MY_SIGNATURE = /* GraphQL */ `
+  mutation SetMySignature($fileUniqueId: String) {
+    setMySignature(fileUniqueId: $fileUniqueId) {
+      message
+      data {
+        signature {
+          uniqueId
+          uri
+        }
+      }
+    }
+  }
+`
+
+/** The signed-in user's signature; nobody else can read it. */
+export async function fetchMySignature(): Promise<Signature | null> {
+  const data = await gql<{ me: { signature: Signature | null } }>(MY_SIGNATURE)
+  return data.me.signature
+}
+
+/** Uploads a signature image and makes it the user's signature. */
+export async function saveMySignature(
+  file: Blob,
+  filename: string,
+  options?: { onProgress?: (percent: number) => void; signal?: AbortSignal }
+): Promise<{ message: string; signature: Signature | null }> {
+  const formData = new FormData()
+  formData.append("file", file, filename)
+  formData.append("folder", "signatures")
+  const { data } = await api.post<{ data: { uniqueId: string } }>(
+    "/files/upload",
+    formData,
+    {
+      signal: options?.signal,
+      onUploadProgress: (event) => {
+        if (!options?.onProgress || !event.total) return
+        options.onProgress(Math.round((event.loaded * 100) / event.total))
+      },
+    }
+  )
+  return setMySignature(data.data.uniqueId)
+}
+
+/** Pass null to remove the signature. */
+export async function setMySignature(
+  fileUniqueId: string | null
+): Promise<{ message: string; signature: Signature | null }> {
+  const data = await gql<{
+    setMySignature: { message: string; data: { signature: Signature | null } }
+  }>(SET_MY_SIGNATURE, { fileUniqueId })
+  return {
+    message: data.setMySignature.message,
+    signature: data.setMySignature.data.signature,
+  }
+}

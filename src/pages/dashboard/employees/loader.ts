@@ -1,3 +1,4 @@
+import { fetchApprovals, type Approval } from "@/services/approvals"
 import {
   fetchContracts,
   fetchEmployeeContracts,
@@ -30,13 +31,11 @@ import {
   fetchDocumentTypes,
   fetchDueLists,
   fetchEmployeeRecords,
-  fetchImportColumns,
   type ChangeRequest,
   type ChangeRequestStatus,
   type DocumentType,
   type DueLists,
   type EmployeeRecords,
-  type ImportColumns,
 } from "@/services/records"
 
 function oneOf<T extends string>(
@@ -165,6 +164,8 @@ export async function employeeFormLoader({
 export type ApprovalsData = {
   status: ChangeRequestStatus
   requests: Paginated<ChangeRequest>
+  /** Each request's approval run, by request */
+  approvals: Record<string, Approval>
 }
 
 const CHANGE_STATUSES: readonly ChangeRequestStatus[] = [
@@ -187,7 +188,11 @@ export async function approvalsLoader({
       limit: Number(params.get("limit") ?? "20") || 20,
     }
   )
-  return { status, requests }
+  const approvals = await fetchApprovals(
+    "EMPLOYEE_CHANGE",
+    requests.data.map((r) => r.uniqueId)
+  )
+  return { status, requests, approvals }
 }
 
 export type DueData = DueLists & {
@@ -203,8 +208,4 @@ export async function dueLoader(): Promise<DueData> {
       .catch(() => null),
   ])
   return { ...due, contracts }
-}
-
-export async function importLoader(): Promise<ImportColumns> {
-  return fetchImportColumns()
 }

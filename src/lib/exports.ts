@@ -6,13 +6,18 @@ import {
   IdCardIcon,
   FileSignatureIcon,
   LogOutIcon,
+  PlaneIcon,
+  CalendarClockIcon,
+  FileSpreadsheetIcon,
   WalletIcon,
+  ListChecksIcon,
 } from "lucide-react"
 import { ROUTES } from "@/routes/routeConstants"
 import { PERMISSIONS } from "@/lib/permissions"
 import i18n from "@/config/i18n"
 const t = i18n.t
 export const logo = "../logo.png"
+export const llogo = "../llogo.png"
 export const userImg = "../user.png"
 
 export type NavSubItem = {
@@ -56,6 +61,25 @@ export const navMain: NavMainItem[] = [
   },
 
   {
+    id: "approvals",
+    title: () => t("dashboards.navMain.approvals.title"),
+    url: "#",
+    icon: ListChecksIcon,
+    items: [
+      {
+        id: "approvals-inbox",
+        title: () => t("dashboards.navMain.approvals.inbox"),
+        url: ROUTES.APPROVALS,
+      },
+      {
+        id: "approvals-flows",
+        title: () => t("dashboards.navMain.approvals.flows"),
+        url: ROUTES.APPROVAL_FLOWS,
+        requiredPermissions: [PERMISSIONS.APPROVALS.CONFIGURE],
+      },
+    ],
+  },
+  {
     id: "employees",
     title: () => t("dashboards.navMain.employees.title"),
     url: "#",
@@ -77,7 +101,7 @@ export const navMain: NavMainItem[] = [
       {
         id: "employees-import",
         title: () => t("dashboards.navMain.employees.import"),
-        url: ROUTES.EMPLOYEE_IMPORT,
+        url: "/imports/employees",
         requiredPermissions: [PERMISSIONS.EMPLOYEES.MANAGE],
       },
       {
@@ -118,6 +142,78 @@ export const navMain: NavMainItem[] = [
         title: () => t("dashboards.navMain.contracts.expiring"),
         url: `${ROUTES.CONTRACTS}?view=expiring`,
         requiredPermissions: [PERMISSIONS.CONTRACTS.READ],
+      },
+    ],
+  },
+  {
+    id: "leave",
+    title: () => t("dashboards.navMain.leave.title"),
+    url: "#",
+    icon: PlaneIcon,
+    requiredPermissions: [PERMISSIONS.LEAVE.READ],
+    items: [
+      {
+        id: "leave-requests",
+        title: () => t("dashboards.navMain.leave.requests"),
+        url: ROUTES.LEAVE,
+        requiredPermissions: [PERMISSIONS.LEAVE.READ],
+      },
+      {
+        id: "leave-awaiting",
+        title: () => t("dashboards.navMain.leave.awaiting"),
+        url: `${ROUTES.LEAVE}?view=awaiting`,
+        requiredPermissions: [PERMISSIONS.LEAVE.APPROVE],
+      },
+      {
+        id: "leave-calendar",
+        title: () => t("dashboards.navMain.leave.calendar"),
+        url: ROUTES.LEAVE_CALENDAR,
+        requiredPermissions: [PERMISSIONS.LEAVE.READ],
+      },
+      {
+        id: "leave-balances",
+        title: () => t("dashboards.navMain.leave.balances"),
+        url: ROUTES.LEAVE_BALANCES,
+        requiredPermissions: [PERMISSIONS.LEAVE.READ],
+      },
+      {
+        id: "leave-types",
+        title: () => t("dashboards.navMain.leave.types"),
+        url: ROUTES.LEAVE_TYPES,
+        requiredPermissions: [PERMISSIONS.LEAVE.READ],
+      },
+    ],
+  },
+  {
+    id: "shifts",
+    title: () => t("dashboards.navMain.shifts.title"),
+    url: "#",
+    icon: CalendarClockIcon,
+    requiredPermissions: [PERMISSIONS.SHIFTS.READ],
+    items: [
+      {
+        id: "shift-rosters",
+        title: () => t("dashboards.navMain.shifts.rosters"),
+        url: ROUTES.SHIFT_ROSTERS,
+        requiredPermissions: [PERMISSIONS.SHIFTS.READ],
+      },
+      {
+        id: "shift-swaps",
+        title: () => t("dashboards.navMain.shifts.swaps"),
+        url: ROUTES.SHIFT_SWAPS,
+        requiredPermissions: [PERMISSIONS.SHIFTS.READ],
+      },
+      {
+        id: "shift-swaps-awaiting",
+        title: () => t("dashboards.navMain.shifts.awaiting"),
+        url: `${ROUTES.SHIFT_SWAPS}?view=awaiting`,
+        requiredPermissions: [PERMISSIONS.SHIFTS.APPROVE],
+      },
+      {
+        id: "shift-setup",
+        title: () => t("dashboards.navMain.shifts.setup"),
+        url: ROUTES.SHIFT_SETUP,
+        requiredPermissions: [PERMISSIONS.SHIFTS.READ],
       },
     ],
   },
@@ -172,6 +268,38 @@ export const navMain: NavMainItem[] = [
         title: () => t("dashboards.navMain.payroll.components"),
         url: ROUTES.PAY_COMPONENTS,
         requiredPermissions: [PERMISSIONS.PAYROLL.READ],
+      },
+    ],
+  },
+  {
+    id: "imports",
+    title: () => t("dashboards.navMain.imports.title"),
+    url: "#",
+    icon: FileSpreadsheetIcon,
+    items: [
+      {
+        id: "imports-employees",
+        title: () => t("dashboards.navMain.imports.employees"),
+        url: "/imports/employees",
+        requiredPermissions: [PERMISSIONS.EMPLOYEES.MANAGE],
+      },
+      {
+        id: "imports-leave-balances",
+        title: () => t("dashboards.navMain.imports.leave_balances"),
+        url: "/imports/leave-balances",
+        requiredPermissions: [PERMISSIONS.LEAVE.MANAGE],
+      },
+      {
+        id: "imports-salary-records",
+        title: () => t("dashboards.navMain.imports.salary_records"),
+        url: "/imports/salary-records",
+        requiredPermissions: [PERMISSIONS.CONTRACTS.MANAGE],
+      },
+      {
+        id: "imports-pay-items",
+        title: () => t("dashboards.navMain.imports.pay_items"),
+        url: "/imports/pay-items",
+        requiredPermissions: [PERMISSIONS.PAYROLL.MANAGE],
       },
     ],
   },

@@ -6,7 +6,7 @@ import { api } from "./api"
  * Errors on a blob request arrive as a Blob, so the server's translated
  * message has to be read out of it.
  */
-async function blobError(error: unknown): Promise<unknown> {
+export async function blobError(error: unknown): Promise<unknown> {
   if (axios.isAxiosError(error) && error.response?.data instanceof Blob) {
     try {
       const body = JSON.parse(await error.response.data.text())
@@ -48,3 +48,6 @@ export const payslipPdfPath = (uniqueId: string) =>
 
 export const certificatePdfPath = (exitUniqueId: string) =>
   `/exits/${encodeURIComponent(exitUniqueId)}/certificate/pdf`
+
+export const rosterPdfPath = (uniqueId: string) =>
+  `/rosters/${encodeURIComponent(uniqueId)}/pdf`

@@ -10,7 +10,7 @@
     "open_menu": "Open menu"
   },
   "auth": {
-    "login_message": "Welcome back",
+    "login_message": "Welcome again",
     "login_sub_message": "Sign in to {{company}}",
     "signup_message": "Create your account",
     "signup_sub_message": "Fill in your details to get started.",
@@ -38,12 +38,6 @@
     "oauth_failed": "Sign-in failed",
     "oauth_failed_message": "We couldn't finish signing you in with your provider. Please try again.",
     "back_to_login": "Back to sign in",
-    "panel": {
-      "title": "Your organisation's people, pay and leave in one place.",
-      "employees": "Employee records and employment history",
-      "payroll": "Payroll with Tanzanian statutory deductions",
-      "leave": "Leave, attendance and approvals"
-    },
     "forgot": {
       "title": "Reset your password",
       "description": "Enter the email you signed up with and we'll send you a reset link.",
@@ -182,7 +176,45 @@
     "details_title": "Account details",
     "page_of": "Page {{page}} of {{total}}",
     "previous": "Previous",
-    "next": "Next"
+    "next": "Next",
+    "employee": {
+      "title": "Employee record",
+      "text": "The employee this account belongs to. Line manager and unit head approval steps find people through this link.",
+      "none": "Not linked to an employee.",
+      "link": "Link",
+      "change": "Change",
+      "unlink": "Unlink"
+    },
+    "add": {
+      "button": "Add user",
+      "title": "Add a user",
+      "text": "Pick the employee; their name and email are filled in from their record. A password is generated and emailed to them.",
+      "submit": "Add user",
+      "role_hint": "The role gives the user its permissions. USER can only see their own account.",
+      "employee_hint": "Each employee can have one account.",
+      "required": "Pick an employee and give an email address.",
+      "employee": "Employee",
+      "employee_number": "Employee number",
+      "email_hint": "From the employee's record. Change it if they sign in with another address.",
+      "email_missing": "The employee's record has no email. Enter the address they'll sign in with.",
+      "password_note": "A password will be generated and emailed to this address. They can change it under My account."
+    },
+    "permissions": {
+      "title": "Permissions",
+      "text": "Has {{granted}} of {{total}} permissions. Ticks in grey come with the {{role}} role; tick others to grant them directly.",
+      "all": "All ({{count}})",
+      "granted": "Granted ({{count}})",
+      "missing": "Not granted ({{count}})",
+      "none_missing": "This user has every permission.",
+      "permission": "Permission",
+      "allows": "What it allows",
+      "source": "Granted through",
+      "from_role": "Role: {{role}}",
+      "direct": "Direct",
+      "not_granted": "Not granted",
+      "locked": "Comes with the role; change the role to remove it",
+      "undo": "Undo changes"
+    }
   },
   "dataTable": {
     "search": "Search...",
@@ -292,6 +324,33 @@
         "register": "Pay register",
         "components": "Pay components",
         "runs": "Pay runs"
+      },
+      "leave": {
+        "title": "Leave",
+        "requests": "Requests",
+        "awaiting": "Waiting for me",
+        "calendar": "Calendar",
+        "balances": "Balances",
+        "types": "Leave types"
+      },
+      "shifts": {
+        "title": "Shifts",
+        "rosters": "Rosters",
+        "swaps": "Swaps",
+        "awaiting": "Swaps waiting for me",
+        "setup": "Shift setup"
+      },
+      "imports": {
+        "title": "Imports",
+        "employees": "Employees",
+        "leave_balances": "Leave balances",
+        "salary_records": "Salary history",
+        "pay_items": "Pay items"
+      },
+      "approvals": {
+        "title": "Approvals",
+        "inbox": "Waiting for me",
+        "flows": "Approval flows"
       }
     }
   },
@@ -369,6 +428,34 @@
     "pay_run_returned": {
       "title": "Pay run returned",
       "message": "The {{period}} pay run ({{run}}) came back: {{note}}"
+    },
+    "leave_submitted": {
+      "title": "Leave waiting for you",
+      "message": "{{type}} for {{employee}}, {{days}} days from {{from}}, needs your decision."
+    },
+    "leave_approved": {
+      "title": "Leave approved",
+      "message": "{{type}} for {{employee}}, {{days}} days from {{from}}, was approved."
+    },
+    "leave_rejected": {
+      "title": "Leave rejected",
+      "message": "{{type}} for {{employee}} was rejected: {{note}}"
+    },
+    "roster_published": {
+      "title": "Roster published",
+      "message": "The {{unit}} roster for {{from}} to {{to}} is published."
+    },
+    "shift_swap_requested": {
+      "title": "Shift swap to decide",
+      "message": "{{from}}'s shift would go to {{to}}."
+    },
+    "shift_swap_approved": {
+      "title": "Shift swap approved",
+      "message": "{{from}}'s shift has gone to {{to}}."
+    },
+    "shift_swap_rejected": {
+      "title": "Shift swap rejected",
+      "message": "{{from}}'s shift stays with them."
     }
   },
   "validation": {
@@ -436,7 +523,9 @@
       "reminder_days": "List up to six numbers from 1 to 365, separated by commas.",
       "clearance_count": "At most {{max}} items.",
       "clearance_length": "Each item can be at most {{max}} characters.",
-      "pay_basis": "Allow graded pay, ungraded pay, or both."
+      "pay_basis": "Allow graded pay, ungraded pay, or both.",
+      "color": "Use a colour such as #e65909.",
+      "clock_time": "Use a time such as 20:00."
     },
     "organisation": {
       "title": "Organisation",
@@ -470,7 +559,8 @@
       "no_logo": "No logo",
       "remove_logo": "Remove logo",
       "logo_saved": "Logo saved",
-      "logo_removed": "Logo removed"
+      "logo_removed": "Logo removed",
+      "vrn": "VRN (VAT registration number)"
     },
     "employees": {
       "title": "Employees",
@@ -528,7 +618,10 @@
       "documentTypePrefix": "Document types",
       "digits": "Digits after the prefix",
       "salaryScalePrefix": "Salary scales",
-      "payComponentPrefix": "Pay components"
+      "payComponentPrefix": "Pay components",
+      "leaveTypePrefix": "Leave type prefix",
+      "leaveRequestPrefix": "Leave request prefix",
+      "shiftTypePrefix": "Shift types"
     },
     "exits": {
       "title": "Exits",
@@ -579,6 +672,61 @@
       "net_pay_account": "Net pay account",
       "deductions_account": "Deductions payable account",
       "accounts_help": "Posting debits earnings and employer contributions to the expense accounts and credits net pay and deductions to the others. A component can name its own accounts instead."
+    },
+    "documents": {
+      "title": "Branding and documents",
+      "description": "The colours of the app and of printed documents, and what the header of every PDF shows.",
+      "primary_color": "Primary colour",
+      "primary_color_help": "Main buttons, the current menu item, and document titles.",
+      "accent_color": "Accent colour",
+      "accent_color_help": "The short thick stretch at the start of the line under the document header.",
+      "header_fields": "Header details",
+      "header_fields_help": "Tick what goes on the right of the header, under the logo, and use the arrows to set the order. Details left empty in the organisation settings are skipped.",
+      "move_up": "Move up",
+      "move_down": "Move down",
+      "fields": {
+        "LOGO": "Logo",
+        "LEGAL_NAME": "Legal name",
+        "TRADING_NAME": "Trading name",
+        "POSTAL_ADDRESS": "Postal address",
+        "PHYSICAL_ADDRESS": "Physical address",
+        "PHONE": "Phone",
+        "EMAIL": "Email",
+        "TIN": "TIN",
+        "VRN": "VRN",
+        "REGISTRATION_NUMBER": "Registration number"
+      },
+      "preview": {
+        "title": "Preview",
+        "document_title": "Payslip for December 2026",
+        "person": "Asha Juma Mwakyusa",
+        "status": "Posted",
+        "phone": "Tel {{value}}",
+        "registration": "Reg. no. {{value}}",
+        "app": "Buttons in the app:"
+      }
+    },
+    "leave": {
+      "title": "Leave",
+      "description": "How leave requests are decided.",
+      "require_approval": "Leave needs approval",
+      "require_approval_description": "Off: leave is approved as soon as it is entered.",
+      "separate_duties": "Separate duties",
+      "separate_duties_description": "Whoever enters a request may not approve it."
+    },
+    "shifts": {
+      "title": "Shifts",
+      "description": "Working-time limits rosters are checked against, and how shift swaps are decided.",
+      "daily_rest_hours": "Rest between shifts (hours)",
+      "max_consecutive_days": "Most days in a row",
+      "max_shift_hours": "Longest shift (hours)",
+      "night_start": "Night work starts",
+      "night_end": "Night work ends",
+      "limits_help": "The defaults are the ELRA figures: 12 hours' rest between shifts and a day off every week (s.24), at most 12 hours a day (s.19), and night work from 20:00 to 06:00 (s.20). Weekly hours come from the Calendar section. Rosters over these limits are flagged, not refused.",
+      "require_swap_approval": "Swaps need approval",
+      "require_swap_approval_description": "Off: a swap moves the shifts as soon as it is asked for.",
+      "separate_duties": "Separate duties",
+      "separate_duties_description": "Whoever asks for a swap may not approve it."
     }
   },
   "organisation": {
@@ -670,7 +818,10 @@
       "close_title": "Close {{name}}",
       "close_text": "Positions that report to it must point elsewhere first.",
       "delete_title": "Delete {{name}}?",
-      "delete_text": "Only for positions added by mistake. Close it instead to keep its history."
+      "delete_text": "Only for positions added by mistake. Close it instead to keep its history.",
+      "unit_head": "Unit head",
+      "make_unit_head": "Make unit head",
+      "not_unit_head": "Not unit head"
     },
     "cost_centre": {
       "add": "Add cost centre",
@@ -816,7 +967,9 @@
       "contracts": "Contracts",
       "exits": "Exits",
       "pay": "Pay",
-      "salary": "Salary"
+      "salary": "Salary",
+      "leave": "Leave",
+      "shifts": "Shifts"
     },
     "sections": {
       "personal": "Personal details",
@@ -1095,55 +1248,6 @@
       "delete_title": "Delete {{name}}?",
       "delete_text": "The licence is removed from the record."
     },
-    "import": {
-      "title": "Import employees",
-      "subtitle": "Add many employees at once from a CSV file, up to {{max}} rows.",
-      "file_title": "File",
-      "file_text": "Download the template, fill in one employee per row, then check the file. Nothing is saved until every row passes.",
-      "template": "Download template",
-      "file": "CSV file",
-      "ignore_duplicates": "Import possible duplicates",
-      "ignore_duplicates_text": "Save rows whose name and date of birth match an existing employee. Matching identity numbers are always refused.",
-      "check": "Check file",
-      "checking": "Checking...",
-      "import_one": "Import {{count}} employee",
-      "import_other": "Import {{count}} employees",
-      "importing": "Importing...",
-      "all_or_nothing": "Either every row is saved or none is.",
-      "columns_title": "Columns",
-      "columns_text": "Column names are not case sensitive. Positions, work locations and cost centres are given by code.",
-      "column": "Column",
-      "required": "Required",
-      "format": "Format",
-      "yes": "Yes",
-      "line": "Line",
-      "problems": "Problems",
-      "row_ok": "Ready",
-      "saved_text": "The employees are on the list now.",
-      "errors_text": "Fix the rows below and check the file again.",
-      "ready_text": "Every row passed. Import to save them.",
-      "view_list": "Go to employees",
-      "formats": {
-        "dateOfBirth": "YYYY-MM-DD or DD/MM/YYYY",
-        "hireDate": "YYYY-MM-DD or DD/MM/YYYY",
-        "probationEndDate": "YYYY-MM-DD or DD/MM/YYYY",
-        "positionCode": "Code of an open position",
-        "employmentType": "PERMANENT, FIXED_TERM, SPECIFIC_TASK, PART_TIME, SEASONAL, CASUAL or INTERNSHIP",
-        "employeeNumber": "Left empty, a number is generated",
-        "gender": "MALE or FEMALE (M or F)",
-        "maritalStatus": "SINGLE, MARRIED, DIVORCED, WIDOWED or SEPARATED",
-        "nationality": "Two-letter country code; TZ if empty",
-        "nidaNumber": "20 digits",
-        "tin": "9 digits",
-        "pensionScheme": "NSSF, PSSSF or OTHER",
-        "heslbBeneficiary": "Yes or no",
-        "workLocationCode": "Code of a work location",
-        "costCentreCode": "Code of a cost centre",
-        "bankAccountNumber": "5 to 34 letters or digits"
-      },
-      "read_failed": "The file could not be read.",
-      "file_hint": "A CSV file made from the template, up to 2 MB."
-    },
     "approvals": {
       "title": "Change approvals",
       "subtitle": "Profile changes to names, identity numbers and bank details wait here for a second person.",
@@ -1189,7 +1293,12 @@
       "overdue_one": "{{count}} day overdue",
       "overdue_other": "{{count}} days overdue",
       "contracts_text": "Contracts in force that end within 90 days. Renew or amend them before they lapse."
-    }
+    },
+    "picker": {
+      "placeholder": "Choose an employee",
+      "search": "Name or employee number"
+    },
+    "import_button": "Import from Excel"
   },
   "history": {
     "when": "When",
@@ -2036,7 +2145,8 @@
       "NEGATIVE_NET": "Deductions are more than earnings.",
       "NO_RATE": "{{subject}} has no published rate for this month and was left out.",
       "NET_CHANGE": "Net pay moved {{subject}} on the last posted month.",
-      "LOAN_FINAL_INSTALMENT": "{{subject}}: the last instalment, smaller than usual."
+      "LOAN_FINAL_INSTALMENT": "{{subject}}: the last instalment, smaller than usual.",
+      "UNPAID_LEAVE": "Basic pay reduced by {{subject}} days of unpaid leave."
     },
     "register": {
       "title": "Pay register",
@@ -2271,5 +2381,657 @@
   },
   "form": {
     "this_field": "This field"
+  },
+  "leave": {
+    "title": "Leave",
+    "subtitle": "Leave recorded for employees, and the requests waiting for a decision.",
+    "search": "Search by name, employee number or request number",
+    "loading": "Loading leave…",
+    "details": "Request",
+    "own_request": "You entered this request, so someone else with leave approval has to decide it.",
+    "views": {
+      "all": "All requests",
+      "awaiting": "Waiting for me",
+      "pending": "Pending"
+    },
+    "statuses": {
+      "PENDING": "Pending",
+      "APPROVED": "Approved",
+      "REJECTED": "Rejected",
+      "CANCELLED": "Cancelled"
+    },
+    "actions": {
+      "CREATED": "Entered",
+      "UPDATED": "Changed",
+      "APPROVED": "Approved",
+      "REJECTED": "Rejected",
+      "CANCELLED": "Cancelled",
+      "DOCUMENT_ADDED": "Document attached",
+      "DOCUMENT_REMOVED": "Document removed",
+      "DOCUMENT_VERIFIED": "Document checked"
+    },
+    "categories": {
+      "ANNUAL": "Annual",
+      "SICK": "Sick",
+      "MATERNITY": "Maternity",
+      "PATERNITY": "Paternity",
+      "FAMILY": "Family responsibility",
+      "COMPASSIONATE": "Compassionate",
+      "STUDY": "Study",
+      "UNPAID": "Unpaid",
+      "SPECIAL": "Special",
+      "OTHER": "Other"
+    },
+    "cycles": {
+      "CALENDAR_YEAR": "Calendar year",
+      "HIRE_ANNIVERSARY": "From the hire date",
+      "PER_REQUEST": "Each request"
+    },
+    "accruals": {
+      "UPFRONT": "All at the start of the cycle",
+      "MONTHLY": "Monthly, at each month end"
+    },
+    "bases": {
+      "WORKING_DAYS": "Working days",
+      "CALENDAR_DAYS": "Calendar days"
+    },
+    "fields": {
+      "number": "Number",
+      "employee": "Employee",
+      "type": "Leave type",
+      "dates": "Dates",
+      "startDate": "First day",
+      "endDate": "Last day",
+      "days": "Days",
+      "reason": "Reason",
+      "half": "half day",
+      "pay": "Pay",
+      "position": "Position",
+      "preparedBy": "Entered by",
+      "decidedBy": "Decided by",
+      "decisionNote": "Decision note"
+    },
+    "pay": {
+      "on_approval": "Fixed when the leave is approved",
+      "flat": "{{percent}}% of pay",
+      "reduced": "{{percent}}% of pay, then {{reduced}}% from {{from}}"
+    },
+    "form": {
+      "new_title": "Record leave",
+      "edit_title": "Change leave request",
+      "text": "Leave for one employee. The days and balance update as you choose the dates.",
+      "submit": "Record",
+      "type_placeholder": "Choose a leave type",
+      "required": "Required",
+      "end_before_start": "The last day can't be before the first.",
+      "half_day": "Half day",
+      "start_half": "First day is a half day",
+      "end_half": "Last day is a half day",
+      "preview_hint": "Choose the employee, leave type and dates to see the days counted.",
+      "counts": {
+        "WORKING_DAYS": "{{days}} working days, weekends and public holidays left out.",
+        "CALENDAR_DAYS": "{{days}} calendar days."
+      },
+      "leaves": "{{available}} days available now; {{after}} left after this request.",
+      "pay": "Paid at {{percent}}% for these days.",
+      "document_needed": "A supporting document is needed before approval.",
+      "over_limit": "This is more than the balance allows. Record less, or adjust the balance first.",
+      "unconfirmed": "These figures come from the law as entered by default and HR has not confirmed them yet."
+    },
+    "steps": {
+      "note": "Note (optional)",
+      "reason": "Reason",
+      "note_required": "Give a reason.",
+      "approve": {
+        "title": "Approve leave",
+        "text": "{{name}}, {{days}} days. Approving fixes the pay for these days and marks the employee on leave.",
+        "action": "Approve"
+      },
+      "reject": {
+        "title": "Reject request",
+        "text": "{{name}}, {{days}} days. The person who entered it will see your reason.",
+        "action": "Reject"
+      },
+      "cancel": {
+        "title": "Cancel leave",
+        "text": "{{name}}, {{days}} days. The days go back to the balance.",
+        "action": "Cancel leave"
+      }
+    },
+    "document": {
+      "title": "Supporting document",
+      "required": "Needed for leave this long, such as a medical certificate.",
+      "optional": "Not needed for this request, but you can attach one.",
+      "needed": "Attach the supporting document before this request can be approved.",
+      "hint": "PDF or image, up to 10 MB.",
+      "none": "No document attached.",
+      "verify": "Mark as checked",
+      "verified": "Checked by {{name}} on {{at}}",
+      "remove": "Remove document",
+      "remove_text": "The file is deleted. You can attach another one afterwards."
+    },
+    "history": {
+      "title": "History",
+      "when": "When",
+      "action": "Step",
+      "by": "By",
+      "note": "Note"
+    },
+    "balance": {
+      "title": "Leave balances",
+      "subtitle": "Balances today. Pending requests are held back from what is available.",
+      "cycle": "Cycle",
+      "entitlement": "Entitled",
+      "carried": "Carried in",
+      "accrued": "Earned",
+      "adjusted": "Adjusted",
+      "taken": "Taken",
+      "pending": "Pending",
+      "available": "Available",
+      "untracked": "No balance",
+      "none": "No leave type covers this employee.",
+      "per_request": "Each request",
+      "eligible_from": "Can be taken from {{date}}"
+    },
+    "employee": {
+      "requests": "Leave requests",
+      "no_requests": "No leave recorded."
+    },
+    "adjustments": {
+      "title": "Balance adjustments",
+      "new": "Adjust balance",
+      "text": "Brings in a balance from before the system, corrects one, or takes off days paid out.",
+      "kind": "Kind",
+      "kinds": {
+        "OPENING": "Opening balance",
+        "ADJUSTMENT": "Correction",
+        "ENCASHMENT": "Paid out"
+      },
+      "on": "Effective on",
+      "by": "By",
+      "required": "Choose a type and enter the days and a reason.",
+      "days_hint": "Positive adds days; negative takes them off.",
+      "encash_hint": "Enter days paid out as a negative number, e.g. −5.",
+      "delete": "Remove adjustment",
+      "delete_text": "The balance goes back to what it was without this adjustment."
+    },
+    "calendar": {
+      "title": "Leave calendar",
+      "subtitle": "Who is away on each day of the month.",
+      "all_types": "All leave types",
+      "empty": "No leave this month.",
+      "days": "Days away"
+    },
+    "balances": {
+      "title": "Leave balances",
+      "subtitle": "One leave type's balance for everyone in service on a day.",
+      "as_of": "As of",
+      "search": "Search by name or employee number"
+    },
+    "types": {
+      "title": "Leave types",
+      "subtitle": "The kinds of leave, with the policy versions that set entitlement and pay.",
+      "new": "New leave type",
+      "edit": "Edit leave type",
+      "code": "Code",
+      "name": "Name",
+      "category": "Category",
+      "description": "Description",
+      "entitlement": "Entitlement",
+      "since": "Current policy from",
+      "statutory": "Statutory",
+      "active": "Active",
+      "inactive": "Switched off",
+      "active_hint": "A switched-off type can't be chosen for new requests.",
+      "name_required": "Give the leave type a name.",
+      "no_limit": "No limit",
+      "per_request": "{{days}} days each time",
+      "per_cycle": "{{days}} days per {{months}} months",
+      "unconfirmed": "Not confirmed",
+      "unconfirmed_hint": "Pre-filled from the law; HR has not confirmed these figures.",
+      "delete": "Delete leave type",
+      "delete_text": "{{name}} is deleted. Types already used can only be switched off."
+    },
+    "policy": {
+      "title": "Policy versions",
+      "subtitle": "Each version applies from its date. Leave is counted under the version in force on its first day.",
+      "new": "New version",
+      "edit": "Edit version",
+      "text": "A new version applies from its date. A version that leave has been taken under can't be changed.",
+      "delete": "Delete version",
+      "delete_text": "The version from {{date}} is deleted.",
+      "groups": {
+        "scope": "Who it covers",
+        "entitlement": "Entitlement",
+        "pay": "Pay",
+        "limits": "Limits",
+        "law": "Legal basis"
+      },
+      "effectiveFrom": "Applies from",
+      "jurisdiction": "Jurisdiction",
+      "both_jurisdictions": "Mainland and Zanzibar",
+      "gender": "Gender",
+      "any": "Any",
+      "employmentTypes": "Employment types",
+      "employmentTypes_hint": "None chosen covers every employment type.",
+      "scope": "Covers",
+      "everyone": "Everyone",
+      "statutoryDays": "Legal minimum (days)",
+      "statutoryDays_hint": "The entitlement can't go below this.",
+      "entitlementDays": "Entitlement (days)",
+      "entitlementDays_hint": "Leave empty for no limit and no balance.",
+      "cycle": "Leave cycle",
+      "cycleMonths": "Cycle length (months)",
+      "accrual": "Earned",
+      "dayBasis": "Days counted",
+      "eligibilityMonths": "Months of service before it can be taken",
+      "eligibilityMonths_hint": "0 for from the first day.",
+      "payPercent": "Pay (%)",
+      "reducedAfterDays": "Full pay for (days)",
+      "reducedPayPercent": "Then pay (%)",
+      "reduced_hint": "For leave whose pay drops after a number of days in the cycle, like sick leave. Leave both empty otherwise.",
+      "pay_reduced": "{{percent}}% for {{after}} days, then {{reduced}}%",
+      "carryForwardDays": "Carried to next cycle (days)",
+      "carryForwardDays_hint": "Empty carries the whole balance; 0 carries nothing.",
+      "maxBalance": "Highest balance (days)",
+      "maxDaysPerRequest": "Most days in one request",
+      "documentAfterDays": "Document needed",
+      "documentAfterDays_hint": "Needed for requests longer than this many days. 0 for always, empty for never.",
+      "allowNegative": "Allow the balance to go below zero",
+      "encashable": "Can be paid out",
+      "legalConfirmed": "Figures confirmed against current law",
+      "legalConfirmed_hint": "Leave off until HR or a lawyer has checked them.",
+      "note": "Note",
+      "note_hint": "The legal basis or why the figures changed. Required when lowering the legal minimum.",
+      "legal_minimum": "Legal minimum {{days}}",
+      "all": "All",
+      "never": "Never",
+      "always": "Always",
+      "after": "Over {{days}} days",
+      "yes": "Yes",
+      "no": "No"
+    },
+    "balances_import": "Import balances"
+  },
+  "breadcrumbs": {
+    "details": "Details"
+  },
+  "shifts": {
+    "loading": "Loading shifts…",
+    "note": "Note (optional)",
+    "note_required": "Add a reason first.",
+    "reason": "Reason",
+    "kinds": {
+      "REGULAR": "Regular",
+      "ON_CALL": "On call"
+    },
+    "kinds_help": {
+      "REGULAR": "Counts as hours worked and against rest between shifts.",
+      "ON_CALL": "Standby. Shown on the roster but not counted as hours worked."
+    },
+    "colours": {
+      "blue": "Blue",
+      "teal": "Teal",
+      "green": "Green",
+      "amber": "Amber",
+      "orange": "Orange",
+      "rose": "Rose",
+      "violet": "Violet",
+      "slate": "Grey"
+    },
+    "roster_statuses": {
+      "DRAFT": "Draft",
+      "PUBLISHED": "Published"
+    },
+    "swap_statuses": {
+      "PENDING": "Waiting",
+      "APPROVED": "Approved",
+      "REJECTED": "Rejected",
+      "CANCELLED": "Cancelled"
+    },
+    "swap_kinds": {
+      "SWAP": "Swap with a colleague's shift",
+      "COVER": "Someone else covers it"
+    },
+    "setup": {
+      "title": "Shift setup",
+      "subtitle": "The shifts your rosters use, and rotations that fill a roster in one go.",
+      "types": "Shift types",
+      "patterns": "Rotation patterns"
+    },
+    "types": {
+      "new": "New shift type",
+      "edit": "Edit shift type",
+      "name": "Name",
+      "abbreviation": "Short label",
+      "start": "Starts",
+      "end": "Ends",
+      "break": "Unpaid break (minutes)",
+      "ends_next_day": "Ends the next day.",
+      "kind": "Kind",
+      "colour": "Colour on the roster",
+      "description": "Description",
+      "active_label": "In use",
+      "active_help": "Switched off, it can't be put on new rosters. Rosters that have it keep it.",
+      "active": "In use",
+      "inactive": "Switched off",
+      "name_required": "Give the shift a name and a short label.",
+      "hours": "Hours",
+      "next_day": "(next day)",
+      "paid": "Paid hours",
+      "night": "Night hours",
+      "delete": "Delete shift type",
+      "delete_text": "Delete {{name}}? A type used on a roster or in a pattern can only be switched off."
+    },
+    "patterns": {
+      "new": "New pattern",
+      "edit": "Edit pattern",
+      "name": "Name",
+      "description": "Description",
+      "dialog_help": "A cycle of days that repeats. Each day is a shift or a day off.",
+      "cycle": "Cycle: {{count}} days",
+      "cycle_column": "Cycle",
+      "length": "Length",
+      "day": "Day {{n}}",
+      "off": "Day off",
+      "off_short": "Off",
+      "add_day": "Add a day",
+      "remove_day": "Remove the last day",
+      "name_required": "Give the pattern a name.",
+      "empty": "No patterns yet.",
+      "days_one": "{{count}} day",
+      "days_other": "{{count}} days",
+      "delete": "Delete pattern",
+      "delete_text": "Delete {{name}}? Rosters already filled from it stay as they are."
+    },
+    "rosters": {
+      "title": "Rosters",
+      "subtitle": "Who works which shift, unit by unit.",
+      "new": "New roster",
+      "new_help": "The roster starts with the staff placed in the unit during the period. You can add others afterwards.",
+      "create": "Create",
+      "unit": "Unit",
+      "unit_placeholder": "Pick a unit",
+      "unit_required": "Pick a unit.",
+      "start": "First day",
+      "end": "Last day",
+      "sub_units": "Include units under it",
+      "sub_units_help": "Staff placed in sections under this unit join the roster too.",
+      "period": "Period",
+      "staff": "Staff",
+      "shifts": "Shifts",
+      "search": "Search by unit",
+      "pending_swaps_one": "{{count}} swap waiting",
+      "pending_swaps_other": "{{count}} swaps waiting"
+    },
+    "roster": {
+      "publish": "Publish",
+      "publish_text": "Staff and supervisors with access to rosters are told it's published. After that, shifts change hands only through swaps.",
+      "publish_issues_one": "This roster has {{count}} working-time problem. Say why it should be published anyway.",
+      "publish_issues_other": "This roster has {{count}} working-time problems. Say why it should be published anyway.",
+      "publish_reason": "Why publish anyway",
+      "reopen": "Reopen",
+      "reopen_text": "The roster goes back to a draft so it can be changed. Swaps waiting on it are cancelled.",
+      "note": "Note",
+      "published_by": "published by {{name}}, {{when}}",
+      "swaps_waiting_one": "{{count}} swap on this roster is waiting for a decision.",
+      "swaps_waiting_other": "{{count}} swaps on this roster are waiting for a decision.",
+      "see_swaps": "See swaps",
+      "delete": "Delete roster",
+      "delete_text": "Delete this draft roster and all its shifts?",
+      "remove_member": "Take off the roster",
+      "remove_member_text": "Take {{name}} off this roster? Their shifts on it are removed.",
+      "remove": "Take off"
+    },
+    "grid": {
+      "title": "Shifts",
+      "edit_help": "Pick a shift below, then click days to set it. Click again with Clear to make a day off. Nothing is saved until you press Save.",
+      "swap_help": "Click a shift from today on to swap it or have someone cover it.",
+      "brush": "Set:",
+      "clear": "Clear",
+      "unsaved_one": "{{count}} change not saved",
+      "unsaved_other": "{{count}} changes not saved",
+      "save": "Save",
+      "discard": "Discard",
+      "employee": "Employee",
+      "hours": "Hours",
+      "leave_short": "L",
+      "on_leave": "On leave: {{type}}",
+      "no_staff": "No staff on this roster yet. Add some to start."
+    },
+    "issues": {
+      "title_one": "{{count}} working-time problem",
+      "title_other": "{{count}} working-time problems",
+      "title_zero": "Working-time problems",
+      "none": "None. Rest between shifts, days in a row and weekly hours are all within the limits in settings.",
+      "date": "Date",
+      "problem": "Problem",
+      "SHORT_REST": "Only {{hours}} hours' rest before this shift",
+      "OVERLAP": "Overlaps the shift before",
+      "NO_DAY_OFF": "{{days}} days in a row without a day off",
+      "WEEKLY_HOURS": "{{hours}} hours rostered this week",
+      "ON_LEAVE": "Rostered while on {{type}}",
+      "NOT_EMPLOYED": "Not employed that day"
+    },
+    "fill": {
+      "title": "Fill from pattern",
+      "help": "Lays a rotation over the chosen staff for the whole roster. Days they're on leave, not employed, or rostered elsewhere are skipped.",
+      "action": "Fill",
+      "pattern": "Pattern",
+      "first_day": "First employee starts on",
+      "first_day_help": "The day of the cycle the roster's first date falls on.",
+      "stagger": "Each next employee starts later by (days)",
+      "stagger_help": "0 puts everyone on the same rotation.",
+      "staff": "Staff",
+      "all": "Select all",
+      "none": "Clear",
+      "overwrite": "Replace shifts already set",
+      "overwrite_help": "Off leaves set days alone and only fills empty ones.",
+      "required": "Pick a pattern and at least one employee.",
+      "no_patterns": "There are no rotation patterns yet. Add one under Shift setup."
+    },
+    "add_staff": {
+      "title": "Add staff",
+      "help": "Add someone from another unit, such as staff lent for the period.",
+      "employee": "Employee",
+      "action": "Add"
+    },
+    "swap": {
+      "title": "Change this shift",
+      "help": "{{name}}'s {{shift}} shift on {{date}}.",
+      "action": "Send",
+      "kind": "Change",
+      "other": "Their shift for this one",
+      "other_placeholder": "Pick a colleague's shift",
+      "cover": "Who covers it",
+      "reason": "Reason",
+      "required": "Fill in who takes the shift and why.",
+      "from": "Gives up",
+      "to": "Takes",
+      "roster": "Roster"
+    },
+    "swaps": {
+      "title": "Shift swaps",
+      "subtitle": "Changes to published rosters, and who approved them.",
+      "views": {
+        "all": "All",
+        "awaiting": "Waiting for me",
+        "pending": "Waiting"
+      }
+    },
+    "swap_steps": {
+      "approve": {
+        "title": "Approve swap",
+        "text": "{{from}}'s shift goes to {{to}}.",
+        "action": "Approve"
+      },
+      "reject": {
+        "title": "Reject swap",
+        "text": "The shifts stay with {{from}} and {{to}} as they are.",
+        "action": "Reject"
+      },
+      "cancel": {
+        "title": "Cancel swap",
+        "text": "Withdraw the swap between {{from}} and {{to}}?",
+        "action": "Cancel swap"
+      }
+    },
+    "employee": {
+      "title": "Shifts",
+      "subtitle": "From a week ago to two months ahead, on draft and published rosters.",
+      "none": "No shifts in this period.",
+      "shift": "Shift"
+    }
+  },
+  "imports": {
+    "title": "Imports",
+    "subtitle": "Add records in bulk from Excel. Each template's dropdowns hold your own data: employees, positions, leave types, pay components.",
+    "none": "You don't have permission for any import.",
+    "kind": "Import",
+    "what": "What it adds",
+    "template": "Download template",
+    "open": "Import",
+    "page_title": "Import: {{what}}",
+    "max_rows": "Up to {{max}} rows per file.",
+    "file_title": "File",
+    "file_text": "Download the template, fill in the Data sheet by picking from the dropdowns, then check the file. Nothing is saved until every row passes.",
+    "file": "Excel or CSV file",
+    "file_hint": "The filled template (.xlsx), or a CSV with the same headers, up to 10 MB.",
+    "read_failed": "The file could not be read.",
+    "ignore_duplicates": "Import possible duplicates",
+    "ignore_duplicates_text": "Save rows whose name and date of birth match an existing employee. Matching identity numbers are always refused.",
+    "check": "Check file",
+    "checking": "Checking...",
+    "import_one": "Import {{count}} row",
+    "import_other": "Import {{count}} rows",
+    "importing": "Importing...",
+    "all_or_nothing": "Either every row is saved or none is.",
+    "columns_title": "Columns",
+    "columns_text": "The template has these columns. Those marked with a list icon have a dropdown of values from the system.",
+    "column": "Column",
+    "required": "Required",
+    "what_to_enter": "What to enter",
+    "yes": "Yes",
+    "has_list": "Has a dropdown",
+    "line": "Row",
+    "row": "Record",
+    "reference": "Reference",
+    "problems": "Problems",
+    "row_ok": "Ready",
+    "saved_text": "The rows are saved.",
+    "errors_text": "Fix the rows below in the file and check it again.",
+    "ready_text": "Every row passed. Import to save them.",
+    "view": "See the records"
+  },
+  "approvals": {
+    "waiting_for": "Waiting for",
+    "nobody": "Nobody is set up to decide",
+    "names_more": "{{names}} and {{count}} more",
+    "step_of": "step {{step}} of {{total}}",
+    "step_statuses": {
+      "WAITING": "Not reached",
+      "PENDING": "Waiting",
+      "APPROVED": "Approved",
+      "REJECTED": "Sent back",
+      "CANCELLED": "Cancelled"
+    },
+    "processes": {
+      "LEAVE_REQUEST": "Leave request",
+      "CONTRACT": "Contract",
+      "EXIT": "Exit",
+      "EMPLOYEE_CHANGE": "Profile change",
+      "SHIFT_SWAP": "Shift swap",
+      "PAY_RUN": "Pay run"
+    },
+    "kind_labels": {
+      "LINE_MANAGER": "Line manager",
+      "UNIT_HEAD": "Head of the unit",
+      "ROLE": "Anyone with a role",
+      "USER": "A named user",
+      "PERMISSION": "Anyone who approves this kind of record"
+    },
+    "kind_help": {
+      "LINE_MANAGER": "Whoever holds the position the employee's position reports to. If that position is empty or its holder has no user account, the step goes one level further up.",
+      "UNIT_HEAD": "Whoever holds the position marked as head of the employee's unit (Organisation → Positions). If the unit has none, the step goes to the head of the unit above.",
+      "ROLE": "Any active user with this role can decide the step.",
+      "USER": "Only this user can decide the step.",
+      "PERMISSION": "Anyone holding the approve permission for this kind of record, as before flows existed."
+    },
+    "panel": {
+      "title": "Approval flow",
+      "yours": "Waiting for you: {{step}}.",
+      "waiting": "Waiting for {{step}}: {{names}}.",
+      "PENDING": "Waiting for a decision.",
+      "APPROVED": "Every step is approved.",
+      "REJECTED": "Sent back at the step marked below.",
+      "CANCELLED": "Withdrawn before every step was decided.",
+      "fallback": "Nobody was found for “{{kind}}”, so anyone who approves this kind of record can decide it. Link user accounts to employees, and mark unit heads, to route it properly.",
+      "step": "Step",
+      "decides": "Decided by",
+      "status": "Status",
+      "decision": "Decision"
+    },
+    "inbox": {
+      "title": "Waiting for me",
+      "subtitle": "Records whose current approval step is yours to decide, oldest first.",
+      "empty": "Nothing is waiting for you",
+      "empty_text": "Records appear here when an approval flow reaches a step you decide.",
+      "what": "Record",
+      "employee": "Employee",
+      "step": "Step",
+      "asked_by": "Submitted by",
+      "since": "Submitted",
+      "approve": "Approve",
+      "send_back": "Send back",
+      "decide_text": "{{what}}: {{summary}}. You are deciding the step “{{step}}”.",
+      "reason": "Reason",
+      "note": "Note (optional)",
+      "reason_required": "Give a reason for sending it back."
+    },
+    "flows": {
+      "title": "Approval flows",
+      "subtitle": "The steps each kind of record goes through before it is approved, and who decides each step.",
+      "process": "Record",
+      "steps": "Steps",
+      "source": "Set up",
+      "waiting_now": "Waiting now",
+      "custom": "Custom",
+      "built_in": "Built-in",
+      "reset": "Use built-in steps",
+      "reset_title": "Use the built-in steps for {{process}}?",
+      "reset_text": "New submissions will go through the built-in steps. Records already submitted keep the steps they started with.",
+      "footnote": "Records already submitted keep the steps they started with. Nobody decides two steps of the same record, the employee a record is about never decides it, and where settings separate duties the person who submitted it doesn't either.",
+      "edit_title": "Approval flow: {{process}}",
+      "edit_text": "Steps run in order. Each one must be approved before the next starts; sending back at any step ends the run.",
+      "step_n": "Step {{n}}",
+      "move_up": "Move up",
+      "move_down": "Move down",
+      "remove_step": "Remove step",
+      "add_step": "Add step",
+      "decided_by": "Decided by",
+      "role": "Role",
+      "user": "User",
+      "choose_role": "Choose a role",
+      "choose_user": "Choose a user",
+      "step_name": "Step name",
+      "step_name_hint": "Optional, e.g. Department head review",
+      "description": "Notes",
+      "missing_target": "Choose the role or user for every step that needs one."
+    }
+  },
+  "signature": {
+    "title": "Signature",
+    "text": "Draw your signature or upload a picture of it. Only you can see it.",
+    "draw": "Draw",
+    "upload": "Upload",
+    "pad_label": "Signature pad",
+    "pad_hint": "Sign here with your mouse, pen or finger",
+    "clear": "Clear",
+    "save": "Save signature",
+    "replace": "Replace",
+    "remove": "Remove",
+    "upload_hint": "A PNG, JPEG or WebP image up to {{size}}. Sign on white paper and crop close to the ink.",
+    "remove_title": "Remove your signature?",
+    "remove_text": "Your stored signature will be deleted. You can add a new one at any time."
   }
 }

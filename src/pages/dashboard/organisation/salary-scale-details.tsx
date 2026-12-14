@@ -105,8 +105,8 @@ const SalaryScaleDetailsPage = () => {
             <ActiveBadge active={scale.isActive} />
           </h1>
           <p className="text-sm text-muted-foreground">
-            {scale.code} · {t(`salaryScales.kinds.${scale.kind}`)} ·{" "}
-            {scale.currency} {t(`contracts.per.${scale.payFrequency}`)}
+            {t(`salaryScales.kinds.${scale.kind}`)} · {scale.currency}{" "}
+            {t(`contracts.per.${scale.payFrequency}`)}
           </p>
         </div>
         <div className="flex gap-2">
@@ -290,7 +290,6 @@ const SalaryScaleDetailsPage = () => {
           <CardContent>
             <DetailTable
               rows={[
-                { label: t("organisation.fields.code"), value: scale.code },
                 {
                   label: t("salaryScales.fields.kind"),
                   value: t(`salaryScales.kinds.${scale.kind}`),

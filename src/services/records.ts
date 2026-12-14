@@ -704,54 +704,6 @@ export const cancelChange = (uniqueId: string) =>
     { uniqueId }
   )
 
-// Bulk import
-
-export type ImportColumns = {
-  columns: string[]
-  requiredCount: number
-  maxRows: number
-}
-
-export async function fetchImportColumns(): Promise<ImportColumns> {
-  const data = await gql<{ getEmployeeImportColumns: ImportColumns }>(
-    `query GetEmployeeImportColumns {
-      getEmployeeImportColumns { columns requiredCount maxRows }
-    }`
-  )
-  return data.getEmployeeImportColumns
-}
-
-export type ImportResult = {
-  message: string
-  saved: boolean
-  dryRun: boolean
-  totalRows: number
-  errorRows: number
-  rows: {
-    line: number
-    name: string
-    employeeNumber: string | null
-    errors: { column: string; message: string }[]
-  }[]
-}
-
-export async function importEmployees(
-  csv: string,
-  dryRun: boolean,
-  ignorePossibleDuplicates: boolean
-): Promise<ImportResult> {
-  const data = await gql<{ importEmployees: ImportResult }>(
-    `mutation ImportEmployees($csv: String!, $dryRun: Boolean!, $ignore: Boolean!) {
-      importEmployees(csv: $csv, dryRun: $dryRun, ignorePossibleDuplicates: $ignore) {
-        message saved dryRun totalRows errorRows
-        rows { line name employeeNumber errors { column message } }
-      }
-    }`,
-    { csv, dryRun, ignore: ignorePossibleDuplicates }
-  )
-  return data.importEmployees
-}
-
 // Due lists
 
 export type DueEmployee = {

@@ -162,15 +162,7 @@ export function ReferenceDialog({
       onSubmit={form.handleSubmit(submit)}
       isSubmitting={form.formState.isSubmitting}
     >
-      <div className="grid gap-4 sm:grid-cols-[1fr_2fr]">
-        <TextField
-          control={control}
-          name="code"
-          label={t("organisation.fields.code")}
-          readOnly
-          disabled
-          placeholder={t("organisation.code_generated")}
-        />
+      <div className="grid gap-4">
         <TextField
           control={control}
           name="name"
@@ -434,13 +426,6 @@ export function WorkLocationsTab({
   const formFor = useWorkLocationForm()
   const columns: ColumnDef<WorkLocation>[] = [
     {
-      accessorKey: "code",
-      header: t("organisation.fields.code"),
-      cell: ({ row }) => (
-        <span className="font-medium">{row.original.code}</span>
-      ),
-    },
-    {
       id: "name",
       header: t("organisation.fields.name"),
       cell: ({ row }) => nameCell(row.original.name, row.original.address),
@@ -559,13 +544,6 @@ export function CadresTab({
   const { t } = useTranslation()
   const formFor = useCadreForm()
   const columns: ColumnDef<Cadre>[] = [
-    {
-      accessorKey: "code",
-      header: t("organisation.fields.code"),
-      cell: ({ row }) => (
-        <span className="font-medium">{row.original.code}</span>
-      ),
-    },
     {
       id: "name",
       header: t("organisation.fields.name"),
@@ -718,7 +696,6 @@ export function DocumentTypesTab({
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>{t("organisation.fields.code")}</TableHead>
                 <TableHead>{t("organisation.fields.name")}</TableHead>
                 <TableHead>{t("organisation.document_type.rules")}</TableHead>
                 <TableHead className="text-right">
@@ -734,7 +711,7 @@ export function DocumentTypesTab({
               {types.length === 0 && (
                 <TableRow>
                   <TableCell
-                    colSpan={6}
+                    colSpan={5}
                     className="h-20 text-center text-muted-foreground"
                   >
                     {t("dataTable.no_results")}
@@ -743,7 +720,6 @@ export function DocumentTypesTab({
               )}
               {types.map((type) => (
                 <TableRow key={type.uniqueId}>
-                  <TableCell className="font-medium">{type.code}</TableCell>
                   <TableCell>{nameCell(type.name, type.description)}</TableCell>
                   <TableCell className="space-x-1">
                     {type.isConfidential && (

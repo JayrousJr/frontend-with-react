@@ -151,10 +151,11 @@ const PayComponentDetailsPage = () => {
             )}
             <ActiveBadge active={component.isActive} />
           </h1>
-          <p className="text-sm text-muted-foreground">
-            {component.code}
-            {component.authority && ` · ${component.authority}`}
-          </p>
+          {component.authority && (
+            <p className="text-sm text-muted-foreground">
+              {component.authority}
+            </p>
+          )}
         </div>
         <div className="flex flex-wrap gap-2">
           {canAudit && (
@@ -361,7 +362,6 @@ const PayComponentDetailsPage = () => {
           <CardContent>
             <DetailTable
               rows={[
-                { label: t("organisation.fields.code"), value: component.code },
                 {
                   label: t("payroll.fields.kind"),
                   value: t(`payroll.kinds.${component.kind}`),

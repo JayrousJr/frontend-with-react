@@ -34,13 +34,6 @@ export function CostCentresTab({
 
   const columns: ColumnDef<CostCentre>[] = [
     {
-      accessorKey: "code",
-      header: t("organisation.fields.code"),
-      cell: ({ row }) => (
-        <span className="font-medium">{row.original.code}</span>
-      ),
-    },
-    {
       id: "name",
       header: t("organisation.fields.name"),
       cell: ({ row }) => (

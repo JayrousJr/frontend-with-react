@@ -17,6 +17,8 @@ import {
 } from "lucide-react"
 import { toast } from "sonner"
 
+import { ApprovalPanel } from "@/components/approval-panel"
+import { useApproval } from "@/hooks/use-approval"
 import { ConfirmDialog } from "@/components/form/form-kit"
 import { refLabel } from "@/components/form/refs"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
@@ -94,7 +96,17 @@ function Facts({ rows }: { rows: [string, React.ReactNode][] }) {
 
 const ExitDetailsPage = () => {
   const { t } = useTranslation()
-  const { exit: x, settlement } = useLoaderData() as ExitData
+  const { exit, settlement } = useLoaderData() as ExitData
+  const approval = useApproval("EXIT", exit.uniqueId, exit)
+  // The approval flow says who decides; exits submitted before flows
+  // existed fall back to the permission.
+  const waiting = exit.status === "PENDING_APPROVAL"
+  const decides = approval === null ? exit.canApprove : !!approval?.canDecide
+  const x = {
+    ...exit,
+    canApprove: waiting && decides,
+    canReturn: waiting && (approval === null ? exit.canReturn : decides),
+  }
   const navigate = useNavigate()
   const revalidator = useRevalidator()
   const [open, setOpen] = useState<Open>(null)
@@ -591,6 +603,8 @@ const ExitDetailsPage = () => {
       </Card>
 
       <FinalPay exit={x} settlement={settlement} onDone={refresh} />
+
+      <ApprovalPanel approval={approval} />
 
       <Card>
         <CardHeader>

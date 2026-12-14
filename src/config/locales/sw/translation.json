@@ -32,12 +32,6 @@
     "oauth_failed": "Kuingia kumeshindikana",
     "oauth_failed_message": "Hatukuweza kukamilisha kuingia kupitia mtoa huduma wako. Tafadhali jaribu tena.",
     "back_to_login": "Rudi kwenye kuingia",
-    "panel": {
-      "title": "Watumishi, mishahara na likizo za taasisi yako mahali pamoja.",
-      "employees": "Kumbukumbu za watumishi na historia ya ajira",
-      "payroll": "Mishahara pamoja na makato ya kisheria ya Tanzania",
-      "leave": "Likizo, mahudhurio na idhini"
-    },
     "forgot": {
       "title": "Weka upya nenosiri lako",
       "description": "Weka barua pepe uliyojisajili nayo na tutakutumia kiungo cha kuweka upya.",
@@ -176,7 +170,45 @@
     "details_title": "Taarifa za akaunti",
     "page_of": "Ukurasa {{page}} kati ya {{total}}",
     "previous": "Iliyopita",
-    "next": "Ifuatayo"
+    "next": "Ifuatayo",
+    "employee": {
+      "title": "Rekodi ya mfanyakazi",
+      "text": "Mfanyakazi ambaye akaunti hii ni yake. Hatua za idhini za msimamizi na mkuu wa kitengo zinawapata watu kupitia kiungo hiki.",
+      "none": "Haijaunganishwa na mfanyakazi.",
+      "link": "Unganisha",
+      "change": "Badilisha",
+      "unlink": "Tenganisha"
+    },
+    "add": {
+      "button": "Ongeza mtumiaji",
+      "title": "Ongeza mtumiaji",
+      "text": "Chagua mfanyakazi; jina na barua pepe vinajazwa kutoka kwenye rekodi yake. Nenosiri linatengenezwa na kutumwa kwake kwa barua pepe.",
+      "submit": "Ongeza mtumiaji",
+      "role_hint": "Jukumu linampa mtumiaji ruhusa zake. USER anaona akaunti yake tu.",
+      "employee_hint": "Kila mfanyakazi anaweza kuwa na akaunti moja.",
+      "required": "Chagua mfanyakazi na uweke barua pepe.",
+      "employee": "Mfanyakazi",
+      "employee_number": "Namba ya mfanyakazi",
+      "email_hint": "Kutoka kwenye rekodi ya mfanyakazi. Ibadilishe kama ataingia kwa anwani nyingine.",
+      "email_missing": "Rekodi ya mfanyakazi haina barua pepe. Andika anwani atakayoitumia kuingia.",
+      "password_note": "Nenosiri litatengenezwa na kutumwa kwa anwani hii. Anaweza kulibadilisha kwenye Akaunti yangu."
+    },
+    "permissions": {
+      "title": "Ruhusa",
+      "text": "Ana ruhusa {{granted}} kati ya {{total}}. Alama za kijivu zinatoka kwenye jukumu la {{role}}; weka alama kwa nyingine kuzitoa moja kwa moja.",
+      "all": "Zote ({{count}})",
+      "granted": "Alizopewa ({{count}})",
+      "missing": "Hajapewa ({{count}})",
+      "none_missing": "Mtumiaji huyu ana ruhusa zote.",
+      "permission": "Ruhusa",
+      "allows": "Inaruhusu nini",
+      "source": "Imetolewa kupitia",
+      "from_role": "Jukumu: {{role}}",
+      "direct": "Moja kwa moja",
+      "not_granted": "Hajapewa",
+      "locked": "Inatoka kwenye jukumu; badilisha jukumu kuiondoa",
+      "undo": "Tendua mabadiliko"
+    }
   },
   "dataTable": {
     "search": "Tafuta...",
@@ -257,6 +289,33 @@
         "register": "Rejista ya mishahara",
         "components": "Vipengele vya malipo",
         "runs": "Mizunguko ya mishahara"
+      },
+      "leave": {
+        "title": "Likizo",
+        "requests": "Maombi",
+        "awaiting": "Yanayonisubiri",
+        "calendar": "Kalenda",
+        "balances": "Salio",
+        "types": "Aina za likizo"
+      },
+      "shifts": {
+        "title": "Zamu",
+        "rosters": "Ratiba",
+        "swaps": "Kubadilishana",
+        "awaiting": "Maombi yanayonisubiri",
+        "setup": "Mipangilio ya zamu"
+      },
+      "imports": {
+        "title": "Uingizaji",
+        "employees": "Watumishi",
+        "leave_balances": "Masalio ya likizo",
+        "salary_records": "Historia ya mishahara",
+        "pay_items": "Vipengele vya malipo"
+      },
+      "approvals": {
+        "title": "Idhini",
+        "inbox": "Zinazonisubiri",
+        "flows": "Mitiririko ya idhini"
       }
     }
   },
@@ -334,6 +393,34 @@
     "pay_run_returned": {
       "title": "Mzunguko wa mishahara umerudishwa",
       "message": "Mzunguko wa mishahara wa {{period}} ({{run}}) umerudishwa: {{note}}"
+    },
+    "leave_submitted": {
+      "title": "Likizo inakusubiri",
+      "message": "{{type}} ya {{employee}}, siku {{days}} kuanzia {{from}}, inahitaji uamuzi wako."
+    },
+    "leave_approved": {
+      "title": "Likizo imeidhinishwa",
+      "message": "{{type}} ya {{employee}}, siku {{days}} kuanzia {{from}}, imeidhinishwa."
+    },
+    "leave_rejected": {
+      "title": "Likizo imekataliwa",
+      "message": "{{type}} ya {{employee}} imekataliwa: {{note}}"
+    },
+    "roster_published": {
+      "title": "Ratiba imechapishwa",
+      "message": "Ratiba ya {{unit}} ya {{from}} hadi {{to}} imechapishwa."
+    },
+    "shift_swap_requested": {
+      "title": "Ombi la kubadilishana zamu",
+      "message": "Zamu ya {{from}} ingeenda kwa {{to}}."
+    },
+    "shift_swap_approved": {
+      "title": "Ombi la zamu limeidhinishwa",
+      "message": "Zamu ya {{from}} imeenda kwa {{to}}."
+    },
+    "shift_swap_rejected": {
+      "title": "Ombi la zamu limekataliwa",
+      "message": "Zamu ya {{from}} inabaki kwake."
     }
   },
   "validation": {
@@ -436,7 +523,9 @@
       "reminder_days": "Orodhesha hadi namba sita kati ya 1 na 365, zikitenganishwa kwa koma.",
       "clearance_count": "Vipengele visizidi {{max}}.",
       "clearance_length": "Kila kipengele kisizidi herufi {{max}}.",
-      "pay_basis": "Ruhusu mshahara wa daraja, usio na daraja, au vyote viwili."
+      "pay_basis": "Ruhusu mshahara wa daraja, usio na daraja, au vyote viwili.",
+      "color": "Tumia rangi kama #e65909.",
+      "clock_time": "Tumia saa kama 20:00."
     },
     "organisation": {
       "title": "Taasisi",
@@ -470,7 +559,8 @@
       "no_logo": "Hakuna nembo",
       "remove_logo": "Ondoa nembo",
       "logo_saved": "Nembo imehifadhiwa",
-      "logo_removed": "Nembo imeondolewa"
+      "logo_removed": "Nembo imeondolewa",
+      "vrn": "VRN (namba ya usajili wa VAT)"
     },
     "employees": {
       "title": "Watumishi",
@@ -528,7 +618,10 @@
       "documentTypePrefix": "Aina za nyaraka",
       "digits": "Tarakimu baada ya kiambishi",
       "salaryScalePrefix": "Skeli za mishahara",
-      "payComponentPrefix": "Vipengele vya malipo"
+      "payComponentPrefix": "Vipengele vya malipo",
+      "leaveTypePrefix": "Kiambishi cha aina ya likizo",
+      "leaveRequestPrefix": "Kiambishi cha ombi la likizo",
+      "shiftTypePrefix": "Aina za zamu"
     },
     "exits": {
       "title": "Kuondoka kazini",
@@ -579,6 +672,61 @@
       "net_pay_account": "Akaunti ya mishahara halisi",
       "deductions_account": "Akaunti ya makato yanayodaiwa",
       "accounts_help": "Kuweka kwenye vitabu huweka debiti mapato na michango ya mwajiri kwenye akaunti za gharama, na krediti mishahara halisi na makato kwenye akaunti nyingine. Kipengele kinaweza kutaja akaunti zake badala yake."
+    },
+    "documents": {
+      "title": "Chapa na nyaraka",
+      "description": "Rangi za mfumo na za nyaraka zinazochapishwa, na kinachoonekana juu ya kila PDF.",
+      "primary_color": "Rangi kuu",
+      "primary_color_help": "Vitufe vikuu, kipengele cha menyu kilichofunguliwa, na vichwa vya nyaraka.",
+      "accent_color": "Rangi ya pili",
+      "accent_color_help": "Kipande kifupi kinene mwanzoni mwa mstari chini ya kichwa cha nyaraka.",
+      "header_fields": "Taarifa za kichwa",
+      "header_fields_help": "Weka alama kwa kinachokaa upande wa kulia wa kichwa, chini ya nembo, na tumia mishale kupanga mpangilio. Taarifa zisizojazwa kwenye mipangilio ya taasisi zinarukwa.",
+      "move_up": "Peleka juu",
+      "move_down": "Peleka chini",
+      "fields": {
+        "LOGO": "Nembo",
+        "LEGAL_NAME": "Jina rasmi",
+        "TRADING_NAME": "Jina la biashara",
+        "POSTAL_ADDRESS": "Anwani ya posta",
+        "PHYSICAL_ADDRESS": "Mahali ilipo",
+        "PHONE": "Simu",
+        "EMAIL": "Barua pepe",
+        "TIN": "TIN",
+        "VRN": "VRN",
+        "REGISTRATION_NUMBER": "Namba ya usajili"
+      },
+      "preview": {
+        "title": "Mwonekano",
+        "document_title": "Hati ya mshahara ya Desemba 2026",
+        "person": "Asha Juma Mwakyusa",
+        "status": "Imewekwa",
+        "phone": "Simu {{value}}",
+        "registration": "Namba ya usajili {{value}}",
+        "app": "Vitufe kwenye mfumo:"
+      }
+    },
+    "leave": {
+      "title": "Likizo",
+      "description": "Jinsi maombi ya likizo yanavyoamuliwa.",
+      "require_approval": "Likizo inahitaji idhini",
+      "require_approval_description": "Imezimwa: likizo inaidhinishwa mara inapoingizwa.",
+      "separate_duties": "Kutenganisha majukumu",
+      "separate_duties_description": "Aliyeingiza ombi hawezi kuliidhinisha."
+    },
+    "shifts": {
+      "title": "Zamu",
+      "description": "Mipaka ya muda wa kazi ambayo ratiba hukaguliwa nayo, na jinsi maombi ya kubadilishana zamu yanavyoamuliwa.",
+      "daily_rest_hours": "Mapumziko kati ya zamu (saa)",
+      "max_consecutive_days": "Siku nyingi zaidi mfululizo",
+      "max_shift_hours": "Zamu ndefu zaidi (saa)",
+      "night_start": "Kazi ya usiku inaanza",
+      "night_end": "Kazi ya usiku inaisha",
+      "limits_help": "Thamani za awali ni za ELRA: mapumziko ya saa 12 kati ya zamu na siku moja ya mapumziko kila wiki (k.24), saa 12 kwa siku zaidi (k.19), na kazi ya usiku kuanzia 20:00 hadi 06:00 (k.20). Saa za wiki zinatoka sehemu ya Kalenda. Ratiba zinazozidi mipaka hii zinaonyeshwa, hazikataliwi.",
+      "require_swap_approval": "Kubadilishana kunahitaji idhini",
+      "require_swap_approval_description": "Ikizimwa: zamu zinahamishwa mara ombi linapotolewa.",
+      "separate_duties": "Mgawanyo wa majukumu",
+      "separate_duties_description": "Aliyeomba kubadilishana hawezi kuidhinisha."
     }
   },
   "organisation": {
@@ -670,7 +818,10 @@
       "close_title": "Funga {{name}}",
       "close_text": "Nafasi zinazoripoti kwake lazima zielekezwe kwingine kwanza.",
       "delete_title": "Futa {{name}}?",
-      "delete_text": "Ni kwa nafasi zilizoongezwa kimakosa tu. Ifunge ili kuhifadhi historia yake."
+      "delete_text": "Ni kwa nafasi zilizoongezwa kimakosa tu. Ifunge ili kuhifadhi historia yake.",
+      "unit_head": "Mkuu wa kitengo",
+      "make_unit_head": "Fanya mkuu wa kitengo",
+      "not_unit_head": "Si mkuu wa kitengo"
     },
     "cost_centre": {
       "add": "Ongeza kituo cha gharama",
@@ -816,7 +967,9 @@
       "contracts": "Mikataba",
       "exits": "Kuondoka",
       "pay": "Malipo",
-      "salary": "Mshahara"
+      "salary": "Mshahara",
+      "leave": "Likizo",
+      "shifts": "Zamu"
     },
     "sections": {
       "personal": "Taarifa binafsi",
@@ -1095,55 +1248,6 @@
       "delete_title": "Futa {{name}}?",
       "delete_text": "Leseni itaondolewa kwenye kumbukumbu."
     },
-    "import": {
-      "title": "Ingiza watumishi",
-      "subtitle": "Ongeza watumishi wengi kwa mara moja kutoka faili la CSV, hadi safu {{max}}.",
-      "file_title": "Faili",
-      "file_text": "Pakua kiolezo, jaza mtumishi mmoja kwa kila safu, kisha kagua faili. Hakuna kinachohifadhiwa hadi kila safu ipite.",
-      "template": "Pakua kiolezo",
-      "file": "Faili la CSV",
-      "ignore_duplicates": "Ingiza wanaoweza kujirudia",
-      "ignore_duplicates_text": "Hifadhi safu ambazo jina na tarehe ya kuzaliwa vinalingana na mtumishi aliyepo. Namba za utambulisho zinazolingana hukataliwa daima.",
-      "check": "Kagua faili",
-      "checking": "Inakagua...",
-      "import_one": "Ingiza mtumishi {{count}}",
-      "import_other": "Ingiza watumishi {{count}}",
-      "importing": "Inaingiza...",
-      "all_or_nothing": "Ama safu zote zinahifadhiwa ama hakuna.",
-      "columns_title": "Safu wima",
-      "columns_text": "Majina ya safu wima hayajali herufi kubwa. Nafasi, vituo vya kazi na vituo vya gharama hutajwa kwa msimbo.",
-      "column": "Safu wima",
-      "required": "Lazima",
-      "format": "Muundo",
-      "yes": "Ndiyo",
-      "line": "Mstari",
-      "problems": "Matatizo",
-      "row_ok": "Tayari",
-      "saved_text": "Watumishi sasa wako kwenye orodha.",
-      "errors_text": "Rekebisha safu zilizo hapa chini kisha kagua faili tena.",
-      "ready_text": "Kila safu imepita. Ingiza ili kuzihifadhi.",
-      "view_list": "Nenda kwa watumishi",
-      "formats": {
-        "dateOfBirth": "YYYY-MM-DD au DD/MM/YYYY",
-        "hireDate": "YYYY-MM-DD au DD/MM/YYYY",
-        "probationEndDate": "YYYY-MM-DD au DD/MM/YYYY",
-        "positionCode": "Msimbo wa nafasi iliyo wazi",
-        "employmentType": "PERMANENT, FIXED_TERM, SPECIFIC_TASK, PART_TIME, SEASONAL, CASUAL au INTERNSHIP",
-        "employeeNumber": "Ikiachwa wazi, namba hutengenezwa",
-        "gender": "MALE au FEMALE (M au F)",
-        "maritalStatus": "SINGLE, MARRIED, DIVORCED, WIDOWED au SEPARATED",
-        "nationality": "Msimbo wa nchi wa herufi mbili; TZ ikiachwa wazi",
-        "nidaNumber": "Tarakimu 20",
-        "tin": "Tarakimu 9",
-        "pensionScheme": "NSSF, PSSSF au OTHER",
-        "heslbBeneficiary": "Ndiyo au hapana",
-        "workLocationCode": "Msimbo wa kituo cha kazi",
-        "costCentreCode": "Msimbo wa kituo cha gharama",
-        "bankAccountNumber": "Herufi au tarakimu 5 hadi 34"
-      },
-      "read_failed": "Faili halikuweza kusomwa.",
-      "file_hint": "Faili la CSV lililotengenezwa kutoka kwenye kiolezo, hadi MB 2."
-    },
     "approvals": {
       "title": "Idhini za mabadiliko",
       "subtitle": "Mabadiliko ya majina, namba za utambulisho na taarifa za benki husubiri hapa mtu wa pili.",
@@ -1189,7 +1293,12 @@
       "overdue_one": "Imepitwa siku {{count}}",
       "overdue_other": "Imepitwa siku {{count}}",
       "contracts_text": "Mikataba inayotumika inayoisha ndani ya siku 90. Ihuishe au irekebishe kabla haijaisha."
-    }
+    },
+    "picker": {
+      "placeholder": "Chagua mfanyakazi",
+      "search": "Jina au namba ya mfanyakazi"
+    },
+    "import_button": "Ingiza kutoka Excel"
   },
   "history": {
     "when": "Lini",
@@ -2036,7 +2145,8 @@
       "NEGATIVE_NET": "Makato ni zaidi ya mapato.",
       "NO_RATE": "{{subject}} haina kiwango kilichochapishwa kwa mwezi huu na imeachwa.",
       "NET_CHANGE": "Mshahara halisi umebadilika {{subject}} ukilinganisha na mwezi wa mwisho uliowekwa.",
-      "LOAN_FINAL_INSTALMENT": "{{subject}}: awamu ya mwisho, ndogo kuliko kawaida."
+      "LOAN_FINAL_INSTALMENT": "{{subject}}: awamu ya mwisho, ndogo kuliko kawaida.",
+      "UNPAID_LEAVE": "Mshahara wa msingi umepunguzwa kwa siku {{subject}} za likizo bila malipo."
     },
     "register": {
       "title": "Rejista ya mishahara",
@@ -2271,5 +2381,657 @@
   },
   "form": {
     "this_field": "Sehemu hii"
+  },
+  "leave": {
+    "title": "Likizo",
+    "subtitle": "Likizo zilizoingizwa kwa wafanyakazi, na maombi yanayosubiri uamuzi.",
+    "search": "Tafuta kwa jina, namba ya mfanyakazi au namba ya ombi",
+    "loading": "Inapakia likizo…",
+    "details": "Ombi",
+    "own_request": "Uliingiza ombi hili, kwa hiyo mtu mwingine mwenye ruhusa ya kuidhinisha likizo anapaswa kuliamua.",
+    "views": {
+      "all": "Maombi yote",
+      "awaiting": "Yanayonisubiri",
+      "pending": "Yanayosubiri"
+    },
+    "statuses": {
+      "PENDING": "Linasubiri",
+      "APPROVED": "Limeidhinishwa",
+      "REJECTED": "Limekataliwa",
+      "CANCELLED": "Limefutwa"
+    },
+    "actions": {
+      "CREATED": "Limeingizwa",
+      "UPDATED": "Limebadilishwa",
+      "APPROVED": "Limeidhinishwa",
+      "REJECTED": "Limekataliwa",
+      "CANCELLED": "Limefutwa",
+      "DOCUMENT_ADDED": "Hati imeambatishwa",
+      "DOCUMENT_REMOVED": "Hati imeondolewa",
+      "DOCUMENT_VERIFIED": "Hati imethibitishwa"
+    },
+    "categories": {
+      "ANNUAL": "Ya mwaka",
+      "SICK": "Ugonjwa",
+      "MATERNITY": "Uzazi (mama)",
+      "PATERNITY": "Uzazi (baba)",
+      "FAMILY": "Majukumu ya familia",
+      "COMPASSIONATE": "Msiba",
+      "STUDY": "Masomo",
+      "UNPAID": "Bila malipo",
+      "SPECIAL": "Maalum",
+      "OTHER": "Nyingine"
+    },
+    "cycles": {
+      "CALENDAR_YEAR": "Mwaka wa kalenda",
+      "HIRE_ANNIVERSARY": "Kuanzia tarehe ya ajira",
+      "PER_REQUEST": "Kila ombi"
+    },
+    "accruals": {
+      "UPFRONT": "Zote mwanzoni mwa kipindi",
+      "MONTHLY": "Kila mwezi, mwishoni mwa mwezi"
+    },
+    "bases": {
+      "WORKING_DAYS": "Siku za kazi",
+      "CALENDAR_DAYS": "Siku za kalenda"
+    },
+    "fields": {
+      "number": "Namba",
+      "employee": "Mfanyakazi",
+      "type": "Aina ya likizo",
+      "dates": "Tarehe",
+      "startDate": "Siku ya kwanza",
+      "endDate": "Siku ya mwisho",
+      "days": "Siku",
+      "reason": "Sababu",
+      "half": "nusu siku",
+      "pay": "Malipo",
+      "position": "Cheo",
+      "preparedBy": "Imeingizwa na",
+      "decidedBy": "Imeamuliwa na",
+      "decisionNote": "Maelezo ya uamuzi"
+    },
+    "pay": {
+      "on_approval": "Yanawekwa likizo ikiidhinishwa",
+      "flat": "{{percent}}% ya mshahara",
+      "reduced": "{{percent}}% ya mshahara, kisha {{reduced}}% kuanzia {{from}}"
+    },
+    "form": {
+      "new_title": "Ingiza likizo",
+      "edit_title": "Badilisha ombi la likizo",
+      "text": "Likizo ya mfanyakazi mmoja. Siku na salio vinasasishwa unapochagua tarehe.",
+      "submit": "Ingiza",
+      "type_placeholder": "Chagua aina ya likizo",
+      "required": "Inahitajika",
+      "end_before_start": "Siku ya mwisho haiwezi kuwa kabla ya ya kwanza.",
+      "half_day": "Nusu siku",
+      "start_half": "Siku ya kwanza ni nusu siku",
+      "end_half": "Siku ya mwisho ni nusu siku",
+      "preview_hint": "Chagua mfanyakazi, aina ya likizo na tarehe kuona siku zinazohesabiwa.",
+      "counts": {
+        "WORKING_DAYS": "Siku {{days}} za kazi, bila wikendi na sikukuu.",
+        "CALENDAR_DAYS": "Siku {{days}} za kalenda."
+      },
+      "leaves": "Siku {{available}} zinapatikana sasa; zitabaki {{after}} baada ya ombi hili.",
+      "pay": "Analipwa {{percent}}% kwa siku hizi.",
+      "document_needed": "Hati ya ushahidi inahitajika kabla ya kuidhinisha.",
+      "over_limit": "Hii ni zaidi ya salio linaloruhusu. Ingiza chache, au rekebisha salio kwanza.",
+      "unconfirmed": "Takwimu hizi zimetoka kwenye sheria kama zilivyowekwa awali na HR bado haijazithibitisha."
+    },
+    "steps": {
+      "note": "Maelezo (si lazima)",
+      "reason": "Sababu",
+      "note_required": "Toa sababu.",
+      "approve": {
+        "title": "Idhinisha likizo",
+        "text": "{{name}}, siku {{days}}. Kuidhinisha kunaweka malipo ya siku hizi na kumweka mfanyakazi likizoni.",
+        "action": "Idhinisha"
+      },
+      "reject": {
+        "title": "Kataa ombi",
+        "text": "{{name}}, siku {{days}}. Aliyeliingiza ataona sababu yako.",
+        "action": "Kataa"
+      },
+      "cancel": {
+        "title": "Futa likizo",
+        "text": "{{name}}, siku {{days}}. Siku zinarudi kwenye salio.",
+        "action": "Futa likizo"
+      }
+    },
+    "document": {
+      "title": "Hati ya ushahidi",
+      "required": "Inahitajika kwa likizo ndefu kiasi hiki, kama cheti cha daktari.",
+      "optional": "Haihitajiki kwa ombi hili, lakini unaweza kuambatisha.",
+      "needed": "Ambatisha hati ya ushahidi kabla ombi hili halijaidhinishwa.",
+      "hint": "PDF au picha, hadi MB 10.",
+      "none": "Hakuna hati iliyoambatishwa.",
+      "verify": "Thibitisha",
+      "verified": "Imethibitishwa na {{name}} tarehe {{at}}",
+      "remove": "Ondoa hati",
+      "remove_text": "Faili litafutwa. Unaweza kuambatisha jingine baadaye."
+    },
+    "history": {
+      "title": "Historia",
+      "when": "Lini",
+      "action": "Hatua",
+      "by": "Na",
+      "note": "Maelezo"
+    },
+    "balance": {
+      "title": "Salio la likizo",
+      "subtitle": "Salio la leo. Maombi yanayosubiri yanazuiliwa kwenye kinachopatikana.",
+      "cycle": "Kipindi",
+      "entitlement": "Stahili",
+      "carried": "Kutoka nyuma",
+      "accrued": "Zilizopatikana",
+      "adjusted": "Marekebisho",
+      "taken": "Zilizochukuliwa",
+      "pending": "Zinasubiri",
+      "available": "Zinapatikana",
+      "untracked": "Hakuna salio",
+      "none": "Hakuna aina ya likizo inayomhusu mfanyakazi huyu.",
+      "per_request": "Kila ombi",
+      "eligible_from": "Inaweza kuchukuliwa kuanzia {{date}}"
+    },
+    "employee": {
+      "requests": "Maombi ya likizo",
+      "no_requests": "Hakuna likizo iliyoingizwa."
+    },
+    "adjustments": {
+      "title": "Marekebisho ya salio",
+      "new": "Rekebisha salio",
+      "text": "Inaingiza salio la kabla ya mfumo, inasahihisha salio, au inaondoa siku zilizolipwa fedha.",
+      "kind": "Aina",
+      "kinds": {
+        "OPENING": "Salio la kuanzia",
+        "ADJUSTMENT": "Marekebisho",
+        "ENCASHMENT": "Zimelipwa fedha"
+      },
+      "on": "Tarehe",
+      "by": "Na",
+      "required": "Chagua aina na uweke siku na sababu.",
+      "days_hint": "Chanya inaongeza siku; hasi inazitoa.",
+      "encash_hint": "Andika siku zilizolipwa kama namba hasi, mfano −5.",
+      "delete": "Ondoa marekebisho",
+      "delete_text": "Salio litarudi lilivyokuwa bila marekebisho haya."
+    },
+    "calendar": {
+      "title": "Kalenda ya likizo",
+      "subtitle": "Nani yuko likizoni kila siku ya mwezi.",
+      "all_types": "Aina zote za likizo",
+      "empty": "Hakuna likizo mwezi huu.",
+      "days": "Siku za kutokuwepo"
+    },
+    "balances": {
+      "title": "Salio la likizo",
+      "subtitle": "Salio la aina moja ya likizo kwa wote walio kazini siku hiyo.",
+      "as_of": "Hadi",
+      "search": "Tafuta kwa jina au namba ya mfanyakazi"
+    },
+    "types": {
+      "title": "Aina za likizo",
+      "subtitle": "Aina za likizo, na matoleo ya sera yanayoweka stahili na malipo.",
+      "new": "Aina mpya ya likizo",
+      "edit": "Hariri aina ya likizo",
+      "code": "Msimbo",
+      "name": "Jina",
+      "category": "Kundi",
+      "description": "Maelezo",
+      "entitlement": "Stahili",
+      "since": "Sera ya sasa kuanzia",
+      "statutory": "Ya kisheria",
+      "active": "Inatumika",
+      "inactive": "Imezimwa",
+      "active_hint": "Aina iliyozimwa haiwezi kuchaguliwa kwa maombi mapya.",
+      "name_required": "Ipe aina ya likizo jina.",
+      "no_limit": "Bila kikomo",
+      "per_request": "Siku {{days}} kila mara",
+      "per_cycle": "Siku {{days}} kwa miezi {{months}}",
+      "unconfirmed": "Haijathibitishwa",
+      "unconfirmed_hint": "Imejazwa kutoka sheria; HR haijathibitisha takwimu hizi.",
+      "delete": "Futa aina ya likizo",
+      "delete_text": "{{name}} itafutwa. Aina zilizokwisha tumika zinaweza kuzimwa tu."
+    },
+    "policy": {
+      "title": "Matoleo ya sera",
+      "subtitle": "Kila toleo linatumika kuanzia tarehe yake. Likizo inahesabiwa kwa toleo lililokuwepo siku yake ya kwanza.",
+      "new": "Toleo jipya",
+      "edit": "Hariri toleo",
+      "text": "Toleo jipya linatumika kuanzia tarehe yake. Toleo ambalo likizo imechukuliwa chini yake haliwezi kubadilishwa.",
+      "delete": "Futa toleo",
+      "delete_text": "Toleo la kuanzia {{date}} litafutwa.",
+      "groups": {
+        "scope": "Linawahusu nani",
+        "entitlement": "Stahili",
+        "pay": "Malipo",
+        "limits": "Mipaka",
+        "law": "Msingi wa kisheria"
+      },
+      "effectiveFrom": "Linatumika kuanzia",
+      "jurisdiction": "Eneo la sheria",
+      "both_jurisdictions": "Bara na Zanzibar",
+      "gender": "Jinsia",
+      "any": "Yoyote",
+      "employmentTypes": "Aina za ajira",
+      "employmentTypes_hint": "Usipochagua, linahusu aina zote za ajira.",
+      "scope": "Linawahusu",
+      "everyone": "Wote",
+      "statutoryDays": "Kiwango cha kisheria (siku)",
+      "statutoryDays_hint": "Stahili haiwezi kushuka chini ya hiki.",
+      "entitlementDays": "Stahili (siku)",
+      "entitlementDays_hint": "Acha wazi kwa bila kikomo na bila salio.",
+      "cycle": "Kipindi cha likizo",
+      "cycleMonths": "Urefu wa kipindi (miezi)",
+      "accrual": "Inavyopatikana",
+      "dayBasis": "Siku zinazohesabiwa",
+      "eligibilityMonths": "Miezi ya kazi kabla ya kuchukua",
+      "eligibilityMonths_hint": "0 kwa kuanzia siku ya kwanza.",
+      "payPercent": "Malipo (%)",
+      "reducedAfterDays": "Malipo kamili kwa (siku)",
+      "reducedPayPercent": "Kisha malipo (%)",
+      "reduced_hint": "Kwa likizo ambayo malipo hushuka baada ya siku kadhaa ndani ya kipindi, kama ugonjwa. Vinginevyo acha zote wazi.",
+      "pay_reduced": "{{percent}}% kwa siku {{after}}, kisha {{reduced}}%",
+      "carryForwardDays": "Zinazohamia kipindi kijacho (siku)",
+      "carryForwardDays_hint": "Wazi inahamisha salio lote; 0 haihamishi chochote.",
+      "maxBalance": "Salio la juu kabisa (siku)",
+      "maxDaysPerRequest": "Siku nyingi zaidi kwa ombi moja",
+      "documentAfterDays": "Hati inahitajika",
+      "documentAfterDays_hint": "Inahitajika kwa maombi marefu kuliko siku hizi. 0 kila mara, wazi kamwe.",
+      "allowNegative": "Ruhusu salio kushuka chini ya sifuri",
+      "encashable": "Inaweza kulipwa fedha",
+      "legalConfirmed": "Takwimu zimethibitishwa na sheria ya sasa",
+      "legalConfirmed_hint": "Iache imezimwa hadi HR au mwanasheria azikague.",
+      "note": "Maelezo",
+      "note_hint": "Msingi wa kisheria au sababu ya mabadiliko. Yanahitajika ukishusha kiwango cha kisheria.",
+      "legal_minimum": "Kiwango cha kisheria {{days}}",
+      "all": "Zote",
+      "never": "Kamwe",
+      "always": "Kila mara",
+      "after": "Zaidi ya siku {{days}}",
+      "yes": "Ndiyo",
+      "no": "Hapana"
+    },
+    "balances_import": "Ingiza masalio"
+  },
+  "breadcrumbs": {
+    "details": "Maelezo"
+  },
+  "shifts": {
+    "loading": "Inapakia zamu…",
+    "note": "Maelezo (si lazima)",
+    "note_required": "Weka sababu kwanza.",
+    "reason": "Sababu",
+    "kinds": {
+      "REGULAR": "Kawaida",
+      "ON_CALL": "Kusubiri wito"
+    },
+    "kinds_help": {
+      "REGULAR": "Inahesabiwa kama saa za kazi na katika mapumziko kati ya zamu.",
+      "ON_CALL": "Kusubiri. Inaonekana kwenye ratiba lakini haihesabiwi kama saa za kazi."
+    },
+    "colours": {
+      "blue": "Bluu",
+      "teal": "Kijani-bluu",
+      "green": "Kijani",
+      "amber": "Njano",
+      "orange": "Machungwa",
+      "rose": "Waridi",
+      "violet": "Zambarau",
+      "slate": "Kijivu"
+    },
+    "roster_statuses": {
+      "DRAFT": "Rasimu",
+      "PUBLISHED": "Imechapishwa"
+    },
+    "swap_statuses": {
+      "PENDING": "Inasubiri",
+      "APPROVED": "Imeidhinishwa",
+      "REJECTED": "Imekataliwa",
+      "CANCELLED": "Imefutwa"
+    },
+    "swap_kinds": {
+      "SWAP": "Kubadilishana na zamu ya mwenzake",
+      "COVER": "Mtu mwingine aichukue"
+    },
+    "setup": {
+      "title": "Mipangilio ya zamu",
+      "subtitle": "Zamu zinazotumika kwenye ratiba, na mizunguko inayojaza ratiba kwa mara moja.",
+      "types": "Aina za zamu",
+      "patterns": "Mizunguko"
+    },
+    "types": {
+      "new": "Aina mpya ya zamu",
+      "edit": "Hariri aina ya zamu",
+      "name": "Jina",
+      "abbreviation": "Kifupi",
+      "start": "Inaanza",
+      "end": "Inaisha",
+      "break": "Mapumziko yasiyolipwa (dakika)",
+      "ends_next_day": "Inaisha siku inayofuata.",
+      "kind": "Aina",
+      "colour": "Rangi kwenye ratiba",
+      "description": "Maelezo",
+      "active_label": "Inatumika",
+      "active_help": "Ikizimwa, haiwezi kuwekwa kwenye ratiba mpya. Ratiba zilizonayo zinabaki nayo.",
+      "active": "Inatumika",
+      "inactive": "Imezimwa",
+      "name_required": "Weka jina na kifupi cha zamu.",
+      "hours": "Saa",
+      "next_day": "(siku inayofuata)",
+      "paid": "Saa zinazolipwa",
+      "night": "Saa za usiku",
+      "delete": "Futa aina ya zamu",
+      "delete_text": "Futa {{name}}? Aina iliyo kwenye ratiba au mzunguko inaweza kuzimwa tu."
+    },
+    "patterns": {
+      "new": "Mzunguko mpya",
+      "edit": "Hariri mzunguko",
+      "name": "Jina",
+      "description": "Maelezo",
+      "dialog_help": "Mfululizo wa siku unaojirudia. Kila siku ni zamu au siku ya mapumziko.",
+      "cycle": "Mzunguko: siku {{count}}",
+      "cycle_column": "Mzunguko",
+      "length": "Urefu",
+      "day": "Siku {{n}}",
+      "off": "Mapumziko",
+      "off_short": "Pumziko",
+      "add_day": "Ongeza siku",
+      "remove_day": "Ondoa siku ya mwisho",
+      "name_required": "Weka jina la mzunguko.",
+      "empty": "Bado hakuna mizunguko.",
+      "days_one": "Siku {{count}}",
+      "days_other": "Siku {{count}}",
+      "delete": "Futa mzunguko",
+      "delete_text": "Futa {{name}}? Ratiba zilizojazwa kwa mzunguko huu zinabaki zilivyo."
+    },
+    "rosters": {
+      "title": "Ratiba za zamu",
+      "subtitle": "Nani anafanya zamu ipi, kitengo kwa kitengo.",
+      "new": "Ratiba mpya",
+      "new_help": "Ratiba inaanza na wafanyakazi waliopangwa kwenye kitengo katika kipindi hicho. Unaweza kuongeza wengine baadaye.",
+      "create": "Unda",
+      "unit": "Kitengo",
+      "unit_placeholder": "Chagua kitengo",
+      "unit_required": "Chagua kitengo.",
+      "start": "Siku ya kwanza",
+      "end": "Siku ya mwisho",
+      "sub_units": "Jumuisha vitengo vilivyo chini yake",
+      "sub_units_help": "Wafanyakazi wa sehemu zilizo chini ya kitengo hiki nao wanaingia kwenye ratiba.",
+      "period": "Kipindi",
+      "staff": "Wafanyakazi",
+      "shifts": "Zamu",
+      "search": "Tafuta kwa kitengo",
+      "pending_swaps_one": "Ombi {{count}} linasubiri",
+      "pending_swaps_other": "Maombi {{count}} yanasubiri"
+    },
+    "roster": {
+      "publish": "Chapisha",
+      "publish_text": "Wenye ruhusa ya kuona ratiba wanaarifiwa kuwa imechapishwa. Baada ya hapo, zamu zinabadilishwa kwa maombi ya kubadilishana tu.",
+      "publish_issues_one": "Ratiba hii ina tatizo {{count}} la muda wa kazi. Eleza kwa nini ichapishwe hata hivyo.",
+      "publish_issues_other": "Ratiba hii ina matatizo {{count}} ya muda wa kazi. Eleza kwa nini ichapishwe hata hivyo.",
+      "publish_reason": "Kwa nini ichapishwe hata hivyo",
+      "reopen": "Fungua upya",
+      "reopen_text": "Ratiba inarudi kuwa rasimu ili ibadilishwe. Maombi ya kubadilishana yanayosubiri yanafutwa.",
+      "note": "Maelezo",
+      "published_by": "imechapishwa na {{name}}, {{when}}",
+      "swaps_waiting_one": "Ombi {{count}} la kubadilishana kwenye ratiba hii linasubiri uamuzi.",
+      "swaps_waiting_other": "Maombi {{count}} ya kubadilishana kwenye ratiba hii yanasubiri uamuzi.",
+      "see_swaps": "Ona maombi",
+      "delete": "Futa ratiba",
+      "delete_text": "Futa rasimu hii ya ratiba na zamu zake zote?",
+      "remove_member": "Ondoa kwenye ratiba",
+      "remove_member_text": "Ondoa {{name}} kwenye ratiba hii? Zamu zake humo zinaondolewa.",
+      "remove": "Ondoa"
+    },
+    "grid": {
+      "title": "Zamu",
+      "edit_help": "Chagua zamu hapa chini, kisha bofya siku kuiweka. Tumia Futa kufanya siku kuwa ya mapumziko. Hakuna kinachohifadhiwa mpaka ubofye Hifadhi.",
+      "swap_help": "Bofya zamu ya leo au baadaye ili kuibadilisha au mtu mwingine aichukue.",
+      "brush": "Weka:",
+      "clear": "Futa",
+      "unsaved_one": "Badiliko {{count}} halijahifadhiwa",
+      "unsaved_other": "Mabadiliko {{count}} hayajahifadhiwa",
+      "save": "Hifadhi",
+      "discard": "Acha",
+      "employee": "Mfanyakazi",
+      "hours": "Saa",
+      "leave_short": "L",
+      "on_leave": "Likizo: {{type}}",
+      "no_staff": "Bado hakuna wafanyakazi kwenye ratiba hii. Ongeza ili kuanza."
+    },
+    "issues": {
+      "title_one": "Tatizo {{count}} la muda wa kazi",
+      "title_other": "Matatizo {{count}} ya muda wa kazi",
+      "title_zero": "Matatizo ya muda wa kazi",
+      "none": "Hakuna. Mapumziko kati ya zamu, siku mfululizo na saa za wiki ziko ndani ya mipaka ya mipangilio.",
+      "date": "Tarehe",
+      "problem": "Tatizo",
+      "SHORT_REST": "Mapumziko ya saa {{hours}} tu kabla ya zamu hii",
+      "OVERLAP": "Inaingiliana na zamu iliyotangulia",
+      "NO_DAY_OFF": "Siku {{days}} mfululizo bila mapumziko",
+      "WEEKLY_HOURS": "Saa {{hours}} zimepangwa wiki hii",
+      "ON_LEAVE": "Amepangiwa zamu akiwa {{type}}",
+      "NOT_EMPLOYED": "Hakuwa ameajiriwa siku hiyo"
+    },
+    "fill": {
+      "title": "Jaza kwa mzunguko",
+      "help": "Inaweka mzunguko kwa wafanyakazi uliowachagua kwa ratiba nzima. Siku walizo likizo, hawajaajiriwa, au wamepangwa kwingine zinarukwa.",
+      "action": "Jaza",
+      "pattern": "Mzunguko",
+      "first_day": "Mfanyakazi wa kwanza anaanza",
+      "first_day_help": "Siku ya mzunguko inayoangukia tarehe ya kwanza ya ratiba.",
+      "stagger": "Kila anayefuata anaanza baadaye kwa (siku)",
+      "stagger_help": "0 inawaweka wote kwenye mzunguko mmoja.",
+      "staff": "Wafanyakazi",
+      "all": "Chagua wote",
+      "none": "Ondoa wote",
+      "overwrite": "Badilisha zamu zilizowekwa tayari",
+      "overwrite_help": "Ikizimwa, siku zilizowekwa zinabaki na tupu tu ndizo zinajazwa.",
+      "required": "Chagua mzunguko na angalau mfanyakazi mmoja.",
+      "no_patterns": "Bado hakuna mizunguko. Ongeza kwenye Mipangilio ya zamu."
+    },
+    "add_staff": {
+      "title": "Ongeza wafanyakazi",
+      "help": "Ongeza mtu kutoka kitengo kingine, kama aliyeazimwa kwa kipindi hiki.",
+      "employee": "Mfanyakazi",
+      "action": "Ongeza"
+    },
+    "swap": {
+      "title": "Badilisha zamu hii",
+      "help": "Zamu ya {{shift}} ya {{name}} tarehe {{date}}.",
+      "action": "Tuma",
+      "kind": "Badiliko",
+      "other": "Zamu yake kwa hii",
+      "other_placeholder": "Chagua zamu ya mwenzake",
+      "cover": "Nani aichukue",
+      "reason": "Sababu",
+      "required": "Jaza nani anachukua zamu na kwa nini.",
+      "from": "Anaachia",
+      "to": "Anachukua",
+      "roster": "Ratiba"
+    },
+    "swaps": {
+      "title": "Kubadilishana zamu",
+      "subtitle": "Mabadiliko kwenye ratiba zilizochapishwa, na nani aliyeyaidhinisha.",
+      "views": {
+        "all": "Zote",
+        "awaiting": "Zinazonisubiri",
+        "pending": "Zinasubiri"
+      }
+    },
+    "swap_steps": {
+      "approve": {
+        "title": "Idhinisha ombi",
+        "text": "Zamu ya {{from}} inaenda kwa {{to}}.",
+        "action": "Idhinisha"
+      },
+      "reject": {
+        "title": "Kataa ombi",
+        "text": "Zamu zinabaki kwa {{from}} na {{to}} kama zilivyo.",
+        "action": "Kataa"
+      },
+      "cancel": {
+        "title": "Futa ombi",
+        "text": "Ondoa ombi la kubadilishana kati ya {{from}} na {{to}}?",
+        "action": "Futa ombi"
+      }
+    },
+    "employee": {
+      "title": "Zamu",
+      "subtitle": "Kuanzia wiki iliyopita hadi miezi miwili ijayo, kwenye rasimu na ratiba zilizochapishwa.",
+      "none": "Hakuna zamu katika kipindi hiki.",
+      "shift": "Zamu"
+    }
+  },
+  "imports": {
+    "title": "Uingizaji",
+    "subtitle": "Ongeza kumbukumbu nyingi kwa mara moja kutoka Excel. Orodha za kila kiolezo zina data yako: watumishi, nafasi, aina za likizo, vipengele vya malipo.",
+    "none": "Huna ruhusa ya uingizaji wowote.",
+    "kind": "Uingizaji",
+    "what": "Kinachoongezwa",
+    "template": "Pakua kiolezo",
+    "open": "Ingiza",
+    "page_title": "Ingiza: {{what}}",
+    "max_rows": "Hadi safu {{max}} kwa faili.",
+    "file_title": "Faili",
+    "file_text": "Pakua kiolezo, jaza karatasi ya Data kwa kuchagua kwenye orodha, kisha kagua faili. Hakuna kinachohifadhiwa mpaka kila safu ipite.",
+    "file": "Faili la Excel au CSV",
+    "file_hint": "Kiolezo kilichojazwa (.xlsx), au CSV yenye vichwa vilevile, hadi MB 10.",
+    "read_failed": "Faili halikuweza kusomwa.",
+    "ignore_duplicates": "Ingiza wanaoweza kujirudia",
+    "ignore_duplicates_text": "Hifadhi safu ambazo jina na tarehe ya kuzaliwa vinalingana na mtumishi aliyepo. Namba za utambulisho zinazolingana hukataliwa daima.",
+    "check": "Kagua faili",
+    "checking": "Inakagua...",
+    "import_one": "Ingiza safu {{count}}",
+    "import_other": "Ingiza safu {{count}}",
+    "importing": "Inaingiza...",
+    "all_or_nothing": "Ama safu zote zinahifadhiwa au hakuna.",
+    "columns_title": "Safu wima",
+    "columns_text": "Kiolezo kina safu wima hizi. Zenye alama ya orodha zina orodha ya thamani kutoka kwenye mfumo.",
+    "column": "Safu wima",
+    "required": "Inahitajika",
+    "what_to_enter": "Cha kuweka",
+    "yes": "Ndiyo",
+    "has_list": "Ina orodha",
+    "line": "Safu",
+    "row": "Kumbukumbu",
+    "reference": "Kumbukumbu namba",
+    "problems": "Matatizo",
+    "row_ok": "Tayari",
+    "saved_text": "Safu zimehifadhiwa.",
+    "errors_text": "Rekebisha safu zilizo hapa chini kwenye faili kisha kagua tena.",
+    "ready_text": "Kila safu imepita. Ingiza ili kuzihifadhi.",
+    "view": "Ona kumbukumbu"
+  },
+  "approvals": {
+    "waiting_for": "Inasubiri",
+    "nobody": "Hakuna aliyewekwa kuamua",
+    "names_more": "{{names}} na wengine {{count}}",
+    "step_of": "hatua {{step}} kati ya {{total}}",
+    "step_statuses": {
+      "WAITING": "Bado",
+      "PENDING": "Inasubiri",
+      "APPROVED": "Imeidhinishwa",
+      "REJECTED": "Imerudishwa",
+      "CANCELLED": "Imesitishwa"
+    },
+    "processes": {
+      "LEAVE_REQUEST": "Ombi la likizo",
+      "CONTRACT": "Mkataba",
+      "EXIT": "Kuondoka kazini",
+      "EMPLOYEE_CHANGE": "Mabadiliko ya wasifu",
+      "SHIFT_SWAP": "Kubadilishana zamu",
+      "PAY_RUN": "Mzunguko wa mishahara"
+    },
+    "kind_labels": {
+      "LINE_MANAGER": "Msimamizi wa moja kwa moja",
+      "UNIT_HEAD": "Mkuu wa kitengo",
+      "ROLE": "Yeyote mwenye jukumu",
+      "USER": "Mtumiaji maalum",
+      "PERMISSION": "Yeyote anayeidhinisha aina hii ya rekodi"
+    },
+    "kind_help": {
+      "LINE_MANAGER": "Anayeshikilia nafasi ambayo nafasi ya mfanyakazi inaripoti kwake. Kama nafasi hiyo iko wazi au mshikaji hana akaunti ya mtumiaji, hatua inapanda ngazi moja juu.",
+      "UNIT_HEAD": "Anayeshikilia nafasi iliyowekwa kama mkuu wa kitengo cha mfanyakazi (Muundo → Nafasi). Kama kitengo hakina, hatua inaenda kwa mkuu wa kitengo cha juu.",
+      "ROLE": "Mtumiaji yeyote hai mwenye jukumu hili anaweza kuamua hatua.",
+      "USER": "Mtumiaji huyu pekee ndiye anaweza kuamua hatua.",
+      "PERMISSION": "Yeyote mwenye ruhusa ya kuidhinisha aina hii ya rekodi, kama ilivyokuwa kabla ya mitiririko."
+    },
+    "panel": {
+      "title": "Mtiririko wa idhini",
+      "yours": "Inakusubiri: {{step}}.",
+      "waiting": "Inamsubiri {{step}}: {{names}}.",
+      "PENDING": "Inasubiri uamuzi.",
+      "APPROVED": "Hatua zote zimeidhinishwa.",
+      "REJECTED": "Imerudishwa kwenye hatua iliyoonyeshwa hapa chini.",
+      "CANCELLED": "Iliondolewa kabla hatua zote hazijaamuliwa.",
+      "fallback": "Hakuna aliyepatikana kwa “{{kind}}”, kwa hiyo yeyote anayeidhinisha aina hii ya rekodi anaweza kuamua. Unganisha akaunti za watumiaji na wafanyakazi, na weka wakuu wa vitengo, ili ielekezwe ipasavyo.",
+      "step": "Hatua",
+      "decides": "Aliyeamua",
+      "status": "Hali",
+      "decision": "Uamuzi"
+    },
+    "inbox": {
+      "title": "Zinazonisubiri",
+      "subtitle": "Rekodi ambazo hatua yake ya sasa ya idhini ni yako kuamua, za zamani kwanza.",
+      "empty": "Hakuna kinachokusubiri",
+      "empty_text": "Rekodi zinaonekana hapa mtiririko wa idhini unapofika hatua unayoiamua.",
+      "what": "Rekodi",
+      "employee": "Mfanyakazi",
+      "step": "Hatua",
+      "asked_by": "Aliyewasilisha",
+      "since": "Iliwasilishwa",
+      "approve": "Idhinisha",
+      "send_back": "Rudisha",
+      "decide_text": "{{what}}: {{summary}}. Unaamua hatua “{{step}}”.",
+      "reason": "Sababu",
+      "note": "Maelezo (si lazima)",
+      "reason_required": "Toa sababu ya kuirudisha."
+    },
+    "flows": {
+      "title": "Mitiririko ya idhini",
+      "subtitle": "Hatua ambazo kila aina ya rekodi hupitia kabla ya kuidhinishwa, na nani anaamua kila hatua.",
+      "process": "Rekodi",
+      "steps": "Hatua",
+      "source": "Mpangilio",
+      "waiting_now": "Zinazosubiri sasa",
+      "custom": "Maalum",
+      "built_in": "Za kawaida",
+      "reset": "Tumia hatua za kawaida",
+      "reset_title": "Tumia hatua za kawaida kwa {{process}}?",
+      "reset_text": "Mawasilisho mapya yatapitia hatua za kawaida. Rekodi zilizokwisha wasilishwa zinabaki na hatua zilizoanza nazo.",
+      "footnote": "Rekodi zilizokwisha wasilishwa zinabaki na hatua zilizoanza nazo. Hakuna anayeamua hatua mbili za rekodi moja, mfanyakazi anayehusika na rekodi haamui, na mipangilio ikitenganisha majukumu, aliyewasilisha pia haamui.",
+      "edit_title": "Mtiririko wa idhini: {{process}}",
+      "edit_text": "Hatua zinafuatana. Kila moja lazima iidhinishwe kabla inayofuata kuanza; kurudisha kwenye hatua yoyote kunamaliza mzunguko.",
+      "step_n": "Hatua {{n}}",
+      "move_up": "Panda juu",
+      "move_down": "Shuka chini",
+      "remove_step": "Ondoa hatua",
+      "add_step": "Ongeza hatua",
+      "decided_by": "Anayeamua",
+      "role": "Jukumu",
+      "user": "Mtumiaji",
+      "choose_role": "Chagua jukumu",
+      "choose_user": "Chagua mtumiaji",
+      "step_name": "Jina la hatua",
+      "step_name_hint": "Si lazima, mf. Mapitio ya mkuu wa idara",
+      "description": "Maelezo",
+      "missing_target": "Chagua jukumu au mtumiaji kwa kila hatua inayohitaji."
+    }
+  },
+  "signature": {
+    "title": "Sahihi",
+    "text": "Chora sahihi yako au pakia picha yake. Ni wewe tu unayeweza kuiona.",
+    "draw": "Chora",
+    "upload": "Pakia",
+    "pad_label": "Kibao cha sahihi",
+    "pad_hint": "Weka sahihi hapa kwa kipanya, kalamu au kidole",
+    "clear": "Futa",
+    "save": "Hifadhi sahihi",
+    "replace": "Badilisha",
+    "remove": "Ondoa",
+    "upload_hint": "Picha ya PNG, JPEG au WebP isiyozidi {{size}}. Saini kwenye karatasi nyeupe na ukate karibu na wino.",
+    "remove_title": "Ondoa sahihi yako?",
+    "remove_text": "Sahihi yako iliyohifadhiwa itafutwa. Unaweza kuongeza nyingine wakati wowote."
   }
 }

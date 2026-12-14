@@ -178,15 +178,7 @@ export function UnitDialog({
       onSubmit={form.handleSubmit(submit)}
       isSubmitting={form.formState.isSubmitting}
     >
-      <div className="grid gap-4 sm:grid-cols-[1fr_2fr]">
-        <TextField
-          control={control}
-          name="code"
-          label={t("organisation.fields.code")}
-          readOnly
-          disabled
-          placeholder={t("organisation.code_generated")}
-        />
+      <div className="grid gap-4">
         <TextField
           control={control}
           name="name"
@@ -359,15 +351,7 @@ export function PositionDialog({
       onSubmit={form.handleSubmit(submit)}
       isSubmitting={form.formState.isSubmitting}
     >
-      <div className="grid gap-4 sm:grid-cols-[1fr_2fr]">
-        <TextField
-          control={control}
-          name="code"
-          label={t("organisation.fields.code")}
-          readOnly
-          disabled
-          placeholder={t("organisation.code_generated")}
-        />
+      <div className="grid gap-4">
         <TextField
           control={control}
           name="title"
@@ -525,15 +509,7 @@ export function CostCentreDialog({
       onSubmit={form.handleSubmit(submit)}
       isSubmitting={form.formState.isSubmitting}
     >
-      <div className="grid gap-4 sm:grid-cols-[1fr_2fr]">
-        <TextField
-          control={control}
-          name="code"
-          label={t("organisation.fields.code")}
-          readOnly
-          disabled
-          placeholder={t("organisation.code_generated")}
-        />
+      <div className="grid gap-4">
         <TextField
           control={control}
           name="name"

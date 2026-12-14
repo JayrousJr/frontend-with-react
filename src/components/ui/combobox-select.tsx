@@ -51,6 +51,11 @@ export interface ComboboxSelectProps {
   footer?: React.ReactNode
   /** Extra classes for each item (e.g. bigger padding). */
   itemClassName?: string
+  /**
+   * Search on the server: called as the user types, and the options are
+   * shown as given, with no filtering here.
+   */
+  onSearchChange?: (query: string) => void
 }
 
 /**
@@ -88,6 +93,7 @@ function ComboboxSelect({
   trigger,
   footer,
   itemClassName,
+  onSearchChange,
 }: ComboboxSelectProps) {
   const { t } = useTranslation()
   const selected = React.useMemo(
@@ -106,6 +112,12 @@ function ComboboxSelect({
       itemToStringValue={(o) => o.value}
       isItemEqualToValue={(a, b) => a.value === b.value}
       highlightItemOnHover
+      {...(onSearchChange
+        ? {
+            filter: null,
+            onInputValueChange: (query: string) => onSearchChange(query),
+          }
+        : {})}
       disabled={disabled}
       name={name}
     >

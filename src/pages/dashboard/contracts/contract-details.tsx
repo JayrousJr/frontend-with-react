@@ -39,6 +39,8 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
+import { ApprovalPanel } from "@/components/approval-panel"
+import { useApproval } from "@/hooks/use-approval"
 import { useAuth } from "@/context/auth-context"
 import {
   formatCalendarDate,
@@ -90,7 +92,23 @@ const ContractDetailsPage = () => {
   const revalidator = useRevalidator()
   const [open, setOpen] = useState<Open>(null)
   const canManage = hasPermission(user, PERMISSIONS.CONTRACTS.MANAGE)
-  const c = contract
+  const approval = useApproval("CONTRACT", contract.uniqueId, contract)
+  // The approval flow says who decides each step; contracts submitted
+  // before flows existed fall back to the permissions.
+  const waiting =
+    contract.status === "IN_REVIEW" || contract.status === "PENDING_APPROVAL"
+  const decides =
+    approval === null
+      ? contract.canReview || contract.canApprove
+      : !!approval?.canDecide
+  const c = {
+    ...contract,
+    canReview: waiting && contract.status === "IN_REVIEW" && decides,
+    canApprove: waiting && contract.status === "PENDING_APPROVAL" && decides,
+    canReturn:
+      waiting &&
+      (approval === null ? contract.canReturn : !!approval?.canDecide),
+  }
 
   const refresh = () => void revalidator.revalidate()
   const step = (s: ContractStep) => () => setOpen({ kind: "step", step: s })
@@ -305,7 +323,7 @@ const ContractDetailsPage = () => {
                 ],
                 [
                   t("contracts.fields.position"),
-                  `${c.position.name} (${c.position.code}) · ${refLabel(c.orgUnit)}`,
+                  `${c.position.name} · ${refLabel(c.orgUnit)}`,
                 ],
                 [
                   t("contracts.fields.startDate"),
@@ -537,6 +555,8 @@ const ContractDetailsPage = () => {
           </CardContent>
         </Card>
       )}
+
+      <ApprovalPanel approval={approval} />
 
       <Card>
         <CardHeader>

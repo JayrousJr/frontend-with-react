@@ -117,6 +117,8 @@ The admin role skips every permission check, exactly like the backend's `Permiss
 
 In jwt mode the access token lives in memory only (`src/services/api.ts`), and the refresh token is an `HttpOnly; SameSite=Strict` cookie. JavaScript can read neither, so a script injected through XSS can't steal a long-lived credential. After a reload there is no token in memory, and `AuthProvider` swaps the cookie for a new access token.
 
+The sign-in and sign-up cards show the organisation's logo from System settings on their right-hand panel. Nobody is signed in yet, so it comes from the public `GET /api/branding/logo`; without an uploaded logo, the app icon and name stand in.
+
 `useAuth()` returns `{ isLoading, isAuthenticated, user, login, logout, refreshUser }`.
 
 `AuthProvider` is also the only place that syncs the language. It applies `user.preferredLocale` to i18next and saves it, so a user gets the same language on every device once signed in. Every REST and GraphQL request sends the current language in an `x-lang` header, and the backend uses it for error messages, emails and notifications.
@@ -147,6 +149,7 @@ Every select in the app is a combobox: `ComboboxSelect` in `src/components/ui/co
 - `searchable={false}` hides the search box, which suits short lists like page size.
 - `trigger` lets you use your own button, as the language and team switchers do.
 - `footer` adds an action under the list, such as "Add team".
+- `onSearchChange` searches on the server: it gets the text as the user types, and the list shows the options you pass without filtering them. `EmployeePicker` (`src/components/employee-picker.tsx`) uses it, in the leave and shift swap dialogs.
 
 The mouse and the arrow keys move the same highlight, so combobox items should not get their own `hover:` styles. Inside a Radix `Dialog` or `Sheet`, the dropdown renders within the dialog (`src/lib/portal-container.ts`). Without that, the dialog's focus trap and outside-click handling would swallow clicks on the list.
 
@@ -181,6 +184,8 @@ The 403, 404, crash and "new version" screens share `src/components/status-page.
 
 Month fields use `MonthPicker` (`src/components/form/month-picker.tsx`) instead of `<input type="month">`, which looks different in every browser. Long history logs in side sheets are a timeline (`HistoryList`), not a table, because the sheet is narrow.
 
+The primary colour comes from System settings (Branding and documents). `applyBrand` (`src/lib/brand.ts`) sets it on `<html>` when the public settings load, with white or black text, whichever reads better. So use `bg-primary`/`text-primary` and don't hard-code the orange. The sidebar marks the current page with `matchScore` (`src/lib/nav-match.ts`): the most specific menu link wins, query string included. Toasts are coloured by type and have a close button (`src/components/ui/sonner.tsx`).
+
 Printable documents are PDFs the server makes. `PdfButtons` (`src/components/pdf-buttons.tsx`) gives a page Print and Download PDF buttons for a server path such as `payslipPdfPath(id)`. Don't add `window.print()` pages.
 
 All visible text, including aria-labels and error messages from route actions, goes through i18next. Outside components, use `i18n.t`. Keep `src/config/locales/en/translation.json` and `sw/translation.json` on the same keys.
@@ -190,6 +195,18 @@ All visible text, including aria-labels and error messages from route actions, g
 The system name, default language, timezone, currency, date format and sign-in rules come from the backend's settings, not from `.env`. `SettingsProvider` (`src/context/settings-context.tsx`) loads them with `getPublicSettings` before sign-in, and the date and currency helpers in `src/lib/format.ts` follow them. Administrators change them at `/system-settings`; users without `settings.manage` see the page read-only.
 
 The sign-up link and page appear only when self-registration is on, and the Google button only when Google sign-in is on and the server has Google credentials.
+
+## Imports
+
+`/imports` lists the imports the user may run, and `/imports/:kind` runs one (`src/pages/dashboard/imports`). The page downloads the server's Excel template, reads the filled file in the browser with a progress bar, and sends it as base64 to `runImport`: first as a check, then, once every row passes, for real. Problems are listed per row against the column's header as the template shows it. The employee list and the leave balances page link to their imports, and the sidebar has an Imports group with one entry per import the user may run.
+
+## Approvals
+
+`/approvals` lists what is waiting for the signed-in user, with Approve and Send back, and `/approvals/flows` (for `approvals.configure`) sets up each process's steps (`src/pages/dashboard/approvals`). Leave requests, contracts, exits and pay runs show an Approval flow card with each step, who decided it, and who the record is waiting for now (`src/components/approval-panel.tsx`, loaded by `useApproval`). Their approve buttons follow the flow's `canDecide` instead of the permission. Profile changes and shift swaps have a Waiting for column. A user's page links the account to its employee, and the positions list marks the position that heads its unit; line manager and unit head steps depend on both.
+
+## Shifts
+
+Rosters live under `/shifts` (`src/pages/dashboard/shifts`). A roster page shows staff down the side and days across, with weekends and holidays shaded, leave marked and a red dot on days with a working-time problem; the problems are also listed under the grid. On a draft, pick a shift type in the toolbar and click days to set it, or Clear to make a day off. Changes stay on the page, outlined, until you press Save, which sends them in one `setRosterShifts` call. Fill from pattern lays a rotation over the staff you tick, with each one starting a set number of days later if you want them staggered. On a published roster, clicking a shift from today on opens the swap dialog. Swaps are at `/shifts/swaps`, and shift types and patterns at `/shifts/setup`. Employee pages have a Shifts tab for people with `shifts.read`.
 
 ## Live notifications
 

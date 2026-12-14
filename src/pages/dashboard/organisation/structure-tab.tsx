@@ -8,6 +8,7 @@ import {
   Trash2Icon,
 } from "lucide-react"
 
+import { setUnitHead } from "@/services/approvals"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
@@ -184,9 +185,7 @@ function UnitDetails({
             {unit.name}
             <StatusBadge isOpen={unit.isOpen} effectiveTo={unit.effectiveTo} />
           </CardTitle>
-          <CardDescription>
-            {unit.type.name} · {unit.code}
-          </CardDescription>
+          <CardDescription>{unit.type.name}</CardDescription>
           <CardAction className="flex gap-1">
             {actions.canAudit && (
               <Button
@@ -226,9 +225,7 @@ function UnitDetails({
                 },
                 {
                   label: t("organisation.fields.cost_centre"),
-                  value: unit.costCentre
-                    ? `${unit.costCentre.name} (${unit.costCentre.code})`
-                    : null,
+                  value: unit.costCentre ? unit.costCentre.name : null,
                 },
               ]}
             />
@@ -323,7 +320,6 @@ function UnitDetails({
               <TableHeader>
                 <TableRow>
                   <TableHead>{t("organisation.fields.name")}</TableHead>
-                  <TableHead>{t("organisation.fields.code")}</TableHead>
                   <TableHead>{t("organisation.fields.level")}</TableHead>
                   <TableHead className="text-right">
                     {t("organisation.fields.positions")}
@@ -339,9 +335,6 @@ function UnitDetails({
                     onClick={() => select(child.uniqueId)}
                   >
                     <TableCell className="font-medium">{child.name}</TableCell>
-                    <TableCell className="text-muted-foreground">
-                      {child.code}
-                    </TableCell>
                     <TableCell>{child.type.name}</TableCell>
                     <TableCell className="text-right tabular-nums">
                       {child.positionCount}
@@ -419,9 +412,6 @@ export function PositionTable({
           <TableRow key={position.uniqueId}>
             <TableCell>
               <div className="font-medium">{position.title}</div>
-              <div className="text-xs text-muted-foreground">
-                {position.code}
-              </div>
             </TableCell>
             {showUnit && (
               <TableCell>
@@ -500,6 +490,21 @@ export function PositionActions({
           >
             <PencilIcon className="size-4" />
           </Button>
+          {!position.effectiveTo && (
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() =>
+                actions.run(() =>
+                  setUnitHead(position.uniqueId, !position.isUnitHead)
+                )
+              }
+            >
+              {position.isUnitHead
+                ? t("organisation.position.not_unit_head")
+                : t("organisation.position.make_unit_head")}
+            </Button>
+          )}
           {position.effectiveTo ? (
             <Button
               variant="ghost"

@@ -96,6 +96,8 @@ import {
 } from "./records-tabs"
 import { EmployeeContractsPanel } from "../contracts/employee-contracts"
 import { EmployeeExitsPanel } from "../exits/employee-exits"
+import { EmployeeLeavePanel } from "../leave/employee-leave"
+import { EmployeeShiftsPanel } from "../shifts/employee-shifts"
 import { exitPath, newExitPath } from "../exits/utils"
 import { employeePath } from "./utils"
 import type { EmployeeData } from "./loader"
@@ -110,6 +112,8 @@ const TABS = [
   "contracts",
   "salary",
   "pay",
+  "leave",
+  "shifts",
   "exits",
   "contacts",
   "documents",
@@ -192,6 +196,8 @@ const EmployeeDetailsPage = () => {
   const [params, setParams] = useSearchParams()
   const [dialog, setDialog] = useState<DialogState | null>(null)
   const canManage = hasPermission(user, PERMISSIONS.EMPLOYEES.MANAGE)
+  const canReadLeave = hasPermission(user, PERMISSIONS.LEAVE.READ)
+  const canReadShifts = hasPermission(user, PERMISSIONS.SHIFTS.READ)
 
   const tabParam = params.get("tab") as Tab | null
   const tab: Tab = tabParam && TABS.includes(tabParam) ? tabParam : "overview"
@@ -413,6 +419,14 @@ const EmployeeDetailsPage = () => {
           )}
           {payItems && (
             <TabsTrigger value="pay">{t("employees.tabs.pay")}</TabsTrigger>
+          )}
+          {canReadLeave && (
+            <TabsTrigger value="leave">{t("employees.tabs.leave")}</TabsTrigger>
+          )}
+          {canReadShifts && (
+            <TabsTrigger value="shifts">
+              {t("employees.tabs.shifts")}
+            </TabsTrigger>
           )}
           {exits && (
             <TabsTrigger value="exits">
@@ -679,9 +693,6 @@ const EmployeeDetailsPage = () => {
                   <TableRow key={a.uniqueId}>
                     <TableCell>
                       <div className="font-medium">{a.position.name}</div>
-                      <div className="text-xs text-muted-foreground">
-                        {a.position.code}
-                      </div>
                     </TableCell>
                     <TableCell>{a.orgUnit.name}</TableCell>
                     <TableCell>
@@ -988,6 +999,20 @@ const EmployeeDetailsPage = () => {
               payslips={payslips ?? []}
               canManage={hasPermission(user, PERMISSIONS.PAYROLL.MANAGE)}
             />
+          </TabsContent>
+        )}
+
+        {canReadLeave && (
+          <TabsContent value="leave" className="mt-4">
+            <EmployeeLeavePanel
+              employee={{ uniqueId: e.uniqueId, fullName: e.fullName }}
+            />
+          </TabsContent>
+        )}
+
+        {canReadShifts && (
+          <TabsContent value="shifts" className="mt-4">
+            <EmployeeShiftsPanel employeeUniqueId={e.uniqueId} />
           </TabsContent>
         )}
 

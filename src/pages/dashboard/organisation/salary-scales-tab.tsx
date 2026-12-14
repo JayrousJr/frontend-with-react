@@ -45,13 +45,6 @@ export function SalaryScalesTab({
   const navigate = useNavigate()
   const columns: ColumnDef<SalaryScale>[] = [
     {
-      accessorKey: "code",
-      header: t("organisation.fields.code"),
-      cell: ({ row }) => (
-        <span className="font-medium">{row.original.code}</span>
-      ),
-    },
-    {
       id: "name",
       header: t("organisation.fields.name"),
       cell: ({ row }) => (
@@ -274,15 +267,7 @@ export function SalaryScaleDialog({
       isSubmitting={form.formState.isSubmitting}
       wide
     >
-      <div className="grid gap-4 sm:grid-cols-[1fr_2fr]">
-        <TextField
-          control={control}
-          name="code"
-          label={t("organisation.fields.code")}
-          readOnly
-          disabled
-          placeholder={t("organisation.code_generated")}
-        />
+      <div className="grid gap-4">
         <TextField
           control={control}
           name="name"

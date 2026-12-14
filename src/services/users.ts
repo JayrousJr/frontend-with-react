@@ -1,6 +1,7 @@
 import { gql } from "./api"
 import { GET_USERS } from "./queries"
 import {
+  CREATE_USER,
   UPDATE_USER,
   DELETE_USER,
   ASSIGN_USER_ROLE,
@@ -13,6 +14,8 @@ type Role = {
   uniqueId: string
   name: string
   description: string
+  /** What the role gives; asked for on the user page */
+  permissions?: { uniqueId: string; name: string }[]
 }
 
 type Permission = {
@@ -36,6 +39,12 @@ export type User = {
   firstName: string
   lastName: string
   role: Role
+  /** The employee this account belongs to, for line manager and unit head approvals */
+  employee: {
+    uniqueId: string
+    employeeNumber: string
+    fullName: string
+  } | null
   tenantId: string | null
   permissions: Permission[]
   allPermissions: Permission[]
@@ -168,4 +177,28 @@ export async function setUserPermissions(
     setUserPermissionsInput: { userUniqueId, permissionNames },
   })
   return data.setUserPermissions
+}
+
+export type CreateUserInput = {
+  /** Names come from the employee, and the account is linked to them */
+  employeeUniqueId: string
+  /** Defaults to the employee's work or personal email */
+  email: string | null
+  roleName: string | null
+}
+
+/** Adds an account for an employee; the server emails them a password. */
+export async function createUser(
+  input: CreateUserInput
+): Promise<{ message: string; uniqueId: string }> {
+  const data = await gql<
+    {
+      createUser: { message: string; data: { uniqueId: string } }
+    },
+    { createUserInput: CreateUserInput }
+  >(CREATE_USER, { createUserInput: input })
+  return {
+    message: data.createUser.message,
+    uniqueId: data.createUser.data.uniqueId,
+  }
 }

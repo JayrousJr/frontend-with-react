@@ -99,6 +99,10 @@ query GetUsers($pagination: PaginationInput, $filter: UserFilterInput, $orderBy:
         uniqueId
         name
         description
+        permissions {
+          uniqueId
+          name
+        }
       }
       tenantId
       permissions {
@@ -113,6 +117,11 @@ query GetUsers($pagination: PaginationInput, $filter: UserFilterInput, $orderBy:
       }
       preferredLocale
       emailVerifiedAt
+      employee {
+        uniqueId
+        employeeNumber
+        fullName
+      }
       avatar {
         uniqueId
         size
@@ -253,6 +262,7 @@ const POSITION_FIELDS = `
   effectiveFrom
   effectiveTo
   isOpen
+  isUnitHead
   directReportCount
   filledCount
 `

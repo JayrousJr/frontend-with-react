@@ -25,6 +25,7 @@ import { formatFileSize } from "@/lib/format"
 import { useTranslation } from "react-i18next"
 import LanguageSwitcher from "@/components/languageSwitcher"
 import { toast } from "sonner"
+import { SignatureCard } from "./signature-card"
 
 const ProfileTab = () => {
   const { t } = useTranslation()
@@ -217,6 +218,7 @@ const ProfileTab = () => {
           </CardContent>
         </Card>
       </form>
+      <SignatureCard />
       <Card className="mt-2">
         <CardHeader className="flex flex-row items-center justify-between">
           <div>

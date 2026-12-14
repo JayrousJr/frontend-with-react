@@ -29,6 +29,8 @@ export type OrganisationSettings = {
   registrationNumber: string | null
   /** TRA TIN, nine digits */
   tin: string | null
+  /** VAT registration number */
+  vrn: string | null
   classification: OrgClassification
   jurisdiction: Jurisdiction
   phone: string | null
@@ -37,6 +39,37 @@ export type OrganisationSettings = {
   physicalAddress: string | null
   /** File uri of the logo printed on documents */
   logoUri: string | null
+}
+
+/** The organisation's colours, `#rrggbb`. */
+export type BrandingSettings = {
+  /** Main buttons, the current menu item, document titles */
+  primaryColor: string
+  /** The short stretch at the start of the document header rule */
+  accentColor: string
+}
+
+export const DEFAULT_PRIMARY_COLOR = "#e65909"
+export const DEFAULT_ACCENT_COLOR = "#16130f"
+
+/** Details that can go in the document header, under the logo. */
+export const HEADER_FIELDS = [
+  "LOGO",
+  "LEGAL_NAME",
+  "TRADING_NAME",
+  "POSTAL_ADDRESS",
+  "PHYSICAL_ADDRESS",
+  "PHONE",
+  "EMAIL",
+  "TIN",
+  "VRN",
+  "REGISTRATION_NUMBER",
+] as const
+export type HeaderField = (typeof HEADER_FIELDS)[number]
+
+export type DocumentSettings = {
+  /** In the order they are printed */
+  headerFields: HeaderField[]
 }
 
 export type GeneralSettings = {
@@ -85,6 +118,9 @@ export type CodeSettings = {
   documentTypePrefix: string
   salaryScalePrefix: string
   payComponentPrefix: string
+  leaveTypePrefix: string
+  leaveRequestPrefix: string
+  shiftTypePrefix: string
   digits: number
 }
 
@@ -120,6 +156,28 @@ export type PaySettings = {
   contributionsExpenseAccount: string
   netPayAccount: string
   deductionsAccount: string
+}
+
+export type LeaveSettings = {
+  /** Off: requests are approved as they are entered */
+  requireApproval: boolean
+  /** Whoever entered a request may not approve it */
+  separateDuties: boolean
+}
+
+export type ShiftSettings = {
+  /** Least rest between shifts, in hours */
+  dailyRestHours: number
+  /** Most days worked in a row before a day off */
+  maxConsecutiveDays: number
+  /** Longest shift, breaks left out */
+  maxShiftHours: number
+  /** "HH:MM" */
+  nightStart: string
+  nightEnd: string
+  /** Off: swaps apply as soon as they are asked for */
+  requireSwapApproval: boolean
+  separateDuties: boolean
 }
 
 export type ExitSettings = {
@@ -169,9 +227,13 @@ export type Settings = {
   employees: EmployeeSettings
   contracts: ContractSettings
   pay: PaySettings
+  leave: LeaveSettings
+  shifts: ShiftSettings
   exits: ExitSettings
   codes: CodeSettings
   calendar: CalendarSettings
+  branding: BrandingSettings
+  documents: DocumentSettings
   updatedAt: string | null
 }
 
@@ -184,6 +246,8 @@ export type PublicSettings = GeneralSettings &
     /** For document headers */
     organisationName: string
     logoUri: string | null
+    primaryColor: string
+    accentColor: string
   }
 
 export type UpdateSettingsInput = {
@@ -198,9 +262,13 @@ export type UpdateSettingsInput = {
   employees?: Partial<EmployeeSettings>
   contracts?: Partial<ContractSettings>
   pay?: Partial<PaySettings>
+  leave?: Partial<LeaveSettings>
+  shifts?: Partial<ShiftSettings>
   exits?: Partial<ExitSettings>
   codes?: Partial<CodeSettings>
   calendar?: Partial<CalendarSettings>
+  branding?: Partial<BrandingSettings>
+  documents?: Partial<DocumentSettings>
 }
 
 /** Used until the server answers, and if it never does. */
@@ -216,11 +284,13 @@ export const DEFAULT_PUBLIC_SETTINGS: PublicSettings = {
   passwordMinLength: 8,
   organisationName: "",
   logoUri: null,
+  primaryColor: DEFAULT_PRIMARY_COLOR,
+  accentColor: DEFAULT_ACCENT_COLOR,
 }
 
 const SETTINGS_FIELDS = `
   organisation {
-    legalName tradingName registrationNumber tin classification jurisdiction
+    legalName tradingName registrationNumber tin vrn classification jurisdiction
     phone email postalAddress physicalAddress logoUri
   }
   general { appName supportEmail }
@@ -243,6 +313,11 @@ const SETTINGS_FIELDS = `
     useGrades allowUngraded separateDuties prorate approvalLevels netChangePercent
     salaryExpenseAccount contributionsExpenseAccount netPayAccount deductionsAccount
   }
+  leave { requireApproval separateDuties }
+  shifts {
+    dailyRestHours maxConsecutiveDays maxShiftHours nightStart nightEnd
+    requireSwapApproval separateDuties
+  }
   exits {
     requireApproval separateDuties clearanceItems dailyRateDivisor noticePayReasons
     noticeRecoveryReasons severanceReasons severanceDaysPerYear severanceMaxYears
@@ -251,9 +326,11 @@ const SETTINGS_FIELDS = `
   codes {
     orgUnitPrefix positionPrefix costCentrePrefix workLocationPrefix
     cadrePrefix documentTypePrefix salaryScalePrefix payComponentPrefix
-    digits
+    leaveTypePrefix leaveRequestPrefix shiftTypePrefix digits
   }
   calendar { workingDays weeklyHours }
+  branding { primaryColor accentColor }
+  documents { headerFields }
   updatedAt
 `
 
@@ -262,7 +339,7 @@ query GetPublicSettings {
   getPublicSettings {
     appName supportEmail defaultLocale timezone currency dateFormat
     allowSelfRegistration googleSignInEnabled passwordMinLength
-    organisationName logoUri
+    organisationName logoUri primaryColor accentColor
   }
 }`
 

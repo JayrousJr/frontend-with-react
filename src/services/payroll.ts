@@ -160,6 +160,7 @@ export type PayWarningCode =
   | "NO_RATE"
   | "NET_CHANGE"
   | "LOAN_FINAL_INSTALMENT"
+  | "UNPAID_LEAVE"
 
 export type PayWarning = { code: PayWarningCode; subject: string | null }
 

@@ -39,12 +39,18 @@ import { useSettings } from "@/context/settings-context"
 import { formatDateTime } from "@/lib/format"
 import { hasPermission, PERMISSIONS } from "@/lib/permissions"
 import { showSaveError } from "@/lib/form-errors"
+import {
+  ColorField,
+  HeaderFieldsPicker,
+  HeaderPreview,
+} from "./document-header-setting"
 import { LogoSetting } from "./logo-setting"
 import { EMPLOYMENT_TYPES, SEPARATION_REASONS } from "@/services/employees"
 import { fetchPayComponentOptions, type PayComponent } from "@/services/payroll"
 import { ComboboxSelect } from "@/components/ui/combobox-select"
 import {
   JURISDICTIONS,
+  HEADER_FIELDS,
   ORG_CLASSIFICATIONS,
   WEEKDAYS,
   updateSettings,
@@ -87,6 +93,9 @@ const CODE_PREFIXES = [
   "documentTypePrefix",
   "salaryScalePrefix",
   "payComponentPrefix",
+  "leaveTypePrefix",
+  "leaveRequestPrefix",
+  "shiftTypePrefix",
 ] as const
 
 function createSchema(t: TFunction) {
@@ -126,10 +135,22 @@ function createSchema(t: TFunction) {
         ),
       classification: z.enum(ORG_CLASSIFICATIONS),
       jurisdiction: z.enum(JURISDICTIONS),
+      vrn: optional(30),
       phone: optional(30),
       email: z.union([z.literal(""), z.email(t("validation.email"))]),
       postalAddress: optional(300),
       physicalAddress: optional(300),
+    }),
+    branding: z.object({
+      primaryColor: z
+        .string()
+        .regex(/^#[0-9a-fA-F]{6}$/, t("systemSettings.errors.color")),
+      accentColor: z
+        .string()
+        .regex(/^#[0-9a-fA-F]{6}$/, t("systemSettings.errors.color")),
+    }),
+    documents: z.object({
+      headerFields: z.array(z.enum(HEADER_FIELDS)),
     }),
     general: z.object({
       appName: z
@@ -181,6 +202,9 @@ function createSchema(t: TFunction) {
       documentTypePrefix: prefix,
       salaryScalePrefix: prefix,
       payComponentPrefix: prefix,
+      leaveTypePrefix: prefix,
+      leaveRequestPrefix: prefix,
+      shiftTypePrefix: prefix,
       digits: whole(1, 10),
     }),
     contracts: z.object({
@@ -233,6 +257,29 @@ function createSchema(t: TFunction) {
         path: ["allowUngraded"],
         message: t("systemSettings.errors.pay_basis"),
       }),
+    leave: z.object({
+      requireApproval: z.boolean(),
+      separateDuties: z.boolean(),
+    }),
+    shifts: z.object({
+      dailyRestHours: whole(0, 24),
+      maxConsecutiveDays: whole(1, 13),
+      maxShiftHours: whole(1, 24),
+      nightStart: z
+        .string()
+        .regex(
+          /^([01]\d|2[0-3]):[0-5]\d$/,
+          t("systemSettings.errors.clock_time")
+        ),
+      nightEnd: z
+        .string()
+        .regex(
+          /^([01]\d|2[0-3]):[0-5]\d$/,
+          t("systemSettings.errors.clock_time")
+        ),
+      requireSwapApproval: z.boolean(),
+      separateDuties: z.boolean(),
+    }),
     exits: z.object({
       requireApproval: z.boolean(),
       separateDuties: z.boolean(),
@@ -276,6 +323,7 @@ const ORG_TEXT_FIELDS = [
   "tradingName",
   "registrationNumber",
   "tin",
+  "vrn",
   "phone",
   "email",
   "postalAddress",
@@ -305,6 +353,8 @@ function toFormValues(settings: Settings): FormInput {
       ...settings.contracts,
       reminderDays: settings.contracts.reminderDays.join(", "),
     },
+    leave: { ...settings.leave },
+    shifts: { ...settings.shifts },
     exits: {
       ...settings.exits,
       clearanceItems: settings.exits.clearanceItems.join("\n"),
@@ -313,6 +363,8 @@ function toFormValues(settings: Settings): FormInput {
       severanceComponent: settings.exits.severanceComponent ?? "",
     },
     calendar: { ...settings.calendar },
+    branding: { ...settings.branding },
+    documents: { headerFields: [...settings.documents.headerFields] },
   }
 }
 
@@ -398,6 +450,7 @@ const SERVER_FIELDS = [
   "organisation.tradingName",
   "organisation.registrationNumber",
   "organisation.tin",
+  "organisation.vrn",
   "organisation.phone",
   "organisation.email",
   "organisation.postalAddress",
@@ -427,6 +480,14 @@ const SERVER_FIELDS = [
   "codes.documentTypePrefix",
   "codes.salaryScalePrefix",
   "codes.payComponentPrefix",
+  "codes.leaveTypePrefix",
+  "codes.leaveRequestPrefix",
+  "codes.shiftTypePrefix",
+  "shifts.dailyRestHours",
+  "shifts.maxConsecutiveDays",
+  "shifts.maxShiftHours",
+  "shifts.nightStart",
+  "shifts.nightEnd",
   "codes.digits",
   "contracts.numberPrefix",
   "contracts.numberDigits",
@@ -453,6 +514,8 @@ const SERVER_FIELDS = [
   "exits.severanceComponent",
   "calendar.workingDays",
   "calendar.weeklyHours",
+  "branding.primaryColor",
+  "branding.accentColor",
 ] as const
 
 const SystemSettingsPage = () => {
@@ -615,6 +678,13 @@ const SystemSettingsPage = () => {
               placeholder="123-456-789"
               inputMode="numeric"
             />
+            <TextField
+              control={control}
+              name="organisation.vrn"
+              label={t("systemSettings.organisation.vrn")}
+              placeholder="40-012345-A"
+              maxLength={30}
+            />
             <ComboboxField
               control={control}
               name="organisation.classification"
@@ -668,6 +738,36 @@ const SystemSettingsPage = () => {
             logoUri={loaded.settings.organisation.logoUri}
             canManage={canManage}
           />
+        </Section>
+
+        <Section
+          title={t("systemSettings.documents.title")}
+          description={t("systemSettings.documents.description")}
+        >
+          <div className="grid gap-6 sm:grid-cols-2">
+            <ColorField
+              control={control}
+              name="branding.primaryColor"
+              label={t("systemSettings.documents.primary_color")}
+              description={t("systemSettings.documents.primary_color_help")}
+              disabled={readOnly}
+            />
+            <ColorField
+              control={control}
+              name="branding.accentColor"
+              label={t("systemSettings.documents.accent_color")}
+              description={t("systemSettings.documents.accent_color_help")}
+              disabled={readOnly}
+            />
+          </div>
+          <div className="grid gap-6 xl:grid-cols-[minmax(16rem,22rem)_1fr]">
+            <HeaderFieldsPicker
+              control={control}
+              name="documents.headerFields"
+              disabled={readOnly}
+            />
+            <HeaderPreview control={control} />
+          </div>
         </Section>
 
         <Section
@@ -1093,6 +1193,89 @@ const SystemSettingsPage = () => {
         </Section>
 
         <Section
+          title={t("systemSettings.leave.title")}
+          description={t("systemSettings.leave.description")}
+        >
+          <SwitchField
+            control={control}
+            name="leave.requireApproval"
+            label={t("systemSettings.leave.require_approval")}
+            description={t("systemSettings.leave.require_approval_description")}
+            disabled={readOnly}
+          />
+          <SwitchField
+            control={control}
+            name="leave.separateDuties"
+            label={t("systemSettings.leave.separate_duties")}
+            description={t("systemSettings.leave.separate_duties_description")}
+            disabled={readOnly}
+          />
+        </Section>
+
+        <Section
+          title={t("systemSettings.shifts.title")}
+          description={t("systemSettings.shifts.description")}
+        >
+          <div className="grid gap-4 sm:grid-cols-3">
+            <TextField
+              control={control}
+              name="shifts.dailyRestHours"
+              label={t("systemSettings.shifts.daily_rest_hours")}
+              type="number"
+              min={0}
+              max={24}
+            />
+            <TextField
+              control={control}
+              name="shifts.maxConsecutiveDays"
+              label={t("systemSettings.shifts.max_consecutive_days")}
+              type="number"
+              min={1}
+              max={13}
+            />
+            <TextField
+              control={control}
+              name="shifts.maxShiftHours"
+              label={t("systemSettings.shifts.max_shift_hours")}
+              type="number"
+              min={1}
+              max={24}
+            />
+            <TextField
+              control={control}
+              name="shifts.nightStart"
+              label={t("systemSettings.shifts.night_start")}
+              type="time"
+            />
+            <TextField
+              control={control}
+              name="shifts.nightEnd"
+              label={t("systemSettings.shifts.night_end")}
+              type="time"
+            />
+          </div>
+          <p className="text-sm text-muted-foreground">
+            {t("systemSettings.shifts.limits_help")}
+          </p>
+          <SwitchField
+            control={control}
+            name="shifts.requireSwapApproval"
+            label={t("systemSettings.shifts.require_swap_approval")}
+            description={t(
+              "systemSettings.shifts.require_swap_approval_description"
+            )}
+            disabled={readOnly}
+          />
+          <SwitchField
+            control={control}
+            name="shifts.separateDuties"
+            label={t("systemSettings.shifts.separate_duties")}
+            description={t("systemSettings.shifts.separate_duties_description")}
+            disabled={readOnly}
+          />
+        </Section>
+
+        <Section
           title={t("systemSettings.exits.title")}
           description={t("systemSettings.exits.description")}
         >
@@ -1243,7 +1426,7 @@ const SystemSettingsPage = () => {
                         },
                         ...earnings.map((c) => ({
                           value: c.code,
-                          label: `${c.name} · ${c.code}`,
+                          label: c.name,
                         })),
                       ]}
                       onValueChange={field.onChange}

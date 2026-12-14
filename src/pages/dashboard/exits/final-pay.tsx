@@ -740,7 +740,7 @@ function LineDialog({
               { value: "", label: t("exits.final_pay.fields.no_component") },
               ...fitting.map((c) => ({
                 value: c.uniqueId,
-                label: `${c.name} · ${c.code}`,
+                label: c.name,
               })),
             ]}
             onValueChange={setComponent}

@@ -1,37 +1,38 @@
-import { Link } from "react-router"
-import { useTranslation } from "react-i18next"
+import { useState } from "react"
 
-import { logo } from "@/lib/exports"
+import { llogo } from "@/lib/exports"
+import { API_URL } from "@/lib/api-url"
 import { useSettings } from "@/context/settings-context"
-import { ROUTES } from "@/routes/routeConstants"
 
-/** Right-hand panel of the login and sign-up cards (hidden on mobile). */
+/**
+ * Right-hand panel of the login and sign-up cards (hidden on mobile): the
+ * organisation's logo on a light background. The logo comes from a public
+ * endpoint, since nobody is signed in yet; without one uploaded, the app's
+ * own icon and name stand in.
+ */
 export function AuthSidePanel() {
-  const { t } = useTranslation()
   const { settings } = useSettings()
-  const points = ["employees", "payroll", "leave"] as const
+  const [failed, setFailed] = useState(false)
+  const showLogo = Boolean(settings.logoUri) && !failed
+  const name = settings.organisationName || settings.appName
 
   return (
-    <div className="relative hidden flex-col justify-between bg-primary p-8 text-primary-foreground md:flex">
-      <Link to={ROUTES.HOME} className="flex items-center gap-2">
-        <img src={logo} alt="" className="size-7" />
-        <span className="font-mono text-sm font-semibold">
-          {settings.appName}
-        </span>
-      </Link>
-      <div>
-        <p className="mb-5 font-mono text-lg leading-snug font-medium">
-          {t("auth.panel.title")}
-        </p>
-        <ul className="space-y-2.5 text-sm opacity-75">
-          {points.map((p) => (
-            <li key={p} className="flex gap-2.5">
-              <span className="mt-1.5 size-1.5 shrink-0 bg-signal" />
-              {t(`auth.panel.${p}`)}
-            </li>
-          ))}
-        </ul>
-      </div>
+    <div className="relative hidden items-center justify-center border-l bg-muted p-8 md:flex">
+      {showLogo ? (
+        <img
+          // The uri in the query string changes with the logo, so a new
+          // upload is not hidden behind the browser cache.
+          src={`${API_URL}/branding/logo?v=${encodeURIComponent(settings.logoUri ?? "")}`}
+          alt={name}
+          className="max-h-64 w-full object-contain"
+          onError={() => setFailed(true)}
+        />
+      ) : (
+        <div className="flex flex-col items-center gap-3 text-center">
+          <img src={llogo} alt="" className="size" />
+          {/* <span className="text-xl font-semibold">{name}</span> */}
+        </div>
+      )}
     </div>
   )
 }
