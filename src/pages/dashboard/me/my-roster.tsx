@@ -83,6 +83,7 @@ const MyRosterPage = () => {
         </div>
         <div className="w-44">
           <MonthPicker
+            className="w-full"
             value={month}
             onChange={(v) =>
               setSearchParams((prev) => {

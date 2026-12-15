@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next"
 import {
   CircleAlertIcon,
   EraserIcon,
+  PencilIcon,
   RepeatIcon,
   SendIcon,
   Trash2Icon,
@@ -50,6 +51,7 @@ import {
   deleteRoster,
   publishRoster,
   removeRosterMember,
+  renameRoster,
   reopenRoster,
   requestShiftSwap,
   setRosterShifts,
@@ -64,7 +66,7 @@ import { employeePath } from "../employees/utils"
 import type { RosterData } from "./loader"
 import { useIssueText } from "./issues"
 import { RosterStatusBadge, ShiftChip } from "./shared"
-import { hours } from "./utils"
+import { hours, rosterTitle } from "./utils"
 
 const OFF = "__off__"
 const key = (employee: string, date: string) => `${employee}|${date}`
@@ -534,6 +536,57 @@ function Toolbar({
   )
 }
 
+function RenameDialog({
+  roster,
+  onClose,
+  onSaved,
+}: {
+  roster: RosterDetail
+  onClose: () => void
+  onSaved: () => void
+}) {
+  const { t } = useTranslation()
+  const [title, setTitle] = useState(roster.title ?? "")
+  const [busy, setBusy] = useState(false)
+  return (
+    <FormDialog
+      title={t("shifts.rosters.rename")}
+      onClose={onClose}
+      isSubmitting={busy}
+      submitLabel={t("shifts.rosters.save_title")}
+      onSubmit={async (e) => {
+        e.preventDefault()
+        setBusy(true)
+        try {
+          toast.success(await renameRoster(roster.uniqueId, title))
+          onSaved()
+        } catch (err) {
+          toast.error(errorText(err, t("general_error")))
+        } finally {
+          setBusy(false)
+        }
+      }}
+    >
+      <Field>
+        <FieldLabel htmlFor="roster-title">
+          {t("shifts.rosters.title_label")}
+        </FieldLabel>
+        <Input
+          id="roster-title"
+          value={title}
+          maxLength={120}
+          autoFocus
+          placeholder={t("shifts.rosters.default_title", {
+            unit: roster.orgUnit.name,
+          })}
+          onChange={(e) => setTitle(e.target.value)}
+        />
+        <FieldDescription>{t("shifts.rosters.title_help")}</FieldDescription>
+      </Field>
+    </FormDialog>
+  )
+}
+
 const RosterPage = () => {
   const { t, i18n } = useTranslation()
   const { user } = useAuth()
@@ -553,7 +606,7 @@ const RosterPage = () => {
   )
   const [saving, setSaving] = useState(false)
   const [dialog, setDialog] = useState<
-    | { kind: "fill" | "add" | "publish" | "reopen" | "delete" }
+    | { kind: "fill" | "add" | "publish" | "reopen" | "delete" | "rename" }
     | { kind: "remove"; member: RosterMember }
     | { kind: "swap"; shift: RosterShift }
     | null
@@ -626,10 +679,23 @@ const RosterPage = () => {
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <h1 className="flex flex-wrap items-center gap-2 text-2xl font-semibold tracking-tight">
-            {roster.orgUnit.name}
+            {rosterTitle(roster, t)}
             <RosterStatusBadge status={roster.status} />
+            {canManage && (
+              <Button
+                variant="ghost"
+                size="icon"
+                className="size-7"
+                aria-label={t("shifts.rosters.rename")}
+                title={t("shifts.rosters.rename")}
+                onClick={() => setDialog({ kind: "rename" })}
+              >
+                <PencilIcon />
+              </Button>
+            )}
           </h1>
           <p className="text-sm text-muted-foreground tabular-nums">
+            {roster.title && `${roster.orgUnit.name} · `}
             {formatCalendarDate(roster.startDate)} –{" "}
             {formatCalendarDate(roster.endDate)}
             {roster.publishedAt &&
@@ -962,6 +1028,16 @@ const RosterPage = () => {
             const message = await publishRoster(roster.uniqueId, note)
             refresh()
             return message
+          }}
+        />
+      )}
+      {dialog?.kind === "rename" && (
+        <RenameDialog
+          roster={roster}
+          onClose={() => setDialog(null)}
+          onSaved={() => {
+            setDialog(null)
+            refresh()
           }}
         />
       )}

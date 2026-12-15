@@ -1,4 +1,15 @@
+import type { TFunction } from "i18next"
+
 import { ROUTES } from "@/routes/routeConstants"
+import type { Roster } from "@/services/shifts"
+
+/** The typed title, or "<unit> Roster" when there is none. */
+export const rosterTitle = (
+  roster: Pick<Roster, "title" | "orgUnit">,
+  t: TFunction
+) =>
+  roster.title ||
+  t("shifts.rosters.default_title", { unit: roster.orgUnit.name })
 
 export const rosterPath = (uniqueId: string) =>
   ROUTES.ROSTER.replace(":uniqueId", encodeURIComponent(uniqueId))

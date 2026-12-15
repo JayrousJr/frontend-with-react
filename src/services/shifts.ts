@@ -225,6 +225,8 @@ export type ShiftIssue = {
 export type Roster = {
   uniqueId: string
   orgUnit: NamedRef
+  /** Typed heading; null prints "<unit> Roster" */
+  title: string | null
   startDate: string
   endDate: string
   status: RosterStatus
@@ -245,7 +247,7 @@ export type RosterDetail = Roster & {
   issues: ShiftIssue[]
 }
 
-const ROSTER_FIELDS = `uniqueId orgUnit { uniqueId name } startDate endDate status
+const ROSTER_FIELDS = `uniqueId orgUnit { uniqueId name } title startDate endDate status
   publishedAt publishedBy note createdAt memberCount shiftCount pendingSwaps`
 
 const DETAIL_FIELDS = `${ROSTER_FIELDS}
@@ -303,6 +305,7 @@ export async function fetchEmployeeShifts(
 
 export async function createRoster(input: {
   orgUnitUniqueId: string
+  title?: string
   startDate: string
   endDate: string
   includeSubUnits: boolean
@@ -320,6 +323,15 @@ export async function createRoster(input: {
     uniqueId: data.createRoster.data.uniqueId,
   }
 }
+
+export const renameRoster = (uniqueId: string, title: string) =>
+  run(
+    `mutation RenameRoster($uniqueId: String!, $title: String) {
+      renameRoster(uniqueId: $uniqueId, title: $title) { message }
+    }`,
+    "renameRoster",
+    { uniqueId, title: title.trim() || null }
+  )
 
 export const deleteRoster = (uniqueId: string) =>
   run(

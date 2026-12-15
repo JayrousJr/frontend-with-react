@@ -29,7 +29,7 @@ import { PERMISSIONS, hasPermission } from "@/lib/permissions"
 import { ROSTER_STATUSES, createRoster, type Roster } from "@/services/shifts"
 import type { RostersData } from "./loader"
 import { RosterStatusBadge } from "./shared"
-import { rosterPath } from "./utils"
+import { rosterPath, rosterTitle } from "./utils"
 
 function addDays(iso: string, n: number) {
   const d = new Date(`${iso}T00:00:00Z`)
@@ -55,6 +55,7 @@ function NewRosterDialog({
 }) {
   const { t } = useTranslation()
   const [unit, setUnit] = useState("")
+  const [title, setTitle] = useState("")
   const [start, setStart] = useState(nextMonday)
   const [end, setEnd] = useState(() => addDays(nextMonday(), 13))
   const [subUnits, setSubUnits] = useState(true)
@@ -76,6 +77,7 @@ function NewRosterDialog({
         try {
           const { message, uniqueId } = await createRoster({
             orgUnitUniqueId: unit,
+            title: title.trim() || undefined,
             startDate: start,
             endDate: end,
             includeSubUnits: subUnits,
@@ -101,6 +103,21 @@ function NewRosterDialog({
           placeholder={t("shifts.rosters.unit_placeholder")}
           onValueChange={setUnit}
         />
+      </Field>
+      <Field>
+        <FieldLabel htmlFor="roster-title">
+          {t("shifts.rosters.title_label")}
+        </FieldLabel>
+        <Input
+          id="roster-title"
+          value={title}
+          maxLength={120}
+          placeholder={t("shifts.rosters.default_title", {
+            unit: units.find((u) => u.value === unit)?.label ?? "…",
+          })}
+          onChange={(e) => setTitle(e.target.value)}
+        />
+        <FieldDescription>{t("shifts.rosters.title_help")}</FieldDescription>
       </Field>
       <div className="grid gap-4 sm:grid-cols-2">
         <Field>
@@ -176,7 +193,14 @@ const RostersPage = () => {
       id: "unit",
       header: t("shifts.rosters.unit"),
       cell: ({ row }) => (
-        <span className="font-medium">{row.original.orgUnit.name}</span>
+        <div>
+          <div className="font-medium">{rosterTitle(row.original, t)}</div>
+          {row.original.title && (
+            <div className="text-xs text-muted-foreground">
+              {row.original.orgUnit.name}
+            </div>
+          )}
+        </div>
       ),
     },
     {

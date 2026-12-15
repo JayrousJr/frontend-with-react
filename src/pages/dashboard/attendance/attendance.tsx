@@ -196,6 +196,7 @@ const AttendancePage = () => {
       <div className="flex flex-wrap items-center gap-4 border-y py-2">
         <div className="w-40">
           <MonthPicker
+            className="w-full"
             value={month}
             onChange={(v) => setParams({ month: v, page: "" })}
           />

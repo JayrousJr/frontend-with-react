@@ -77,6 +77,7 @@ const EmployeeAttendancePage = () => {
         <div className="flex items-center gap-2">
           <div className="w-40">
             <MonthPicker
+              className="w-full"
               value={month}
               onChange={(v) => setSearchParams({ month: v })}
             />

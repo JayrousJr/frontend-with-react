@@ -344,6 +344,7 @@ const DashboardPage = () => {
         <div className="flex flex-wrap items-center gap-2 border-y py-2">
           <div className="w-40">
             <MonthPicker
+              className="w-full"
               value={data.period}
               onChange={(v) => setParam("period", v)}
             />

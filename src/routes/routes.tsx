@@ -645,6 +645,7 @@ export const routes = createBrowserRouter([
                 path: ROUTES.ROSTER,
                 handle: {
                   title: (data: unknown) =>
+                    (data as RosterData | undefined)?.roster.title ??
                     (data as RosterData | undefined)?.roster.orgUnit.name,
                 },
                 loader: withSession(rosterLoader),

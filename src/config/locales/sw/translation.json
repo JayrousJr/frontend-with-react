@@ -2835,7 +2835,12 @@
       "shifts": "Zamu",
       "search": "Tafuta kwa kitengo",
       "pending_swaps_one": "Ombi {{count}} linasubiri",
-      "pending_swaps_other": "Maombi {{count}} yanasubiri"
+      "pending_swaps_other": "Maombi {{count}} yanasubiri",
+      "default_title": "Ratiba ya {{unit}}",
+      "title_label": "Kichwa",
+      "title_help": "Huchapishwa juu ya ratiba. Acha wazi kutumia jina la kitengo.",
+      "rename": "Badilisha kichwa",
+      "save_title": "Hifadhi kichwa"
     },
     "roster": {
       "publish": "Chapisha",

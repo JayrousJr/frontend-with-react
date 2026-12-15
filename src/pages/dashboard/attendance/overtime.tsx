@@ -248,6 +248,7 @@ const OvertimePage = () => {
         <div className="flex items-center gap-2">
           <div className="w-40">
             <MonthPicker
+              className="w-full"
               value={params.get("period")}
               onChange={(v) => setParams({ period: v, page: "" })}
             />

@@ -7,7 +7,10 @@
 #     --build-arg VITE_API_URL=https://api.example.com/api \
 #     --build-arg VITE_GRAPHQL_URL=https://api.example.com/api/graphql \
 #     -t hr-frontend .
-#   docker run -p 8080:80 hr-frontend
+#   docker run -p 8080:80 -e API_UPSTREAM=http://api:3005 hr-frontend
+#
+# For one address serving both, build with VITE_API_URL=/api and
+# VITE_GRAPHQL_URL=/api/graphql: nginx forwards /api and /socket.io to the API.
 #
 # The app name shown in the UI comes from the backend's settings, not from
 # the build.
@@ -32,6 +35,9 @@ COPY . .
 RUN pnpm build
 
 FROM nginx:alpine AS runner
-COPY nginx.conf /etc/nginx/conf.d/default.conf
+# nginx fills in ${API_UPSTREAM} when the container starts, so one image
+# works wherever the API runs.
+ENV API_UPSTREAM=http://api:3005
+COPY nginx.conf /etc/nginx/templates/default.conf.template
 COPY --from=build /app/dist /usr/share/nginx/html
 EXPOSE 80

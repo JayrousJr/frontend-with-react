@@ -2835,7 +2835,12 @@
       "shifts": "Shifts",
       "search": "Search by unit",
       "pending_swaps_one": "{{count}} swap waiting",
-      "pending_swaps_other": "{{count}} swaps waiting"
+      "pending_swaps_other": "{{count}} swaps waiting",
+      "default_title": "{{unit}} Roster",
+      "title_label": "Title",
+      "title_help": "Printed at the top of the roster. Leave it empty to use the unit name.",
+      "rename": "Change title",
+      "save_title": "Save title"
     },
     "roster": {
       "publish": "Publish",
