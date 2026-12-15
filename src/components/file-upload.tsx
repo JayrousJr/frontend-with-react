@@ -15,6 +15,12 @@ import { Spinner } from "@/components/ui/spinner"
 import { formatFileSize } from "@/lib/format"
 import { cn } from "@/lib/utils"
 
+// Ids for the rows in this upload list only. A counter rather than
+// crypto.randomUUID(), which browsers offer only on https:// and localhost,
+// so the upload would break on a plain http:// office address.
+let uploadCount = 0
+const nextUploadId = () => `upload-${++uploadCount}`
+
 export interface UploadHandlerOptions {
   /** Report 0–100 so the attachment shows real progress, not a fake bar. */
   onProgress: (percent: number) => void
@@ -140,7 +146,7 @@ export function FileUpload({
           : undefined
 
       return {
-        id: crypto.randomUUID(),
+        id: nextUploadId(),
         file,
         controller: new AbortController(),
         previewUrl: file.type.startsWith("image/")
