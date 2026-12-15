@@ -38,6 +38,7 @@ export function NavMain() {
     })
     .filter(
       (item) =>
+        (!item.requiresEmployee || Boolean(user?.employeeUniqueId)) &&
         hasEveryPermission(user, item.requiredPermissions ?? []) &&
         (!item.items || item.items.length > 0)
     )
@@ -46,7 +47,8 @@ export function NavMain() {
   let activeId: string | null = null
   let best = -1
   for (const item of visibleNav) {
-    for (const subItem of item.items ?? []) {
+    const links = item.items ?? [{ id: item.id, url: item.url }]
+    for (const subItem of links) {
       const score = matchScore(subItem.url, pathname, search)
       if (score > best) {
         best = score
@@ -59,11 +61,33 @@ export function NavMain() {
     <SidebarGroup>
       <SidebarGroupLabel>{t("dashboards.navMain.title")}</SidebarGroupLabel>
       <SidebarMenu>
-        {visibleNav.map((item) => (
-          <NavGroup key={item.id} item={item} activeId={activeId} />
-        ))}
+        {visibleNav.map((item) =>
+          item.items ? (
+            <NavGroup key={item.id} item={item} activeId={activeId} />
+          ) : (
+            <NavLink key={item.id} item={item} active={item.id === activeId} />
+          )
+        )}
       </SidebarMenu>
     </SidebarGroup>
+  )
+}
+
+function NavLink({ item, active }: { item: NavMainItem; active: boolean }) {
+  return (
+    <SidebarMenuItem>
+      <SidebarMenuButton
+        asChild
+        tooltip={item.title()}
+        isActive={active}
+        className="data-active:bg-primary data-active:font-medium data-active:text-primary-foreground data-active:hover:bg-primary/90 data-active:hover:text-primary-foreground"
+      >
+        <Link to={item.url} aria-current={active ? "page" : undefined}>
+          <item.icon />
+          <span>{item.title()}</span>
+        </Link>
+      </SidebarMenuButton>
+    </SidebarMenuItem>
   )
 }
 

@@ -13,6 +13,7 @@ type MeResponse = {
     allPermissions: { name: string }[]
     avatar: { uri: string } | null
     preferredLocale: string
+    employee: { uniqueId: string } | null
   }
 }
 export type ErrorResponse = {
@@ -38,6 +39,7 @@ export async function fetchMe(): Promise<User> {
       ? `/files/download/${me.avatar.uri.replace(/^\//, "")}`
       : null,
     preferredLocale: me.preferredLocale,
+    employeeUniqueId: me.employee?.uniqueId ?? null,
   }
 }
 

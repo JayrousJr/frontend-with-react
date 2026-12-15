@@ -7,10 +7,14 @@ import {
 } from "react-router"
 import { useTranslation } from "react-i18next"
 import type { ColumnDef } from "@tanstack/react-table"
-import { FileUpIcon, PlusIcon } from "lucide-react"
+import { useState } from "react"
+import { toast } from "sonner"
+import { FileUpIcon, KeyRoundIcon, PlusIcon } from "lucide-react"
 
 import { refLabel } from "@/components/form/refs"
+import { FormDialog } from "@/components/form/form-kit"
 import { Button } from "@/components/ui/button"
+import { Checkbox } from "@/components/ui/checkbox"
 import { DataTable } from "@/components/ui/data-table"
 import { useAuth } from "@/context/auth-context"
 import { formatCalendarDate } from "@/lib/format"
@@ -23,6 +27,7 @@ import {
   EMPLOYMENT_TYPES,
   type EmployeeSummary,
 } from "@/services/employees"
+import { createEmployeeLogins, type SkippedLogin } from "@/services/me"
 import type { EmployeesData } from "./loader"
 import { Badge } from "@/components/ui/badge"
 import { EmployeeStatusBadge } from "./shared"
@@ -37,6 +42,38 @@ const EmployeesPage = () => {
   const [params, setSearchParams] = useSearchParams()
   const valueOptions = useValueOptions()
   const canManage = hasPermission(user, PERMISSIONS.EMPLOYEES.MANAGE)
+  const canCreateLogins = hasPermission(user, PERMISSIONS.USERS.CREATE)
+  // Picked employees, kept across pages and searches.
+  const [picked, setPicked] = useState<Map<string, string>>(new Map())
+  const [logins, setLogins] = useState<
+    | { step: "confirm" }
+    | { step: "done"; message: string; skipped: SkippedLogin[] }
+    | null
+  >(null)
+  const [busy, setBusy] = useState(false)
+
+  function toggle(e: EmployeeSummary, on: boolean) {
+    setPicked((prev) => {
+      const next = new Map(prev)
+      if (on) next.set(e.uniqueId, e.fullName)
+      else next.delete(e.uniqueId)
+      return next
+    })
+  }
+
+  async function makeLogins() {
+    setBusy(true)
+    try {
+      const out = await createEmployeeLogins([...picked.keys()])
+      toast.success(out.message)
+      setPicked(new Map())
+      setLogins({ step: "done", message: out.message, skipped: out.skipped })
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : t("general_error"))
+    } finally {
+      setBusy(false)
+    }
+  }
 
   function setParams(patch: Record<string, string>) {
     setSearchParams((prev) => {
@@ -52,7 +89,32 @@ const EmployeesPage = () => {
   // No status in the URL means active employees; "ALL" means every status.
   const status = params.get("status") ?? "ACTIVE"
 
+  const pageIds = employees.data.map((e) => e.uniqueId)
+  const allPicked = pageIds.length > 0 && pageIds.every((id) => picked.has(id))
+  const selectColumn: ColumnDef<EmployeeSummary> = {
+    id: "pick",
+    header: () => (
+      <Checkbox
+        aria-label={t("employees.logins.pick_page")}
+        checked={allPicked}
+        onCheckedChange={(on) =>
+          employees.data.forEach((e) => toggle(e, on === true))
+        }
+      />
+    ),
+    cell: ({ row }) => (
+      <div onClick={(e) => e.stopPropagation()}>
+        <Checkbox
+          aria-label={row.original.fullName}
+          checked={picked.has(row.original.uniqueId)}
+          onCheckedChange={(on) => toggle(row.original, on === true)}
+        />
+      </div>
+    ),
+  }
+
   const columns: ColumnDef<EmployeeSummary>[] = [
+    ...(canCreateLogins ? [selectColumn] : []),
     {
       id: "number",
       header: t("employees.fields.employeeNumber"),
@@ -134,20 +196,34 @@ const EmployeesPage = () => {
             {t("employees.subtitle")}
           </p>
         </div>
-        {canManage && (
-          <div className="flex gap-2">
-            <Button variant="outline" asChild>
-              <Link to={importPath("EMPLOYEES")}>
-                <FileUpIcon />
-                {t("employees.import_button")}
-              </Link>
-            </Button>
-            <Button asChild>
-              <Link to={ROUTES.EMPLOYEE_NEW}>
-                <PlusIcon />
-                {t("employees.add")}
-              </Link>
-            </Button>
+        {(canManage || canCreateLogins) && (
+          <div className="flex flex-wrap gap-2">
+            {canCreateLogins && (
+              <Button
+                variant="outline"
+                disabled={picked.size === 0}
+                onClick={() => setLogins({ step: "confirm" })}
+              >
+                <KeyRoundIcon />
+                {t("employees.logins.button", { count: picked.size })}
+              </Button>
+            )}
+            {canManage && (
+              <>
+                <Button variant="outline" asChild>
+                  <Link to={importPath("EMPLOYEES")}>
+                    <FileUpIcon />
+                    {t("employees.import_button")}
+                  </Link>
+                </Button>
+                <Button asChild>
+                  <Link to={ROUTES.EMPLOYEE_NEW}>
+                    <PlusIcon />
+                    {t("employees.add")}
+                  </Link>
+                </Button>
+              </>
+            )}
           </div>
         )}
       </div>
@@ -219,6 +295,58 @@ const EmployeesPage = () => {
         }
         onRowClick={(row) => navigate(employeePath(row.uniqueId))}
       />
+
+      {logins?.step === "confirm" && (
+        <FormDialog
+          title={t("employees.logins.title")}
+          description={t("employees.logins.text", { count: picked.size })}
+          onClose={() => setLogins(null)}
+          onSubmit={(e) => {
+            e.preventDefault()
+            void makeLogins()
+          }}
+          isSubmitting={busy}
+          submitLabel={t("employees.logins.create")}
+        >
+          <p className="text-sm text-muted-foreground">
+            {[...picked.values()].slice(0, 12).join(", ")}
+            {picked.size > 12 &&
+              ` ${t("employees.logins.and_more", { count: picked.size - 12 })}`}
+          </p>
+          <p className="text-sm">{t("employees.logins.how")}</p>
+        </FormDialog>
+      )}
+      {logins?.step === "done" && (
+        <FormDialog
+          title={t("employees.logins.title")}
+          description={logins.message}
+          onClose={() => setLogins(null)}
+          onSubmit={(e) => {
+            e.preventDefault()
+            setLogins(null)
+          }}
+          isSubmitting={false}
+          submitLabel={t("employees.logins.close")}
+        >
+          {logins.skipped.length > 0 && (
+            <div className="space-y-2">
+              <p className="text-sm font-medium">
+                {t("employees.logins.skipped", {
+                  count: logins.skipped.length,
+                })}
+              </p>
+              <ul className="space-y-1 text-sm">
+                {logins.skipped.map((s) => (
+                  <li key={s.employee.uniqueId}>
+                    <span className="font-medium">{s.employee.fullName}</span>{" "}
+                    <span className="text-muted-foreground">{s.reason}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </FormDialog>
+      )}
     </div>
   )
 }

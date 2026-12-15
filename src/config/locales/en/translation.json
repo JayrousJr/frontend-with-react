@@ -274,8 +274,6 @@
       "title": "Platform",
       "dashboard": {
         "title": "Dashboard",
-        "home": "Home",
-        "users": "Users",
         "history": "History"
       },
       "settings": {
@@ -284,9 +282,10 @@
         "my_account": "My account"
       },
       "role_permissions": {
-        "title": "Roles and permissions",
+        "title": "Users and roles",
         "roles": "Roles",
-        "permissions": "Permissions"
+        "permissions": "Permissions",
+        "users": "Users"
       },
       "organisation": {
         "title": "Organisation",
@@ -351,6 +350,21 @@
         "title": "Approvals",
         "inbox": "Waiting for me",
         "flows": "Approval flows"
+      },
+      "attendance": {
+        "title": "Attendance",
+        "register": "Register",
+        "corrections": "Corrections",
+        "overtime": "Overtime",
+        "awaiting": "Overtime to approve"
+      },
+      "me": {
+        "title": "My HR",
+        "profile": "My profile",
+        "leave": "My leave",
+        "payslips": "My payslips",
+        "roster": "My roster",
+        "requests": "My requests"
       }
     }
   },
@@ -456,6 +470,30 @@
     "shift_swap_rejected": {
       "title": "Shift swap rejected",
       "message": "{{from}}'s shift stays with them."
+    },
+    "attendance_correction_requested": {
+      "title": "Attendance correction to decide",
+      "message": "{{name}}'s times for {{date}} would change."
+    },
+    "attendance_correction_approved": {
+      "title": "Correction approved",
+      "message": "{{name}}'s times for {{date}} were corrected."
+    },
+    "attendance_correction_rejected": {
+      "title": "Correction rejected",
+      "message": "{{name}}'s times for {{date}} stay as they were."
+    },
+    "overtime_requested": {
+      "title": "Overtime to decide",
+      "message": "{{name}}, {{date}}: {{minutes}} minutes asked."
+    },
+    "overtime_approved": {
+      "title": "Overtime approved",
+      "message": "{{name}}, {{date}}: {{minutes}} minutes approved."
+    },
+    "overtime_rejected": {
+      "title": "Overtime rejected",
+      "message": "{{name}}'s overtime for {{date}} was rejected."
     }
   },
   "validation": {
@@ -727,6 +765,27 @@
       "require_swap_approval_description": "Off: a swap moves the shifts as soon as it is asked for.",
       "separate_duties": "Separate duties",
       "separate_duties_description": "Whoever asks for a swap may not approve it."
+    },
+    "attendance": {
+      "title": "Attendance and overtime",
+      "description": "How days are judged and how overtime is paid.",
+      "day_start": "Working day starts",
+      "day_end": "Working day ends",
+      "break_minutes": "Unpaid break (minutes)",
+      "grace_minutes": "Minutes late let pass",
+      "max_overtime_hours": "Most overtime hours in a cycle",
+      "overtime_cycle_days": "Cycle length (days)",
+      "ordinary_rate": "Overtime rate (%)",
+      "night_rate": "Night overtime rate (%)",
+      "rest_day_rate": "Rest day rate (%)",
+      "holiday_rate": "Public holiday rate (%)",
+      "overtime_component": "Pay overtime under",
+      "no_component": "A taxable earning called Overtime",
+      "limits_help": "The working day applies to staff who are on no published roster. The figures filled in are the ones the PRD gives for the Employment and Labour Relations Act (50 overtime hours in four weeks, at least 150%); check them against current law and your agreements. Rates are percent of the hourly basic: monthly basic × 12 ÷ 52 ÷ weekly hours.",
+      "require_approval": "Approve corrections and overtime",
+      "require_approval_description": "Off: corrections and overtime apply as soon as they are entered.",
+      "separate_duties": "Separate duties",
+      "separate_duties_description": "Whoever asked for a correction or overtime may not approve it."
     }
   },
   "organisation": {
@@ -1298,7 +1357,21 @@
       "placeholder": "Choose an employee",
       "search": "Name or employee number"
     },
-    "import_button": "Import from Excel"
+    "import_button": "Import from Excel",
+    "logins": {
+      "button_one": "Create login ({{count}})",
+      "button_other": "Create logins ({{count}})",
+      "pick_page": "Pick everyone on this page",
+      "title": "Create logins for staff",
+      "text_one": "{{count}} employee picked.",
+      "text_other": "{{count}} employees picked.",
+      "and_more": "and {{count}} more",
+      "how": "Each person gets the Employee role, which shows only their own profile, leave, payslips, roster and requests. They are emailed a link to choose a password, using their work email or else their personal email. Anyone who already has an account, has no email or has left is skipped.",
+      "create": "Create logins",
+      "close": "Done",
+      "skipped_one": "{{count}} employee was skipped:",
+      "skipped_other": "{{count}} employees were skipped:"
+    }
   },
   "history": {
     "when": "When",
@@ -2941,7 +3014,9 @@
       "EXIT": "Exit",
       "EMPLOYEE_CHANGE": "Profile change",
       "SHIFT_SWAP": "Shift swap",
-      "PAY_RUN": "Pay run"
+      "PAY_RUN": "Pay run",
+      "ATTENDANCE_CORRECTION": "Attendance correction",
+      "OVERTIME": "Overtime"
     },
     "kind_labels": {
       "LINE_MANAGER": "Line manager",
@@ -3033,5 +3108,568 @@
     "upload_hint": "A PNG, JPEG or WebP image up to {{size}}. Sign on white paper and crop close to the ink.",
     "remove_title": "Remove your signature?",
     "remove_text": "Your stored signature will be deleted. You can add a new one at any time."
+  },
+  "dash": {
+    "loading": "Loading figures…",
+    "as_of": "{{period}} · figures as of {{date}}, updated {{time}}",
+    "view_label": "View",
+    "views": {
+      "director": "HR director",
+      "hr": "HR officer",
+      "payroll": "Payroll officer",
+      "manager": "Department manager",
+      "executive": "Chief executive",
+      "audit": "Internal auditor"
+    },
+    "refresh": "Refresh",
+    "filters": {
+      "all_units": "All departments",
+      "all_locations": "All locations",
+      "all_types": "All employment types",
+      "clear": "Clear filters",
+      "note": "Payroll and leave figures count only the people who match."
+    },
+    "error": "The dashboard could not be loaded.",
+    "try_again": "Try again",
+    "jump": "Sections",
+    "no_change": "No change",
+    "vs": "vs {{period}}",
+    "share_of_staff": "{{share}}% of staff",
+    "priority": {
+      "HIGH": "High",
+      "MEDIUM": "Medium",
+      "LOW": "Low"
+    },
+    "overdue_by_one": "{{count}} day overdue",
+    "overdue_by_other": "{{count}} days overdue",
+    "due_today": "Due today",
+    "due_in_one": "in {{count}} day",
+    "due_in_other": "in {{count}} days",
+    "no_owner": "Nobody assigned",
+    "and_more_one": "and {{count}} other",
+    "and_more_other": "and {{count}} others",
+    "waiting_one": "Waiting {{count}} day",
+    "waiting_other": "Waiting {{count}} days",
+    "you": "(you)",
+    "open": "Open",
+    "show_fewer": "Show fewer",
+    "show_all_one": "Show all {{count}}",
+    "show_all_other": "Show all {{count}}",
+    "nobody": "No one matches.",
+    "unassigned": "No department",
+    "total": "Total",
+    "days_one": "{{count}} day",
+    "days_other": "{{count}} days",
+    "days_short_one": "{{count}} d",
+    "days_short_other": "{{count}} d",
+    "today": "Today",
+    "years_one": "{{count}} year",
+    "years_other": "{{count}} years",
+    "not_tracked": "Not in the system yet, so not shown: {{list}}.",
+    "modules": {
+      "recruitment": "recruitment",
+      "performance": "appraisals and training",
+      "discipline": "disciplinary cases, grievances and incidents"
+    },
+    "groups": {
+      "all": "All",
+      "approvals": "Approvals",
+      "contracts": "Contracts",
+      "people": "People",
+      "payroll": "Payroll"
+    },
+    "cols": {
+      "priority": "Priority",
+      "what": "What",
+      "concerns": "Concerns",
+      "due": "Due",
+      "responsible": "Responsible",
+      "people": "People",
+      "share": "Share",
+      "unit": "Department",
+      "type": "Type",
+      "location": "Location",
+      "position": "Position",
+      "employee": "Employee",
+      "status": "Status",
+      "date": "Date",
+      "event": "Event",
+      "change": "Change",
+      "component": "Component",
+      "kind": "Kind",
+      "run": "Pay run"
+    },
+    "actions": {
+      "title": "Needs attention",
+      "none": "Nothing is waiting on a decision.",
+      "summary_one": "{{count}} item: {{high}} high priority, {{overdue}} overdue.",
+      "summary_other": "{{count}} items: {{high}} high priority, {{overdue}} overdue.",
+      "none_here": "Nothing in this group.",
+      "mine_only": "Only mine",
+      "approval": "{{process}} to approve",
+      "pay_run_not_started": "Pay run for {{period}} not started",
+      "pay_run": "Pay run {{status}}",
+      "statutory": "{{name}} remittance",
+      "at_step": "At step: {{step}}",
+      "CONTRACT_EXPIRY": "Contract ends",
+      "PROBATION_REVIEW": "Probation ends: confirm or extend",
+      "RETIREMENT": "Reaches retirement age",
+      "LICENCE_EXPIRY": "Professional licence expires",
+      "SEPARATION": "Last working day"
+    },
+    "workforce": {
+      "title": "Workforce",
+      "text": "Who is employed now and how that changed since last month.",
+      "headcount": "Active headcount",
+      "joiners": "Joined this month",
+      "leavers": "Left this month",
+      "on_leave": "On leave",
+      "on_probation": "On probation",
+      "trend": "Headcount, last 12 months",
+      "growth": "{{change}} over 12 months",
+      "by_unit": "By department",
+      "by_type": "By employment type",
+      "by_location": "By location"
+    },
+    "establishment": {
+      "title": "Establishment",
+      "text": "Approved positions against the people in them.",
+      "approved": "Approved",
+      "filled": "Filled",
+      "vacant": "Vacant",
+      "rate": "Vacancy rate",
+      "critical": "Critical gaps",
+      "none": "No positions are set up yet.",
+      "by_unit": "By department",
+      "longest": "Longest vacancy",
+      "over_one": "{{count}} over",
+      "over_other": "{{count}} over",
+      "gaps": "Critical staffing gaps",
+      "no_gaps": "No unit head vacancies and no vacancy open 90 days or more.",
+      "since": "Vacant since",
+      "unit_head": "Unit head"
+    },
+    "leave": {
+      "title": "Leave",
+      "text": "Requests waiting, who is away, and whether departments stay covered over the next 14 days.",
+      "risk_summary_one": "{{units}} may be short-staffed in the next 14 days because of planned leave.",
+      "risk_summary_other": "{{count}} departments may be short-staffed in the next 14 days: {{units}}.",
+      "pending": "Requests waiting",
+      "oldest_one": "Oldest waiting {{count}} day",
+      "oldest_other": "Oldest waiting {{count}} days",
+      "on_leave": "Away today",
+      "upcoming": "Starting in 30 days",
+      "annual_taken": "Annual leave days taken this year",
+      "balances_link": "See balances",
+      "availability": "Department availability, next 14 days",
+      "away_today": "Away today",
+      "peak": "Most away",
+      "peak_day": "On",
+      "with_pending": "If requests approved",
+      "days_per_head": "Annual days per person",
+      "at_risk": "Short-staffed: {{count}} of {{total}} at work",
+      "risk_if_approved": "Short if requests approved",
+      "covered": "Covered",
+      "calendar": "Leave calendar",
+      "full_calendar": "Open the full calendar",
+      "calendar_empty": "No leave this month.",
+      "status": {
+        "APPROVED": "Approved",
+        "PENDING": "Waiting for approval"
+      },
+      "away": "Away",
+      "more_people_one": "{{count}} more person in the full calendar",
+      "more_people_other": "{{count}} more people in the full calendar"
+    },
+    "lifecycle": {
+      "title": "Contracts and lifecycle",
+      "text": "Dates coming up in the next 90 days, and records that are missing details.",
+      "contracts_30": "Contracts ending in 30 days",
+      "contracts_60": "In 31–60 days",
+      "contracts_90": "In 61–90 days",
+      "probations": "Probation decisions",
+      "onboarding": "Contracts being prepared",
+      "separations": "Exits in progress",
+      "timeline": "Next 90 days",
+      "none": "Nothing due in the next 90 days.",
+      "kinds": {
+        "contract": "Contract ends",
+        "probation": "Probation ends",
+        "retirement": "Retirement",
+        "licence": "Licence expires",
+        "separation": "Last working day"
+      },
+      "overdue_count_one": "{{count}} date has already passed.",
+      "overdue_count_other": "{{count}} dates have already passed.",
+      "incomplete": "Incomplete records",
+      "complete": "Every active employee's record is complete.",
+      "missing": "Missing",
+      "fields": {
+        "NIDA": "NIDA number",
+        "TIN": "TIN",
+        "BANK": "Bank account",
+        "PENSION_NUMBER": "Pension number",
+        "PHONE": "Phone number",
+        "POSITION": "Position"
+      }
+    },
+    "payroll": {
+      "title": "Payroll",
+      "no_run": "No pay run for this month yet.",
+      "no_previous": "No pay run for {{period}} to compare with.",
+      "calculated": "calculated {{when}}",
+      "gross": "Gross pay",
+      "deductions": "Employee deductions",
+      "net": "Net pay",
+      "employer": "Employer contributions",
+      "cost": "Total employer cost",
+      "headcount": "People paid",
+      "why": "What changed",
+      "largest": "Largest changes for people paid both months",
+      "unchanged": "Gross pay is the same as in {{period}}.",
+      "rose": "Gross pay rose by {{amount}} ({{percent}}%) against {{period}}.",
+      "fell": "Gross pay fell by {{amount}} ({{percent}}%) against {{period}}.",
+      "significant": "Significant change",
+      "because_joined_one": "{{count}} person paid for the first time: +{{amount}}",
+      "because_joined_other": "{{count}} people paid for the first time: +{{amount}}",
+      "because_left_one": "{{count}} person not paid this month: −{{amount}}",
+      "because_left_other": "{{count}} people not paid this month: −{{amount}}",
+      "because_continuing": "Pay for people paid both months: {{sign}}{{amount}}",
+      "trend": "Gross and net pay, last 6 months",
+      "exceptions": "Payroll exceptions",
+      "no_exceptions": "The pay run has no warnings.",
+      "warning_codes": {
+        "NO_CONTRACT": "No contract in force",
+        "FREQUENCY_NOT_MONTHLY": "Not paid monthly",
+        "OTHER_CURRENCY": "Paid in another currency",
+        "UNMAPPED_ALLOWANCE": "Allowance not linked to a component",
+        "NO_PENSION_SCHEME": "No pension scheme",
+        "NO_PENSION_NUMBER": "No pension number",
+        "NO_TIN": "No TIN",
+        "NO_BANK_ACCOUNT": "No bank account",
+        "NEGATIVE_NET": "Negative net pay",
+        "NO_RATE": "Statutory rate missing",
+        "NET_CHANGE": "Large change in net pay",
+        "LOAN_FINAL_INSTALMENT": "Final loan instalment",
+        "UNPAID_LEAVE": "Unpaid leave"
+      },
+      "components": "By component",
+      "statutory": "Statutory",
+      "sections": {
+        "EARNING": "Earning",
+        "BENEFIT": "Benefit",
+        "DEDUCTION": "Deduction",
+        "EMPLOYER": "Employer"
+      },
+      "controls": "Payroll controls",
+      "calculated_by": "Calculated by",
+      "approved_by": "Approved by",
+      "posted_by": "Posted by",
+      "paid_by": "Paid by",
+      "check": "Check",
+      "same_person": "Same person calculated and approved",
+      "run_warnings_one": "{{count}} warning",
+      "run_warnings_other": "{{count}} warnings",
+      "duties_separate": "Duties separate"
+    },
+    "compliance": {
+      "title": "Statutory compliance",
+      "text": "Remittances from the latest pay run and employment checks.",
+      "to_remit": "To remit",
+      "overdue_one": "{{count}} overdue",
+      "overdue_other": "{{count}} overdue",
+      "without_contract": "Staff without a contract in force",
+      "licences_expired": "Expired licences",
+      "none": "No pay run yet, so nothing to remit.",
+      "obligation": "Obligation",
+      "for_month": "For",
+      "employee_share": "Employees",
+      "employer_share": "Employer",
+      "evidence": "Payment evidence",
+      "status": {
+        "NOT_FINAL": "Pay run not posted",
+        "DUE": "Due",
+        "OVERDUE": "Overdue"
+      },
+      "recorded": "Payment recorded",
+      "not_recorded": "No payment recorded (not tracked yet)",
+      "due_rules": "Due dates: PAYE and SDL by the 7th of the next month, HESLB by the 15th, NSSF, PSSSF, NHIF and WCF by the month's end. Check these against current rules."
+    },
+    "turnover": {
+      "title": "Turnover",
+      "text": "People who left in the 12 months to the end of the period.",
+      "vs_year": "vs previous 12 months",
+      "rate": "Turnover rate",
+      "leavers": "Leavers",
+      "voluntary": "Voluntary",
+      "involuntary": "Involuntary",
+      "service": "Average length of service",
+      "leavers_service_one": "Leavers stayed {{count}} year on average",
+      "leavers_service_other": "Leavers stayed {{count}} years on average",
+      "none": "Nobody left in the last 12 months.",
+      "reasons": "Exit reasons",
+      "reason": "Reason",
+      "by_unit": "By department",
+      "staff_now": "Staff now"
+    },
+    "attendance": {
+      "title": "Attendance",
+      "text": "Days missed, lateness and overtime in the month so far, from imported or entered times.",
+      "none": "No times are on record for this month yet. Import them from the attendance register.",
+      "absence_rate": "Absence rate",
+      "vs_last": "vs last month",
+      "absent_days": "Days absent",
+      "of_due_one": "of {{count}} day due",
+      "of_due_other": "of {{count}} days due",
+      "late_days": "Days late",
+      "late_total": "{{hours}} late in total",
+      "missing_times": "Days missing a time",
+      "overtime": "Overtime approved",
+      "overtime_waiting_one": "{{count}} request waiting ({{hours}})",
+      "overtime_waiting_other": "{{count}} requests waiting ({{hours}})",
+      "by_unit": "Absence by department",
+      "due": "Days due",
+      "absent": "Absent",
+      "late": "Late",
+      "corrections_waiting_one": "{{count}} attendance correction is waiting for a decision.",
+      "corrections_waiting_other": "{{count}} attendance corrections are waiting for a decision."
+    }
+  },
+  "attendance": {
+    "register": {
+      "title": "Attendance",
+      "subtitle": "Days due, worked, missed and late for each employee in a month. Times come from imported files or are entered by HR.",
+      "import": "Import times",
+      "record": "Enter times",
+      "overtime": "Ask for overtime",
+      "exceptions_only": "Only people with absences, lateness or missing times",
+      "search": "Search by name or number",
+      "extra_note": "Extra time is worked beyond the schedule. It is paid only once overtime for it is asked for and approved."
+    },
+    "no_unit": "No department",
+    "cols": {
+      "employee": "Employee",
+      "unit": "Department",
+      "scheduled": "Due",
+      "present": "Present",
+      "absent": "Absent",
+      "incomplete": "Missing time",
+      "late": "Late",
+      "early": "Left early",
+      "leave": "Leave",
+      "worked": "Worked",
+      "extra": "Extra time",
+      "overtime": "Overtime approved",
+      "date": "Date",
+      "status": "Status",
+      "schedule": "Schedule",
+      "requested": "Asked",
+      "approved": "Approved"
+    },
+    "day_statuses": {
+      "PRESENT": "Present",
+      "INCOMPLETE": "Missing a time",
+      "ABSENT": "Absent",
+      "LEAVE": "On leave",
+      "HOLIDAY": "Public holiday",
+      "REST": "Day off",
+      "UPCOMING": "Still to come"
+    },
+    "sources": {
+      "IMPORT": "Imported",
+      "MANUAL": "Entered by hand",
+      "CORRECTION": "Corrected"
+    },
+    "employee": {
+      "profile": "Open the employee record",
+      "correction_pending": "Correction waiting",
+      "rostered": "Roster shift",
+      "too_long": "Over the daily limit",
+      "asked": "{{hours}} asked",
+      "record": "Enter times",
+      "correct": "Correct",
+      "ask_overtime": "Ask for overtime",
+      "totals": "Month total",
+      "not_employed": "Not employed in this month."
+    },
+    "fields": {
+      "employee": "Employee",
+      "date": "Date",
+      "clockIn": "Clock in",
+      "clockOut": "Clock out",
+      "why_manual": "Why the times are entered by hand",
+      "reason": "Reason",
+      "note": "Note (optional)",
+      "hours": "Hours",
+      "category": "Kind",
+      "pay_period": "Pay month",
+      "approved_hours": "Hours approved"
+    },
+    "form": {
+      "next_day": "A time earlier than the clock-in is the next morning.",
+      "record_title": "Enter times",
+      "record_text": "For a day with no times, such as when the device was down.",
+      "record_action": "Save times",
+      "record_missing": "Choose the employee and day, enter a time and say why.",
+      "correct_title": "Correct times",
+      "correct_text": "{{name}}, {{date}}. On record now: {{clockIn}} to {{clockOut}}.",
+      "correct_action": "Send correction",
+      "correct_missing": "Change a time and give the reason.",
+      "correct_hint": "The times on record now are kept with the correction.",
+      "overtime_title": "Ask for overtime",
+      "overtime_text": "{{name}}, {{date}}: {{extra}} beyond the schedule on record.",
+      "overtime_general": "Overtime can be agreed before the work or asked for after it.",
+      "overtime_action": "Send for approval",
+      "overtime_missing": "Choose the employee and day, enter the hours and give the reason.",
+      "category_auto": "Work it out from the day",
+      "period_hint": "Blank pays it with the work day's month, or the next month not yet posted.",
+      "extra_on_record": "{{hours}} beyond the schedule on record.",
+      "no_record": "No times on record for this day.",
+      "cycle": "Overtime already approved in this cycle: {{used}} of {{limit}}.",
+      "cycle_over": "This goes past the limit, so a reason is needed."
+    },
+    "note_required": "Give a reason.",
+    "categories": {
+      "ORDINARY": "Ordinary",
+      "NIGHT": "Night work",
+      "REST_DAY": "Rest day",
+      "PUBLIC_HOLIDAY": "Public holiday"
+    },
+    "correction_statuses": {
+      "PENDING": "Waiting",
+      "APPROVED": "Approved",
+      "REJECTED": "Rejected",
+      "CANCELLED": "Withdrawn"
+    },
+    "overtime_statuses": {
+      "PENDING": "Waiting",
+      "APPROVED": "Approved",
+      "PAID": "Paid",
+      "REJECTED": "Rejected",
+      "CANCELLED": "Cancelled"
+    },
+    "views": {
+      "all": "All",
+      "awaiting": "Waiting for me",
+      "pending": "Waiting"
+    },
+    "corrections": {
+      "title": "Attendance corrections",
+      "subtitle": "Changes to recorded times. Each keeps the times it replaced."
+    },
+    "overtime": {
+      "title": "Overtime",
+      "subtitle": "Overtime asked for and approved. Approved hours are paid in the pay run of their pay month, once.",
+      "rate": "{{rate}}% of hourly pay",
+      "extra": "{{hours}} extra on record",
+      "all_months": "All months"
+    },
+    "correction_steps": {
+      "approve": {
+        "title": "Approve correction",
+        "text": "{{name}}, {{date}}. The new times replace the ones on record.",
+        "action": "Approve"
+      },
+      "reject": {
+        "title": "Reject correction",
+        "text": "{{name}}, {{date}}. The times on record stay as they are.",
+        "action": "Reject"
+      },
+      "cancel": {
+        "title": "Withdraw correction",
+        "text": "{{name}}, {{date}}.",
+        "action": "Withdraw"
+      }
+    },
+    "overtime_steps": {
+      "approve": {
+        "title": "Approve overtime",
+        "text": "{{name}}, {{date}}: {{hours}} asked.",
+        "action": "Approve"
+      },
+      "reject": {
+        "title": "Reject overtime",
+        "text": "{{name}}, {{date}}: {{hours}} asked.",
+        "action": "Reject"
+      },
+      "cancel": {
+        "title": "Cancel overtime",
+        "text": "{{name}}, {{date}}: {{hours}}. It will not be paid.",
+        "action": "Cancel overtime"
+      }
+    }
+  },
+  "me": {
+    "download": "Download",
+    "open": "Open",
+    "profile": {
+      "title": "My profile",
+      "change": "Ask for a change",
+      "change_title": "Ask HR to change your details",
+      "change_text": "Fill in only what should change. Nothing changes until HR approves it.",
+      "change_send": "Send to HR",
+      "nothing": "Fill in at least one detail to change.",
+      "no_change": "No change",
+      "bank_hint": "Pay goes to the new account only after HR approves the change. Give the bank name with a new account number.",
+      "groups": {
+        "contact": "Contact details",
+        "personal": "Name and birth",
+        "identity": "Identity and pension numbers",
+        "bank": "Bank account",
+        "identity_bank": "Identity and bank"
+      },
+      "masked": "Numbers are partly hidden. Ask HR if you need to check one in full.",
+      "waiting": "A change you asked for is waiting for HR.",
+      "see_requests": "See my requests",
+      "letters": "Letters",
+      "letters_text": "Documents HR has issued to you.",
+      "letter": "Letter",
+      "issued": "Issued",
+      "no_letters": "No letters yet.",
+      "kinds": {
+        "CERTIFICATE_OF_SERVICE": "Certificate of service"
+      }
+    },
+    "leave": {
+      "title": "My leave",
+      "subtitle": "Your balances and the leave you have asked for. Requests go to your approvers.",
+      "apply": "Apply for leave",
+      "requests": "My requests",
+      "dates": "Dates",
+      "days": "Days",
+      "withdraw": "Withdraw",
+      "withdraw_title": "Withdraw this request?",
+      "withdraw_text": "It will be cancelled and your approvers won't need to decide it.",
+      "attach": "Attach document",
+      "attach_title": "Attach a supporting document"
+    },
+    "payslips": {
+      "title": "My payslips",
+      "subtitle": "Payslips from posted pay runs. Open one to print it, or download the PDF.",
+      "month": "Month",
+      "paid_on": "Paid on",
+      "not_paid": "Not paid yet",
+      "gross": "Gross pay",
+      "deductions": "Deductions",
+      "net": "Net pay"
+    },
+    "roster": {
+      "title": "My roster",
+      "subtitle": "Your shifts on published rosters.",
+      "date": "Date",
+      "shift": "Shift",
+      "time": "Time",
+      "next_day": "ends next day",
+      "hours": "Paid hours",
+      "unit": "Department"
+    },
+    "requests": {
+      "title": "My requests",
+      "subtitle": "Everything you have asked for and who it is waiting for.",
+      "request": "Request",
+      "sent": "Sent",
+      "profile_change": "Change of details",
+      "days": "{{days}} days"
+    }
   }
 }

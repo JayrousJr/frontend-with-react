@@ -8,7 +8,8 @@ query Me {
     role { name }
     preferredLocale
     allPermissions { name }
-     avatar {
+    employee { uniqueId }
+    avatar {
       uniqueId
       size
       uri

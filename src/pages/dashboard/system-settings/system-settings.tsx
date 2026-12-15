@@ -261,6 +261,31 @@ function createSchema(t: TFunction) {
       requireApproval: z.boolean(),
       separateDuties: z.boolean(),
     }),
+    attendance: z.object({
+      graceMinutes: whole(0, 120),
+      dayStart: z
+        .string()
+        .regex(
+          /^([01]\d|2[0-3]):[0-5]\d$/,
+          t("systemSettings.errors.clock_time")
+        ),
+      dayEnd: z
+        .string()
+        .regex(
+          /^([01]\d|2[0-3]):[0-5]\d$/,
+          t("systemSettings.errors.clock_time")
+        ),
+      breakMinutes: whole(0, 240),
+      maxOvertimeHours: whole(0, 400),
+      overtimeCycleDays: whole(1, 62),
+      ordinaryRate: whole(100, 500),
+      nightRate: whole(100, 500),
+      restDayRate: whole(100, 500),
+      holidayRate: whole(100, 500),
+      overtimeComponent: z.string(),
+      requireApproval: z.boolean(),
+      separateDuties: z.boolean(),
+    }),
     shifts: z.object({
       dailyRestHours: whole(0, 24),
       maxConsecutiveDays: whole(1, 13),
@@ -355,6 +380,10 @@ function toFormValues(settings: Settings): FormInput {
     },
     leave: { ...settings.leave },
     shifts: { ...settings.shifts },
+    attendance: {
+      ...settings.attendance,
+      overtimeComponent: settings.attendance.overtimeComponent ?? "",
+    },
     exits: {
       ...settings.exits,
       clearanceItems: settings.exits.clearanceItems.join("\n"),
@@ -488,6 +517,16 @@ const SERVER_FIELDS = [
   "shifts.maxShiftHours",
   "shifts.nightStart",
   "shifts.nightEnd",
+  "attendance.graceMinutes",
+  "attendance.dayStart",
+  "attendance.dayEnd",
+  "attendance.breakMinutes",
+  "attendance.maxOvertimeHours",
+  "attendance.overtimeCycleDays",
+  "attendance.ordinaryRate",
+  "attendance.nightRate",
+  "attendance.restDayRate",
+  "attendance.holidayRate",
   "codes.digits",
   "contracts.numberPrefix",
   "contracts.numberDigits",
@@ -588,6 +627,10 @@ const SystemSettingsPage = () => {
         contracts: {
           ...values.contracts,
           reminderDays: parseDays(values.contracts.reminderDays),
+        },
+        attendance: {
+          ...values.attendance,
+          overtimeComponent: values.attendance.overtimeComponent || "",
         },
         exits: {
           ...values.exits,
@@ -1271,6 +1314,127 @@ const SystemSettingsPage = () => {
             name="shifts.separateDuties"
             label={t("systemSettings.shifts.separate_duties")}
             description={t("systemSettings.shifts.separate_duties_description")}
+            disabled={readOnly}
+          />
+        </Section>
+
+        <Section
+          title={t("systemSettings.attendance.title")}
+          description={t("systemSettings.attendance.description")}
+        >
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <TextField
+              control={control}
+              name="attendance.dayStart"
+              label={t("systemSettings.attendance.day_start")}
+              type="time"
+            />
+            <TextField
+              control={control}
+              name="attendance.dayEnd"
+              label={t("systemSettings.attendance.day_end")}
+              type="time"
+            />
+            <TextField
+              control={control}
+              name="attendance.breakMinutes"
+              label={t("systemSettings.attendance.break_minutes")}
+              type="number"
+              min={0}
+              max={240}
+            />
+            <TextField
+              control={control}
+              name="attendance.graceMinutes"
+              label={t("systemSettings.attendance.grace_minutes")}
+              type="number"
+              min={0}
+              max={120}
+            />
+            <TextField
+              control={control}
+              name="attendance.maxOvertimeHours"
+              label={t("systemSettings.attendance.max_overtime_hours")}
+              type="number"
+              min={0}
+              max={400}
+            />
+            <TextField
+              control={control}
+              name="attendance.overtimeCycleDays"
+              label={t("systemSettings.attendance.overtime_cycle_days")}
+              type="number"
+              min={1}
+              max={62}
+            />
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            {(
+              [
+                ["attendance.ordinaryRate", "ordinary_rate"],
+                ["attendance.nightRate", "night_rate"],
+                ["attendance.restDayRate", "rest_day_rate"],
+                ["attendance.holidayRate", "holiday_rate"],
+              ] as const
+            ).map(([name, key]) => (
+              <TextField
+                key={name}
+                control={control}
+                name={name}
+                label={t(`systemSettings.attendance.${key}`)}
+                type="number"
+                min={100}
+                max={500}
+              />
+            ))}
+          </div>
+          <Controller
+            control={control}
+            name="attendance.overtimeComponent"
+            render={({ field, fieldState }) => (
+              <Field
+                data-invalid={fieldState.invalid || undefined}
+                className="max-w-md"
+              >
+                <FieldLabel htmlFor="attendance.overtimeComponent">
+                  {t("systemSettings.attendance.overtime_component")}
+                </FieldLabel>
+                <ComboboxSelect
+                  id="attendance.overtimeComponent"
+                  value={field.value}
+                  disabled={readOnly}
+                  options={[
+                    {
+                      value: "",
+                      label: t("systemSettings.attendance.no_component"),
+                    },
+                    ...earnings.map((c) => ({ value: c.code, label: c.name })),
+                  ]}
+                  onValueChange={field.onChange}
+                />
+                <FieldError errors={[fieldState.error]} />
+              </Field>
+            )}
+          />
+          <p className="text-sm text-muted-foreground">
+            {t("systemSettings.attendance.limits_help")}
+          </p>
+          <SwitchField
+            control={control}
+            name="attendance.requireApproval"
+            label={t("systemSettings.attendance.require_approval")}
+            description={t(
+              "systemSettings.attendance.require_approval_description"
+            )}
+            disabled={readOnly}
+          />
+          <SwitchField
+            control={control}
+            name="attendance.separateDuties"
+            label={t("systemSettings.attendance.separate_duties")}
+            description={t(
+              "systemSettings.attendance.separate_duties_description"
+            )}
             disabled={readOnly}
           />
         </Section>

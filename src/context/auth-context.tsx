@@ -23,6 +23,8 @@ export type User = {
   permissions: Permission[]
   avatar: string | null
   preferredLocale?: string
+  /** The employee this account belongs to; opens self-service */
+  employeeUniqueId?: string | null
 }
 
 type AuthContextValue = {

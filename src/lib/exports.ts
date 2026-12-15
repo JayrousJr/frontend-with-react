@@ -8,6 +8,8 @@ import {
   LogOutIcon,
   PlaneIcon,
   CalendarClockIcon,
+  TimerIcon,
+  UserRoundIcon,
   FileSpreadsheetIcon,
   WalletIcon,
   ListChecksIcon,
@@ -28,6 +30,7 @@ export type NavSubItem = {
   requiredPermissions?: string[]
 }
 
+/** An item without `items` is a plain link to `url`. */
 export type NavMainItem = {
   id: string
   title: () => string
@@ -35,6 +38,8 @@ export type NavMainItem = {
   icon?: any
   isActive?: boolean
   requiredPermissions?: string[]
+  /** Shown only to accounts linked to an employee (self-service) */
+  requiresEmployee?: boolean
   items?: NavSubItem[]
 }
 
@@ -42,20 +47,40 @@ export const navMain: NavMainItem[] = [
   {
     id: "dashboard",
     title: () => t("dashboards.navMain.dashboard.title"),
-    url: "#",
+    url: ROUTES.DASHBOARD,
     icon: TerminalSquareIcon,
-    isActive: true,
+  },
+  {
+    id: "me",
+    title: () => t("dashboards.navMain.me.title"),
+    url: "#",
+    icon: UserRoundIcon,
+    requiresEmployee: true,
     items: [
       {
-        id: "dashboard-home",
-        title: () => t("dashboards.navMain.dashboard.home"),
-        url: ROUTES.DASHBOARD,
+        id: "me-profile",
+        title: () => t("dashboards.navMain.me.profile"),
+        url: ROUTES.MY_PROFILE,
       },
       {
-        id: "dashboard-users",
-        title: () => t("dashboards.navMain.dashboard.users"),
-        url: ROUTES.USERS,
-        requiredPermissions: [PERMISSIONS.USERS.READ],
+        id: "me-leave",
+        title: () => t("dashboards.navMain.me.leave"),
+        url: ROUTES.MY_LEAVE,
+      },
+      {
+        id: "me-payslips",
+        title: () => t("dashboards.navMain.me.payslips"),
+        url: ROUTES.MY_PAYSLIPS,
+      },
+      {
+        id: "me-roster",
+        title: () => t("dashboards.navMain.me.roster"),
+        url: ROUTES.MY_ROSTER,
+      },
+      {
+        id: "me-requests",
+        title: () => t("dashboards.navMain.me.requests"),
+        url: ROUTES.MY_REQUESTS,
       },
     ],
   },
@@ -214,6 +239,39 @@ export const navMain: NavMainItem[] = [
         title: () => t("dashboards.navMain.shifts.setup"),
         url: ROUTES.SHIFT_SETUP,
         requiredPermissions: [PERMISSIONS.SHIFTS.READ],
+      },
+    ],
+  },
+  {
+    id: "attendance",
+    title: () => t("dashboards.navMain.attendance.title"),
+    url: "#",
+    icon: TimerIcon,
+    requiredPermissions: [PERMISSIONS.ATTENDANCE.READ],
+    items: [
+      {
+        id: "attendance-register",
+        title: () => t("dashboards.navMain.attendance.register"),
+        url: ROUTES.ATTENDANCE,
+        requiredPermissions: [PERMISSIONS.ATTENDANCE.READ],
+      },
+      {
+        id: "attendance-corrections",
+        title: () => t("dashboards.navMain.attendance.corrections"),
+        url: ROUTES.ATTENDANCE_CORRECTIONS,
+        requiredPermissions: [PERMISSIONS.ATTENDANCE.READ],
+      },
+      {
+        id: "attendance-overtime",
+        title: () => t("dashboards.navMain.attendance.overtime"),
+        url: ROUTES.ATTENDANCE_OVERTIME,
+        requiredPermissions: [PERMISSIONS.ATTENDANCE.READ],
+      },
+      {
+        id: "attendance-awaiting",
+        title: () => t("dashboards.navMain.attendance.awaiting"),
+        url: `${ROUTES.ATTENDANCE_OVERTIME}?view=awaiting`,
+        requiredPermissions: [PERMISSIONS.ATTENDANCE.APPROVE],
       },
     ],
   },
@@ -385,6 +443,12 @@ export const navMain: NavMainItem[] = [
     url: "#",
     icon: ShieldCheckIcon,
     items: [
+      {
+        id: "users",
+        title: () => t("dashboards.navMain.role_permissions.users"),
+        url: ROUTES.USERS,
+        requiredPermissions: [PERMISSIONS.USERS.READ],
+      },
       {
         id: "roles",
         title: () => t("dashboards.navMain.role_permissions.roles"),

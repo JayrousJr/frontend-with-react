@@ -11,6 +11,8 @@ export const PROCESSES = [
   "EMPLOYEE_CHANGE",
   "SHIFT_SWAP",
   "PAY_RUN",
+  "ATTENDANCE_CORRECTION",
+  "OVERTIME",
 ] as const
 export type Process = (typeof PROCESSES)[number]
 
@@ -131,6 +133,10 @@ export async function decideApproval(
     EMPLOYEE_CHANGE: approve ? "approveEmployeeChange" : "rejectEmployeeChange",
     SHIFT_SWAP: approve ? "approveShiftSwap" : "rejectShiftSwap",
     PAY_RUN: approve ? "approvePayRun" : "returnPayRun",
+    ATTENDANCE_CORRECTION: approve
+      ? "approveAttendanceCorrection"
+      : "rejectAttendanceCorrection",
+    OVERTIME: approve ? "approveOvertime" : "rejectOvertime",
   }[approval.process]
   const required = !approve && approval.process !== "EMPLOYEE_CHANGE"
   const data = await gql<Record<string, { message: string }>>(

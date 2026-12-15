@@ -8,6 +8,7 @@ import { setRouteTree } from "./route-tree"
 import { ROUTES, AUTH_ROUTES } from "./routeConstants"
 import ProtectedRoute from "./protected-route"
 import PublicOnlyRoute from "./public-only-route"
+import EmployeeRoute from "@/routes/employee-route"
 import PermissionRoute from "./permission-route"
 import RouterErrorBoundary from "./router-error-boundary"
 import { fetchUser, fetchUsers } from "@/services/users"
@@ -65,6 +66,20 @@ import {
   swapsLoader,
   type RosterData,
 } from "@/pages/dashboard/shifts/loader"
+import {
+  attendanceLoader,
+  correctionsLoader,
+  employeeAttendanceLoader,
+  overtimeLoader,
+  type EmployeeAttendanceData,
+} from "@/pages/dashboard/attendance/loader"
+import {
+  myLeaveLoader,
+  myPayslipsLoader,
+  myProfileLoader,
+  myRequestsLoader,
+  myRosterLoader,
+} from "@/pages/dashboard/me/loader"
 import {
   payComponentLoader,
   payComponentsLoader,
@@ -156,6 +171,47 @@ export const routes = createBrowserRouter([
           {
             path: ROUTES.DASHBOARD,
             lazy: () => lazyPage(() => import("@/pages/dashboard/dashboard")),
+          },
+          /** Self-service: the signed-in employee's own record (no permission) */
+          {
+            element: <EmployeeRoute />,
+            children: [
+              {
+                path: ROUTES.MY_PROFILE,
+                handle: { title: () => i18n.t("me.profile.title") },
+                loader: withSession(myProfileLoader),
+                lazy: () =>
+                  lazyPage(() => import("@/pages/dashboard/me/my-profile")),
+              },
+              {
+                path: ROUTES.MY_LEAVE,
+                handle: { title: () => i18n.t("me.leave.title") },
+                loader: withSession(myLeaveLoader),
+                lazy: () =>
+                  lazyPage(() => import("@/pages/dashboard/me/my-leave")),
+              },
+              {
+                path: ROUTES.MY_PAYSLIPS,
+                handle: { title: () => i18n.t("me.payslips.title") },
+                loader: withSession(myPayslipsLoader),
+                lazy: () =>
+                  lazyPage(() => import("@/pages/dashboard/me/my-payslips")),
+              },
+              {
+                path: ROUTES.MY_REQUESTS,
+                handle: { title: () => i18n.t("me.requests.title") },
+                loader: withSession(myRequestsLoader),
+                lazy: () =>
+                  lazyPage(() => import("@/pages/dashboard/me/my-requests")),
+              },
+              {
+                path: ROUTES.MY_ROSTER,
+                handle: { title: () => i18n.t("me.roster.title") },
+                loader: withSession(myRosterLoader),
+                lazy: () =>
+                  lazyPage(() => import("@/pages/dashboard/me/my-roster")),
+              },
+            ],
           },
           {
             path: ROUTES.SETTINGS,
@@ -609,6 +665,60 @@ export const routes = createBrowserRouter([
                 lazy: () =>
                   lazyPage(
                     () => import("@/pages/dashboard/shifts/shift-setup")
+                  ),
+              },
+            ],
+          },
+
+          /** Attendance (backend requires attendance.read; entering needs attendance.manage) */
+          {
+            element: (
+              <PermissionRoute
+                requiredPermissions={[PERMISSIONS.ATTENDANCE.READ]}
+              />
+            ),
+            children: [
+              {
+                path: ROUTES.ATTENDANCE,
+                handle: { title: () => i18n.t("attendance.register.title") },
+                loader: withSession(attendanceLoader),
+                lazy: () =>
+                  lazyPage(
+                    () => import("@/pages/dashboard/attendance/attendance")
+                  ),
+              },
+              {
+                path: ROUTES.ATTENDANCE_EMPLOYEE,
+                handle: {
+                  title: (data: unknown) =>
+                    (data as EmployeeAttendanceData | undefined)?.employee
+                      .fullName,
+                },
+                loader: withSession(employeeAttendanceLoader),
+                lazy: () =>
+                  lazyPage(
+                    () =>
+                      import("@/pages/dashboard/attendance/employee-attendance")
+                  ),
+              },
+              {
+                path: ROUTES.ATTENDANCE_CORRECTIONS,
+                handle: {
+                  title: () => i18n.t("attendance.corrections.title"),
+                },
+                loader: withSession(correctionsLoader),
+                lazy: () =>
+                  lazyPage(
+                    () => import("@/pages/dashboard/attendance/corrections")
+                  ),
+              },
+              {
+                path: ROUTES.ATTENDANCE_OVERTIME,
+                handle: { title: () => i18n.t("attendance.overtime.title") },
+                loader: withSession(overtimeLoader),
+                lazy: () =>
+                  lazyPage(
+                    () => import("@/pages/dashboard/attendance/overtime")
                   ),
               },
             ],

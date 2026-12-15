@@ -24,6 +24,7 @@ import {
   type LeaveRequest,
   type LeaveType,
 } from "@/services/leave"
+import { previewMyLeave, requestMyLeave } from "@/services/me"
 import { days } from "./utils"
 
 type Errors = Partial<Record<"employee" | "type" | "start" | "end", string>>
@@ -36,14 +37,17 @@ export function LeaveRequestDialog({
   types,
   employee,
   request,
+  mine = false,
   onClose,
   onSaved,
 }: {
-  types: LeaveType[]
+  types: Pick<LeaveType, "uniqueId" | "name" | "isActive">[]
   /** Fixed employee (from their profile); otherwise the dialog asks */
   employee?: { uniqueId: string; fullName: string }
   /** The pending request being changed */
   request?: LeaveRequest
+  /** The signed-in employee applying for themselves (self-service) */
+  mine?: boolean
   onClose: () => void
   onSaved: (uniqueId: string) => void
 }) {
@@ -89,7 +93,10 @@ export function LeaveRequestDialog({
     if (!ready) return
     let live = true
     const timer = setTimeout(() => {
-      previewLeaveRequest(input, request?.uniqueId)
+      ;(mine
+        ? previewMyLeave(withoutEmployee(input))
+        : previewLeaveRequest(input, request?.uniqueId)
+      )
         .then(
           (value) => live && setPreview({ key: previewKey, value, error: null })
         )
@@ -142,7 +149,9 @@ export function LeaveRequestDialog({
         )
         onSaved(request.uniqueId)
       } else {
-        const saved = await createLeaveRequest(input)
+        const saved = mine
+          ? await requestMyLeave(withoutEmployee(input))
+          : await createLeaveRequest(input)
         toast.success(saved.message)
         onSaved(saved.data.uniqueId)
       }
@@ -156,7 +165,13 @@ export function LeaveRequestDialog({
 
   return (
     <FormDialog
-      title={request ? t("leave.form.edit_title") : t("leave.form.new_title")}
+      title={
+        request
+          ? t("leave.form.edit_title")
+          : mine
+            ? t("me.leave.apply")
+            : t("leave.form.new_title")
+      }
       description={
         request?.employee.fullName ?? employee?.fullName ?? t("leave.form.text")
       }
@@ -276,6 +291,14 @@ export function LeaveRequestDialog({
       )}
     </FormDialog>
   )
+}
+
+function withoutEmployee<T extends { employeeUniqueId: string }>(
+  input: T
+): Omit<T, "employeeUniqueId"> {
+  const rest: Partial<T> = { ...input }
+  delete rest.employeeUniqueId
+  return rest as Omit<T, "employeeUniqueId">
 }
 
 function PreviewSummary({ preview }: { preview: LeavePreview }) {

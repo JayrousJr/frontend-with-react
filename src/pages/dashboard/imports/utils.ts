@@ -8,4 +8,5 @@ export const importPath = (kind: ImportKind) =>
 export const AFTER_IMPORT: Partial<Record<ImportKind, string>> = {
   EMPLOYEES: ROUTES.EMPLOYEES,
   LEAVE_BALANCES: ROUTES.LEAVE_BALANCES,
+  ATTENDANCE: ROUTES.ATTENDANCE,
 }

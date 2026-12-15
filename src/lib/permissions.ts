@@ -59,6 +59,11 @@ export const PERMISSIONS = {
     APPROVE: "shifts.approve",
     CONFIGURE: "shifts.configure",
   },
+  ATTENDANCE: {
+    READ: "attendance.read",
+    MANAGE: "attendance.manage",
+    APPROVE: "attendance.approve",
+  },
   EXITS: {
     READ: "exits.read",
     MANAGE: "exits.manage",

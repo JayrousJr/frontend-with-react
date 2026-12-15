@@ -180,6 +180,27 @@ export type ShiftSettings = {
   separateDuties: boolean
 }
 
+export type AttendanceSettings = {
+  /** Minutes late in or early out that are let pass */
+  graceMinutes: number
+  /** The working day of staff on no roster, "HH:MM" */
+  dayStart: string
+  dayEnd: string
+  breakMinutes: number
+  /** Most overtime approved in a cycle before a note is needed */
+  maxOvertimeHours: number
+  overtimeCycleDays: number
+  /** Percent of the hourly basic */
+  ordinaryRate: number
+  nightRate: number
+  restDayRate: number
+  holidayRate: number
+  /** Pay component code overtime is paid under */
+  overtimeComponent: string | null
+  requireApproval: boolean
+  separateDuties: boolean
+}
+
 export type ExitSettings = {
   /** Off: a submitted exit goes straight to clearance */
   requireApproval: boolean
@@ -229,6 +250,7 @@ export type Settings = {
   pay: PaySettings
   leave: LeaveSettings
   shifts: ShiftSettings
+  attendance: AttendanceSettings
   exits: ExitSettings
   codes: CodeSettings
   calendar: CalendarSettings
@@ -264,6 +286,7 @@ export type UpdateSettingsInput = {
   pay?: Partial<PaySettings>
   leave?: Partial<LeaveSettings>
   shifts?: Partial<ShiftSettings>
+  attendance?: Partial<AttendanceSettings>
   exits?: Partial<ExitSettings>
   codes?: Partial<CodeSettings>
   calendar?: Partial<CalendarSettings>
@@ -317,6 +340,11 @@ const SETTINGS_FIELDS = `
   shifts {
     dailyRestHours maxConsecutiveDays maxShiftHours nightStart nightEnd
     requireSwapApproval separateDuties
+  }
+  attendance {
+    graceMinutes dayStart dayEnd breakMinutes maxOvertimeHours overtimeCycleDays
+    ordinaryRate nightRate restDayRate holidayRate overtimeComponent requireApproval
+    separateDuties
   }
   exits {
     requireApproval separateDuties clearanceItems dailyRateDivisor noticePayReasons

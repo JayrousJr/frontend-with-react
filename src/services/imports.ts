@@ -11,6 +11,7 @@ export const IMPORT_KINDS = [
   "LEAVE_BALANCES",
   "SALARY_RECORDS",
   "PAY_ITEMS",
+  "ATTENDANCE",
 ] as const
 export type ImportKind = (typeof IMPORT_KINDS)[number]
 
@@ -20,6 +21,7 @@ export const IMPORT_SLUGS: Record<ImportKind, string> = {
   LEAVE_BALANCES: "leave-balances",
   SALARY_RECORDS: "salary-records",
   PAY_ITEMS: "pay-items",
+  ATTENDANCE: "attendance",
 }
 
 export type ImportColumn = {
