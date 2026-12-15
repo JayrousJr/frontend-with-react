@@ -43,6 +43,7 @@ import {
   ColorField,
   HeaderFieldsPicker,
   HeaderPreview,
+  LogoHeightField,
 } from "./document-header-setting"
 import { LogoSetting } from "./logo-setting"
 import { EMPLOYMENT_TYPES, SEPARATION_REASONS } from "@/services/employees"
@@ -51,6 +52,7 @@ import { ComboboxSelect } from "@/components/ui/combobox-select"
 import {
   JURISDICTIONS,
   HEADER_FIELDS,
+  LOGO_HEIGHT_MM,
   ORG_CLASSIFICATIONS,
   WEEKDAYS,
   updateSettings,
@@ -151,6 +153,11 @@ function createSchema(t: TFunction) {
     }),
     documents: z.object({
       headerFields: z.array(z.enum(HEADER_FIELDS)),
+      logoHeight: z
+        .number()
+        .int()
+        .min(LOGO_HEIGHT_MM[0])
+        .max(LOGO_HEIGHT_MM[1]),
     }),
     general: z.object({
       appName: z
@@ -393,7 +400,10 @@ function toFormValues(settings: Settings): FormInput {
     },
     calendar: { ...settings.calendar },
     branding: { ...settings.branding },
-    documents: { headerFields: [...settings.documents.headerFields] },
+    documents: {
+      headerFields: [...settings.documents.headerFields],
+      logoHeight: settings.documents.logoHeight,
+    },
   }
 }
 
@@ -475,6 +485,7 @@ function Section({
 
 /** Every field the form has, as the server names them in errors. */
 const SERVER_FIELDS = [
+  "documents.logoHeight",
   "organisation.legalName",
   "organisation.tradingName",
   "organisation.registrationNumber",
@@ -804,11 +815,18 @@ const SystemSettingsPage = () => {
             />
           </div>
           <div className="grid gap-6 xl:grid-cols-[minmax(16rem,22rem)_1fr]">
-            <HeaderFieldsPicker
-              control={control}
-              name="documents.headerFields"
-              disabled={readOnly}
-            />
+            <div className="space-y-6">
+              <HeaderFieldsPicker
+                control={control}
+                name="documents.headerFields"
+                disabled={readOnly}
+              />
+              <LogoHeightField
+                control={control}
+                name="documents.logoHeight"
+                disabled={readOnly}
+              />
+            </div>
             <HeaderPreview control={control} />
           </div>
         </Section>

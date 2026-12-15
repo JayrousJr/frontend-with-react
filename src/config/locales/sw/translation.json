@@ -742,7 +742,10 @@
         "phone": "Simu {{value}}",
         "registration": "Namba ya usajili {{value}}",
         "app": "Vitufe kwenye mfumo:"
-      }
+      },
+      "logo_height": "Ukubwa wa nembo",
+      "logo_height_value": "Urefu wa mm {{mm}}",
+      "logo_height_help": "Urefu wa nembo inavyochapishwa juu kulia kwenye kila PDF. Mwonekano unaionyesha kwa ukubwa huu; nembo pana pia inaishia kwenye upana wa safu ya maelezo."
     },
     "leave": {
       "title": "Likizo",

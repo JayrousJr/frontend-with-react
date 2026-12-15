@@ -742,7 +742,10 @@
         "phone": "Tel {{value}}",
         "registration": "Reg. no. {{value}}",
         "app": "Buttons in the app:"
-      }
+      },
+      "logo_height": "Logo size",
+      "logo_height_value": "{{mm}} mm tall",
+      "logo_height_help": "How tall the logo prints at the top right of every PDF. The preview shows it at this size; a wide logo also stops at the width of the details column."
     },
     "leave": {
       "title": "Leave",

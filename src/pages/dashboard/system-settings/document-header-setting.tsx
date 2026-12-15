@@ -17,10 +17,15 @@ import {
   FieldLabel,
 } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
+import { Slider } from "@/components/ui/slider"
 import { useSettings } from "@/context/settings-context"
 import { useAuthenticatedImage } from "@/hooks/use-authenticated-image"
 import { isHexColor, readableOn } from "@/lib/brand"
-import { HEADER_FIELDS, type HeaderField } from "@/services/settings"
+import {
+  HEADER_FIELDS,
+  LOGO_HEIGHT_MM,
+  type HeaderField,
+} from "@/services/settings"
 
 /** A colour swatch with its `#rrggbb` value beside it. */
 export function ColorField<T extends FieldValues>({
@@ -72,6 +77,46 @@ export function ColorField<T extends FieldValues>({
  * Which organisation details go in the document header, and in what order.
  * Ticked details come first, in print order; the arrows move them.
  */
+/** Logo height on PDFs, in millimetres; the preview follows it. */
+export function LogoHeightField<T extends FieldValues>({
+  control,
+  name,
+  disabled,
+}: {
+  control: Control<T>
+  name: Path<T>
+  disabled?: boolean
+}) {
+  const { t } = useTranslation()
+  const { field } = useController({ control, name })
+  const value = Number(field.value) || 13
+  return (
+    <Field>
+      <div className="flex items-center justify-between gap-4">
+        <FieldLabel htmlFor="logo-height">
+          {t("systemSettings.documents.logo_height")}
+        </FieldLabel>
+        <span className="text-sm text-muted-foreground tabular-nums">
+          {t("systemSettings.documents.logo_height_value", { mm: value })}
+        </span>
+      </div>
+      <Slider
+        id="logo-height"
+        min={LOGO_HEIGHT_MM[0]}
+        max={LOGO_HEIGHT_MM[1]}
+        step={1}
+        value={[value]}
+        disabled={disabled}
+        onValueChange={([mm]) => field.onChange(mm)}
+        aria-label={t("systemSettings.documents.logo_height")}
+      />
+      <FieldDescription>
+        {t("systemSettings.documents.logo_height_help")}
+      </FieldDescription>
+    </Field>
+  )
+}
+
 export function HeaderFieldsPicker<T extends FieldValues>({
   control,
   name,
@@ -166,7 +211,7 @@ type PreviewValues = {
     physicalAddress: string
   }
   branding: { primaryColor: string; accentColor: string }
-  documents: { headerFields: HeaderField[] }
+  documents: { headerFields: HeaderField[]; logoHeight: number }
 }
 
 /**
@@ -183,6 +228,8 @@ export function HeaderPreview<T extends FieldValues>({
   const values = useWatch({ control }) as unknown as PreviewValues
   const o = values.organisation
   const fields = values.documents?.headerFields ?? []
+  // Millimetres to points, as the PDF draws it.
+  const logoPoints = ((values.documents?.logoHeight || 13) * 72) / 25.4
   const primary = isHexColor(values.branding?.primaryColor ?? "")
     ? values.branding.primaryColor
     : settings.primaryColor
@@ -261,11 +308,24 @@ export function HeaderPreview<T extends FieldValues>({
       <FieldLabel>{t("systemSettings.documents.preview.title")}</FieldLabel>
       <div className="overflow-x-auto rounded-md border bg-muted/40 p-3 sm:p-5">
         {/* A4 width scaled down; the proportions follow the PDF. */}
-        <div className="mx-auto max-w-3xl min-w-[34rem] bg-white p-8 text-[#111] shadow-sm">
-          <div className="flex items-start justify-between gap-6">
+        <div className="@container mx-auto max-w-3xl min-w-[34rem] bg-white p-8 text-black shadow-sm">
+          {/* Logo at the top right; the title block sits level with the
+              middle of the details under it, as on the PDF. */}
+          {logo && (
+            <div className="flex justify-end">
+              <img
+                src={logo}
+                alt=""
+                className="mb-1 max-w-[42%] object-contain"
+                // 100cqw is the page's text width, 495 points on the PDF.
+                style={{ height: `calc(${logoPoints} * 100cqw / 495)` }}
+              />
+            </div>
+          )}
+          <div className="flex items-center justify-between gap-6">
             <div className="min-w-0">
               <p
-                className="text-2xl leading-tight font-bold"
+                className="text-2xl leading-tight font-bold uppercase"
                 style={{ color: primary }}
               >
                 {t("systemSettings.documents.preview.document_title")}
@@ -273,30 +333,19 @@ export function HeaderPreview<T extends FieldValues>({
               <p className="mt-0.5 text-sm">
                 {t("systemSettings.documents.preview.person")}
               </p>
-              <p className="mt-1.5 flex items-center gap-2 text-[10px] text-[#646464]">
-                PR-2026-12-1
-                <span
-                  className="rounded-sm px-1 py-px font-bold uppercase"
-                  style={{
-                    color: primary,
-                    backgroundColor: `color-mix(in srgb, ${primary} 12%, white)`,
-                  }}
-                >
-                  {t("systemSettings.documents.preview.status")}
-                </span>
+              <p
+                className="mt-1 text-[11px] font-bold uppercase"
+                style={{ color: primary }}
+              >
+                {t("systemSettings.documents.preview.status")}
               </p>
             </div>
             <div className="flex max-w-[42%] shrink-0 flex-col items-end text-right">
-              {logo && (
-                <img src={logo} alt="" className="mb-1 h-12 object-contain" />
-              )}
               {lines.map((line, i) => (
                 <p
                   key={i}
                   className={
-                    line.strong
-                      ? "text-[11px] font-bold"
-                      : "text-[10px] text-[#646464]"
+                    line.strong ? "text-[11px] font-bold" : "text-[10px]"
                   }
                   style={line.strong ? { color: primary } : undefined}
                 >

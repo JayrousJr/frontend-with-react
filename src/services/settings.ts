@@ -70,7 +70,12 @@ export type HeaderField = (typeof HEADER_FIELDS)[number]
 export type DocumentSettings = {
   /** In the order they are printed */
   headerFields: HeaderField[]
+  /** Logo height on PDFs, in millimetres */
+  logoHeight: number
 }
+
+/** Smallest and largest logo height on PDFs, in millimetres. */
+export const LOGO_HEIGHT_MM = [8, 35] as const
 
 export type GeneralSettings = {
   appName: string
@@ -358,7 +363,7 @@ const SETTINGS_FIELDS = `
   }
   calendar { workingDays weeklyHours }
   branding { primaryColor accentColor }
-  documents { headerFields }
+  documents { headerFields logoHeight }
   updatedAt
 `
 
