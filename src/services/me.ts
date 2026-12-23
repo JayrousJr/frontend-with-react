@@ -46,7 +46,9 @@ export async function fetchMyProfile(): Promise<MyProfile> {
           position { uniqueId code name } orgUnit { uniqueId code name }
           dateOfBirth gender maritalStatus nationality nidaNumber passportNumber tin
           pensionScheme pensionNumber heslbIndexNumber identifiersMasked personalEmail
-          residentialAddress postalAddress bankName bankBranch bankAccountName
+          residentialAddress postalAddress
+          homeWard { uniqueId name council district districtUniqueId region regionUniqueId }
+          bankName bankBranch bankAccountName
           bankAccountNumber heslbBeneficiary employmentUniqueId probationEndDate
           confirmationDate workLocation { uniqueId code name } retirementDate
           employer { uniqueId code name }

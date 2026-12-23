@@ -267,6 +267,7 @@ function createSchema(t: TFunction) {
     leave: z.object({
       requireApproval: z.boolean(),
       separateDuties: z.boolean(),
+      fareComponent: z.string(),
     }),
     attendance: z.object({
       graceMinutes: whole(0, 120),
@@ -385,7 +386,10 @@ function toFormValues(settings: Settings): FormInput {
       ...settings.contracts,
       reminderDays: settings.contracts.reminderDays.join(", "),
     },
-    leave: { ...settings.leave },
+    leave: {
+      ...settings.leave,
+      fareComponent: settings.leave.fareComponent ?? "",
+    },
     shifts: { ...settings.shifts },
     attendance: {
       ...settings.attendance,
@@ -642,6 +646,10 @@ const SystemSettingsPage = () => {
         attendance: {
           ...values.attendance,
           overtimeComponent: values.attendance.overtimeComponent || "",
+        },
+        leave: {
+          ...values.leave,
+          fareComponent: values.leave.fareComponent || "",
         },
         exits: {
           ...values.exits,
@@ -1270,6 +1278,37 @@ const SystemSettingsPage = () => {
             label={t("systemSettings.leave.separate_duties")}
             description={t("systemSettings.leave.separate_duties_description")}
             disabled={readOnly}
+          />
+          <Controller
+            control={control}
+            name="leave.fareComponent"
+            render={({ field, fieldState }) => (
+              <Field
+                data-invalid={fieldState.invalid || undefined}
+                className="max-w-md"
+              >
+                <FieldLabel htmlFor="leave.fareComponent">
+                  {t("systemSettings.leave.fare_component")}
+                </FieldLabel>
+                <ComboboxSelect
+                  id="leave.fareComponent"
+                  value={field.value}
+                  disabled={readOnly}
+                  options={[
+                    {
+                      value: "",
+                      label: t("systemSettings.attendance.no_component"),
+                    },
+                    ...earnings.map((c) => ({ value: c.code, label: c.name })),
+                  ]}
+                  onValueChange={field.onChange}
+                />
+                <FieldDescription>
+                  {t("systemSettings.leave.fare_component_help")}
+                </FieldDescription>
+                <FieldError errors={[fieldState.error]} />
+              </Field>
+            )}
           />
         </Section>
 

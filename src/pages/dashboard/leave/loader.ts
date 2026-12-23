@@ -6,8 +6,10 @@ import {
   fetchLeaveBalanceReport,
   fetchLeaveRequest,
   fetchLeaveRequests,
+  fetchLeaveFares,
   fetchLeaveTypes,
   type LeaveBalanceRow,
+  type LeaveFare,
   type LeaveFilter,
   type LeaveRequest,
   type LeaveStatus,
@@ -140,4 +142,8 @@ export async function leaveTypeLoader({
   const found = types.find((t) => t.uniqueId === params.uniqueId)
   if (!found) throw new Response("Not found", { status: 404 })
   return found
+}
+
+export async function leaveFaresLoader(): Promise<LeaveFare[]> {
+  return fetchLeaveFares()
 }

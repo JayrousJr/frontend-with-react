@@ -64,6 +64,7 @@ function TypeDialog({
   const [name, setName] = useState(type.name)
   const [description, setDescription] = useState(type.description ?? "")
   const [active, setActive] = useState(type.isActive)
+  const [paysFare, setPaysFare] = useState(type.paysFare)
   const [busy, setBusy] = useState(false)
   return (
     <FormDialog
@@ -80,6 +81,7 @@ function TypeDialog({
               name: name.trim(),
               description: description.trim() || null,
               isActive: active,
+              paysFare,
             })
           )
           onClose()
@@ -111,6 +113,19 @@ function TypeDialog({
           value={description}
           onChange={(e) => setDescription(e.target.value)}
         />
+      </Field>
+      <Field orientation="horizontal">
+        <Switch
+          id="type-fare"
+          checked={paysFare}
+          onCheckedChange={setPaysFare}
+        />
+        <FieldContent>
+          <FieldLabel htmlFor="type-fare">
+            {t("leave.types.pays_fare")}
+          </FieldLabel>
+          <FieldDescription>{t("leave.types.pays_fare_help")}</FieldDescription>
+        </FieldContent>
       </Field>
       {!type.statutory && (
         <Field orientation="horizontal">

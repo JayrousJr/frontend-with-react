@@ -295,7 +295,8 @@
         "awaiting": "Yanayonisubiri",
         "calendar": "Kalenda",
         "balances": "Salio",
-        "types": "Aina za likizo"
+        "types": "Aina za likizo",
+        "fares": "Nauli"
       },
       "shifts": {
         "title": "Zamu",
@@ -753,7 +754,9 @@
       "require_approval": "Likizo inahitaji idhini",
       "require_approval_description": "Imezimwa: likizo inaidhinishwa mara inapoingizwa.",
       "separate_duties": "Kutenganisha majukumu",
-      "separate_duties_description": "Aliyeingiza ombi hawezi kuliidhinisha."
+      "separate_duties_description": "Aliyeingiza ombi hawezi kuliidhinisha.",
+      "fare_component": "Kipengele cha malipo cha nauli za likizo",
+      "fare_component_help": "Malipo ambayo nauli za likizo zilizoidhinishwa hulipwa chini yake. Bila hicho, nauli huhesabiwa kwenye maombi lakini hazilipwi."
     },
     "shifts": {
       "title": "Zamu",
@@ -949,7 +952,8 @@
       "used_by": "Ajira",
       "active_text": "Vituo visivyotumika vinabaki kwenye kumbukumbu za zamani lakini havichaguliwi kwa mpya.",
       "delete_title": "Futa {{name}}?",
-      "delete_text": "Ni kwa vituo vilivyoongezwa kimakosa tu. Kinachotumika hakiwezi kufutwa; kiweke kisichotumika badala yake."
+      "delete_text": "Ni kwa vituo vilivyoongezwa kimakosa tu. Kinachotumika hakiwezi kufutwa; kiweke kisichotumika badala yake.",
+      "ward_help": "Nauli ya likizo huanzia wilaya ya kata hii."
     },
     "cadre": {
       "text": "Miundo ya utumishi kwa nafasi za umma. Nafasi inaweza kuwa ya kada moja, na kipindi cha kupandishwa huunda orodha ya wanaostahili kupandishwa.",
@@ -1614,7 +1618,9 @@
       "from_scale": "Kutoka kwenye skeli",
       "band_hint": "Kati ya {{min}} na {{max}}.",
       "within_band": "Lazima iwe kati ya {{min}} na {{max}} kwa daraja hili.",
-      "no_component": "Hakijaunganishwa"
+      "no_component": "Hakijaunganishwa",
+      "daily_rate": "Kiwango cha siku",
+      "daily_rate_hint": "Malipo ya siku moja. Mishahara inailipa kwa kila siku aliyohudhuria kwenye rejista ya mahudhurio, pamoja na sikukuu na likizo za siku za kazi."
     },
     "step_n": "hatua {{step}}",
     "paid_as": "Hulipwa kama {{name}}"
@@ -2222,7 +2228,9 @@
       "NO_RATE": "{{subject}} haina kiwango kilichochapishwa kwa mwezi huu na imeachwa.",
       "NET_CHANGE": "Mshahara halisi umebadilika {{subject}} ukilinganisha na mwezi wa mwisho uliowekwa.",
       "LOAN_FINAL_INSTALMENT": "{{subject}}: awamu ya mwisho, ndogo kuliko kawaida.",
-      "UNPAID_LEAVE": "Mshahara wa msingi umepunguzwa kwa siku {{subject}} za likizo bila malipo."
+      "UNPAID_LEAVE": "Mshahara wa msingi umepunguzwa kwa siku {{subject}} za likizo bila malipo.",
+      "DAILY_PAY": "Analipwa kwa siku: siku {{subject}} kutoka kwenye rejista ya mahudhurio.",
+      "INCOMPLETE_DAYS": "Siku {{subject}} zina muda wa kuingia au wa kutoka pekee, na hazilipwi hadi zirekebishwe."
     },
     "register": {
       "title": "Rejista ya mishahara",
@@ -2666,7 +2674,9 @@
       "unconfirmed": "Haijathibitishwa",
       "unconfirmed_hint": "Imejazwa kutoka sheria; HR haijathibitisha takwimu hizi.",
       "delete": "Futa aina ya likizo",
-      "delete_text": "{{name}} itafutwa. Aina zilizokwisha tumika zinaweza kuzimwa tu."
+      "delete_text": "{{name}} itafutwa. Aina zilizokwisha tumika zinaweza kuzimwa tu.",
+      "pays_fare": "Inalipa nauli ya nyumbani",
+      "pays_fare_help": "Likizo ya aina hii ikiidhinishwa, nauli ya kwenda na kurudi kutoka kituo cha kazi hadi nyumbani kwa mfanyakazi hulipwa kupitia mishahara."
     },
     "policy": {
       "title": "Matoleo ya sera",
@@ -2727,7 +2737,34 @@
       "yes": "Ndiyo",
       "no": "Hapana"
     },
-    "balances_import": "Ingiza masalio"
+    "balances_import": "Ingiza masalio",
+    "fares": {
+      "title": "Nauli za likizo",
+      "subtitle": "Nauli za safari moja kati ya wilaya, kutoka nauli zilizotangazwa na LATRA. Likizo ya aina inayolipa nauli ikiidhinishwa, nauli ya kwenda na kurudi kutoka wilaya ya kituo cha kazi hadi wilaya ya nyumbani kwa mfanyakazi hulipwa kupitia mishahara.",
+      "add": "Ongeza nauli",
+      "edit": "Hariri nauli",
+      "remove": "Ondoa nauli",
+      "remove_text": "Ondoa nauli kati ya {{from}} na {{to}}? Nauli zilizokwisha hesabiwa kwenye likizo zilizoidhinishwa zinabaki kama zilivyo.",
+      "from": "Kutoka wilaya",
+      "to": "Hadi wilaya",
+      "amount": "Nauli ya safari moja",
+      "amount_help": "Safari moja. Inatumika pande zote mbili, na nauli ya kwenda na kurudi inayolipwa ni mara mbili ya hii.",
+      "one_way": "Safari moja",
+      "return": "Kwenda na kurudi",
+      "source": "Chanzo",
+      "source_placeholder": "Nauli za LATRA, Julai 2026",
+      "empty": "Bado hakuna nauli. Ongeza njia ambazo wafanyakazi husafiri kwenda nyumbani.",
+      "districts_required": "Chagua wilaya zote mbili.",
+      "amount_invalid": "Andika nauli kama namba, mfano 35000."
+    },
+    "request": {
+      "fare": "Nauli ya nyumbani",
+      "fare_PAID": "{{amount}} ({{route}}), inalipwa kupitia mishahara",
+      "fare_NO_HOME_WARD": "Hailipwi: mfanyakazi hana mahali pa nyumbani.",
+      "fare_NO_WORK_LOCATION": "Hailipwi: kituo cha kazi hakina kata.",
+      "fare_NO_FARE": "Hailipwi: hakuna nauli ya {{route}} kwenye jedwali la nauli.",
+      "fare_NO_COMPONENT": "{{amount}} ({{route}}), hailipwi: chagua kipengele cha malipo cha nauli kwenye mipangilio."
+    }
   },
   "breadcrumbs": {
     "details": "Maelezo"
@@ -3359,7 +3396,9 @@
         "NO_RATE": "Kiwango cha kisheria hakipo",
         "NET_CHANGE": "Mabadiliko makubwa ya mshahara halisi",
         "LOAN_FINAL_INSTALMENT": "Awamu ya mwisho ya mkopo",
-        "UNPAID_LEAVE": "Likizo bila malipo"
+        "UNPAID_LEAVE": "Likizo bila malipo",
+        "DAILY_PAY": "Analipwa kwa siku",
+        "INCOMPLETE_DAYS": "Siku pungufu"
       },
       "components": "Kwa kipengele",
       "statutory": "Kisheria",
@@ -3679,5 +3718,16 @@
       "profile_change": "Mabadiliko ya taarifa",
       "days": "Siku {{days}}"
     }
+  },
+  "locations": {
+    "region": "Mkoa",
+    "district": "Wilaya",
+    "ward": "Kata",
+    "home": "Mahali pa nyumbani",
+    "home_help": "Kata ya nyumbani kwako. Nauli ya likizo hulipwa kutoka kituo chako cha kazi hadi hapa.",
+    "none": "Haijawekwa",
+    "pick_ward": "Chagua kata.",
+    "saved": "Mahali pa nyumbani pamehifadhiwa.",
+    "missing": "Ongeza mahali pa nyumbani kwako ili nauli za likizo ziweze kuhesabiwa."
   }
 }

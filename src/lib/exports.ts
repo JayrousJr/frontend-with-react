@@ -207,6 +207,12 @@ export const navMain: NavMainItem[] = [
         url: ROUTES.LEAVE_TYPES,
         requiredPermissions: [PERMISSIONS.LEAVE.READ],
       },
+      {
+        id: "leave-fares",
+        title: () => t("dashboards.navMain.leave.fares"),
+        url: ROUTES.LEAVE_FARES,
+        requiredPermissions: [PERMISSIONS.LEAVE.READ],
+      },
     ],
   },
   {

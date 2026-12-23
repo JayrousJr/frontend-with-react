@@ -1,4 +1,5 @@
 import { api, gql } from "./api"
+import { WARD_FIELDS, type Ward } from "./locations"
 import type { EmployeeRef } from "./employees"
 import type { NamedRef, Paginated } from "./organisation"
 
@@ -31,6 +32,7 @@ export type WorkLocation = {
   name: string
   region: string | null
   address: string | null
+  ward: Ward | null
   isActive: boolean
   usageCount: number
 }
@@ -41,6 +43,7 @@ export type WorkLocationInput = {
   name: string
   region?: string | null
   address?: string | null
+  wardUniqueId?: string | null
 }
 
 export type ActiveFilter = { search?: string; isActive?: boolean }
@@ -52,7 +55,7 @@ export async function fetchWorkLocations(
   const data = await gql<{ getWorkLocations: Paginated<WorkLocation> }>(
     `query GetWorkLocations($filter: WorkLocationFilterInput, $pagination: PaginationInput) {
       getWorkLocations(filter: $filter, pagination: $pagination) {
-        data { uniqueId code name region address isActive usageCount }
+        data { uniqueId code name region address isActive usageCount ward { ${WARD_FIELDS} } }
         ${PAGE_FIELDS}
       }
     }`,

@@ -1,7 +1,12 @@
 import { useMemo } from "react"
 import { useNavigation, useSearchParams } from "react-router"
 import { zodResolver } from "@hookform/resolvers/zod"
-import { useForm, type Control, type FieldValues } from "react-hook-form"
+import {
+  Controller,
+  useForm,
+  type Control,
+  type FieldValues,
+} from "react-hook-form"
 import { useTranslation } from "react-i18next"
 import type { ColumnDef } from "@tanstack/react-table"
 import { HistoryIcon, PencilIcon, PlusIcon, Trash2Icon } from "lucide-react"
@@ -14,6 +19,8 @@ import {
   TextareaField,
 } from "@/components/form/form-kit"
 import { TextField } from "@/components/form/text-field"
+import { WardPicker } from "@/components/ward-picker"
+import { Field, FieldDescription, FieldLabel } from "@/components/ui/field"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
@@ -49,13 +56,16 @@ import {
   type DocumentType,
   type WorkLocation,
 } from "@/services/records"
+import type { Ward } from "@/services/locations"
 import type { OrganisationActions } from "./organisation"
 
 /** One input of a reference-list form. */
 type FieldSpec = {
   name: string
   label: string
-  kind: "text" | "textarea" | "number" | "switch"
+  kind: "text" | "textarea" | "number" | "switch" | "ward"
+  /** For ward: the ward already chosen */
+  ward?: Ward | null
   /** For text and textarea */
   max?: number
   /** For number: the allowed range; empty is allowed */
@@ -179,6 +189,27 @@ export function ReferenceDialog({
               name={field.name}
               label={field.label}
               description={field.description}
+            />
+          )
+        if (field.kind === "ward")
+          return (
+            <Controller
+              key={field.name}
+              control={control}
+              name={field.name}
+              render={({ field: f }) => (
+                <Field>
+                  <FieldLabel>{field.label}</FieldLabel>
+                  <WardPicker
+                    value={f.value as string}
+                    initial={field.ward}
+                    onChange={(w) => f.onChange(w ?? "")}
+                  />
+                  {field.description && (
+                    <FieldDescription>{field.description}</FieldDescription>
+                  )}
+                </Field>
+              )}
             />
           )
         if (field.kind === "textarea")
@@ -391,6 +422,13 @@ function useWorkLocationForm() {
         max: 500,
       },
       {
+        name: "wardUniqueId",
+        label: t("locations.ward"),
+        kind: "ward",
+        ward: location?.ward,
+        description: t("organisation.work_location.ward_help"),
+      },
+      {
         name: "isActive",
         label: t("organisation.fields.active"),
         kind: "switch",
@@ -403,6 +441,7 @@ function useWorkLocationForm() {
       name: location?.name ?? "",
       region: location?.region ?? "",
       address: location?.address ?? "",
+      wardUniqueId: location?.ward?.uniqueId ?? "",
       isActive: location?.isActive ?? true,
     },
     isEdit: Boolean(location),
@@ -433,7 +472,10 @@ export function WorkLocationsTab({
     {
       id: "region",
       header: t("organisation.fields.region"),
-      cell: ({ row }) => row.original.region ?? "—",
+      cell: ({ row }) =>
+        row.original.ward
+          ? `${row.original.ward.district}, ${row.original.ward.region}`
+          : (row.original.region ?? "—"),
     },
     usageColumn(t("organisation.work_location.used_by")),
     {

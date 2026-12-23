@@ -161,6 +161,8 @@ export type PayWarningCode =
   | "NET_CHANGE"
   | "LOAN_FINAL_INSTALMENT"
   | "UNPAID_LEAVE"
+  | "DAILY_PAY"
+  | "INCOMPLETE_DAYS"
 
 export type PayWarning = { code: PayWarningCode; subject: string | null }
 

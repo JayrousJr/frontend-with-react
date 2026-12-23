@@ -408,6 +408,7 @@ query GetEmployee($uniqueId: String!) {
     personalEmail
     residentialAddress
     postalAddress
+    homeWard { uniqueId name council district districtUniqueId region regionUniqueId }
     bankName
     bankBranch
     bankAccountName

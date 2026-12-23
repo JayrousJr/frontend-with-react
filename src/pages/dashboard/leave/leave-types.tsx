@@ -8,7 +8,13 @@ import { FormDialog } from "@/components/form/form-kit"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { ComboboxSelect } from "@/components/ui/combobox-select"
-import { Field, FieldLabel } from "@/components/ui/field"
+import {
+  Field,
+  FieldContent,
+  FieldDescription,
+  FieldLabel,
+} from "@/components/ui/field"
+import { Switch } from "@/components/ui/switch"
 import { Input } from "@/components/ui/input"
 import {
   Table,
@@ -45,6 +51,7 @@ function NewTypeDialog({
   const [name, setName] = useState("")
   const [category, setCategory] = useState<LeaveCategory>("OTHER")
   const [description, setDescription] = useState("")
+  const [paysFare, setPaysFare] = useState(false)
   const [policy, setPolicy] = useState(() => draftFrom(undefined, true))
   const [busy, setBusy] = useState(false)
   return (
@@ -66,6 +73,7 @@ function NewTypeDialog({
               name: name.trim(),
               category,
               description: description.trim() || null,
+              paysFare,
               policy: toInput(policy, false),
             })
           )
@@ -115,6 +123,19 @@ function NewTypeDialog({
           value={description}
           onChange={(e) => setDescription(e.target.value)}
         />
+      </Field>
+      <Field orientation="horizontal">
+        <Switch
+          id="type-fare"
+          checked={paysFare}
+          onCheckedChange={setPaysFare}
+        />
+        <FieldContent>
+          <FieldLabel htmlFor="type-fare">
+            {t("leave.types.pays_fare")}
+          </FieldLabel>
+          <FieldDescription>{t("leave.types.pays_fare_help")}</FieldDescription>
+        </FieldContent>
       </Field>
       <PolicyFields draft={policy} onChange={setPolicy} statutory={false} />
     </FormDialog>

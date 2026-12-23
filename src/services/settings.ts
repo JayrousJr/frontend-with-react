@@ -168,6 +168,8 @@ export type LeaveSettings = {
   requireApproval: boolean
   /** Whoever entered a request may not approve it */
   separateDuties: boolean
+  /** Code of the earning leave fares are paid under */
+  fareComponent?: string | null
 }
 
 export type ShiftSettings = {
@@ -341,7 +343,7 @@ const SETTINGS_FIELDS = `
     useGrades allowUngraded separateDuties prorate approvalLevels netChangePercent
     salaryExpenseAccount contributionsExpenseAccount netPayAccount deductionsAccount
   }
-  leave { requireApproval separateDuties }
+  leave { requireApproval separateDuties fareComponent }
   shifts {
     dailyRestHours maxConsecutiveDays maxShiftHours nightStart nightEnd
     requireSwapApproval separateDuties

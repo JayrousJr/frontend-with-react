@@ -1,4 +1,5 @@
 import { gql } from "./api"
+import type { Ward } from "./locations"
 import {
   CANCEL_ASSIGNMENT,
   CANCEL_SEPARATION,
@@ -154,6 +155,8 @@ export type Employee = EmployeeSummary & {
   personalEmail: string | null
   residentialAddress: string | null
   postalAddress: string | null
+  /** For leave fares */
+  homeWard?: Ward | null
   bankName: string | null
   bankBranch: string | null
   bankAccountName: string | null

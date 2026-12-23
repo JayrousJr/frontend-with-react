@@ -40,6 +40,7 @@ import { useAuth } from "@/context/auth-context"
 import { useApproval } from "@/hooks/use-approval"
 import {
   formatCalendarDate,
+  formatCurrency,
   formatDateTime,
   formatFileSize,
 } from "@/lib/format"
@@ -300,6 +301,15 @@ const LeaveRequestPage = () => {
                     : null,
                 ],
                 [t("leave.fields.decisionNote"), r.decisionNote],
+                [
+                  t("leave.request.fare"),
+                  r.fareOutcome
+                    ? t(`leave.request.fare_${r.fareOutcome}`, {
+                        amount: formatCurrency(r.fareAmount),
+                        route: r.fareRoute ?? "",
+                      })
+                    : null,
+                ],
               ]}
             />
           </CardContent>

@@ -28,7 +28,9 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
+import { HomeWard } from "@/components/home-ward"
 import { formatCalendarDate } from "@/lib/format"
+import { setMyHomeWard } from "@/services/locations"
 import { ROUTES } from "@/routes/routeConstants"
 import { certificatePdfPath, getPdf } from "@/services/documents"
 import { PENSION_SCHEMES } from "@/services/employees"
@@ -229,6 +231,12 @@ const MyProfilePage = () => {
         </Button>
       </div>
 
+      {!e.homeWard && (
+        <Alert>
+          <AlertDescription>{t("locations.missing")}</AlertDescription>
+        </Alert>
+      )}
+
       {waiting && (
         <Alert>
           <AlertDescription>
@@ -304,6 +312,17 @@ const MyProfilePage = () => {
               {
                 label: t("employees.fields.postalAddress"),
                 value: e.postalAddress,
+              },
+              {
+                label: t("locations.home"),
+                value: (
+                  <HomeWard
+                    ward={e.homeWard ?? null}
+                    canEdit
+                    save={setMyHomeWard}
+                    onSaved={() => void revalidator.revalidate()}
+                  />
+                ),
               },
             ]}
           />

@@ -37,6 +37,7 @@ export const ROUTES = {
   LEAVE_CALENDAR: "/leave/calendar",
   LEAVE_BALANCES: "/leave/balances",
   LEAVE_TYPES: "/leave/types",
+  LEAVE_FARES: "/leave/fares",
   LEAVE_TYPE: "/leave/types/:uniqueId",
   LEAVE_DETAILS: "/leave/:uniqueId",
   IMPORTS: "/imports",

@@ -330,7 +330,8 @@
         "awaiting": "Waiting for me",
         "calendar": "Calendar",
         "balances": "Balances",
-        "types": "Leave types"
+        "types": "Leave types",
+        "fares": "Fares"
       },
       "shifts": {
         "title": "Shifts",
@@ -753,7 +754,9 @@
       "require_approval": "Leave needs approval",
       "require_approval_description": "Off: leave is approved as soon as it is entered.",
       "separate_duties": "Separate duties",
-      "separate_duties_description": "Whoever enters a request may not approve it."
+      "separate_duties_description": "Whoever enters a request may not approve it.",
+      "fare_component": "Pay component for leave fares",
+      "fare_component_help": "The earning approved leave fares are paid under. Without one, fares are worked out on requests but not paid."
     },
     "shifts": {
       "title": "Shifts",
@@ -949,7 +952,8 @@
       "used_by": "Employments",
       "active_text": "Inactive locations stay on past records but can't be picked for new ones.",
       "delete_title": "Delete {{name}}?",
-      "delete_text": "Only for locations added by mistake. One that is in use can't be deleted; mark it inactive instead."
+      "delete_text": "Only for locations added by mistake. One that is in use can't be deleted; mark it inactive instead.",
+      "ward_help": "The fare for leave runs from this ward's district."
     },
     "cadre": {
       "text": "Schemes of service for public-sector posts. A position can belong to one cadre, and the promotion period drives the promotions due list.",
@@ -1614,7 +1618,9 @@
       "from_scale": "From the scale",
       "band_hint": "Between {{min}} and {{max}}.",
       "within_band": "Must be between {{min}} and {{max}} for this grade.",
-      "no_component": "Not linked"
+      "no_component": "Not linked",
+      "daily_rate": "Daily rate",
+      "daily_rate_hint": "Pay for one day. Payroll pays it for each day present in the attendance register, plus public holidays and leave on working days."
     },
     "step_n": "step {{step}}",
     "paid_as": "Paid as {{name}}"
@@ -2211,7 +2217,7 @@
     "warnings": {
       "title": "Check before paying",
       "NO_CONTRACT": "No contract in force, so there is no basic pay.",
-      "FREQUENCY_NOT_MONTHLY": "The contract pays {{subject}}, so basic pay is left out of this monthly figure.",
+      "FREQUENCY_NOT_MONTHLY": "The contract pays {{subject}}, so basic pay is left out of this monthly figure. Only monthly and daily contracts are paid here.",
       "OTHER_CURRENCY": "The contract is in {{subject}}, not the payroll currency.",
       "UNMAPPED_ALLOWANCE": "{{subject}} is not linked to a pay component, so it is treated as taxable.",
       "NO_PENSION_SCHEME": "No pension scheme on the employee record.",
@@ -2222,7 +2228,9 @@
       "NO_RATE": "{{subject}} has no published rate for this month and was left out.",
       "NET_CHANGE": "Net pay moved {{subject}} on the last posted month.",
       "LOAN_FINAL_INSTALMENT": "{{subject}}: the last instalment, smaller than usual.",
-      "UNPAID_LEAVE": "Basic pay reduced by {{subject}} days of unpaid leave."
+      "UNPAID_LEAVE": "Basic pay reduced by {{subject}} days of unpaid leave.",
+      "DAILY_PAY": "Paid by the day: {{subject}} days from the attendance register.",
+      "INCOMPLETE_DAYS": "{{subject}} days have only a clock-in or a clock-out and are not paid until corrected."
     },
     "register": {
       "title": "Pay register",
@@ -2666,7 +2674,9 @@
       "unconfirmed": "Not confirmed",
       "unconfirmed_hint": "Pre-filled from the law; HR has not confirmed these figures.",
       "delete": "Delete leave type",
-      "delete_text": "{{name}} is deleted. Types already used can only be switched off."
+      "delete_text": "{{name}} is deleted. Types already used can only be switched off.",
+      "pays_fare": "Pays the fare home",
+      "pays_fare_help": "When leave of this type is approved, the return fare from the work location to the employee's home is paid through payroll."
     },
     "policy": {
       "title": "Policy versions",
@@ -2727,7 +2737,34 @@
       "yes": "Yes",
       "no": "No"
     },
-    "balances_import": "Import balances"
+    "balances_import": "Import balances",
+    "fares": {
+      "title": "Leave fares",
+      "subtitle": "One-way fares between districts, from LATRA's published fares. When leave of a type that pays the fare is approved, the return fare from the district of the work location to the district of the employee's home is paid through payroll.",
+      "add": "Add fare",
+      "edit": "Edit fare",
+      "remove": "Remove fare",
+      "remove_text": "Remove the fare between {{from}} and {{to}}? Fares already worked out on approved leave stay as they are.",
+      "from": "From district",
+      "to": "To district",
+      "amount": "One-way fare",
+      "amount_help": "One way. It applies in both directions, and the return fare paid is twice this.",
+      "one_way": "One way",
+      "return": "Return",
+      "source": "Source",
+      "source_placeholder": "LATRA fares, July 2026",
+      "empty": "No fares yet. Add the routes your staff travel home on.",
+      "districts_required": "Pick both districts.",
+      "amount_invalid": "Enter the fare as a number, e.g. 35000."
+    },
+    "request": {
+      "fare": "Fare home",
+      "fare_PAID": "{{amount}} ({{route}}), paid through payroll",
+      "fare_NO_HOME_WARD": "Not paid: the employee has no home location.",
+      "fare_NO_WORK_LOCATION": "Not paid: the work location has no ward.",
+      "fare_NO_FARE": "Not paid: no fare for {{route}} in the fare table.",
+      "fare_NO_COMPONENT": "{{amount}} ({{route}}), not paid: choose the pay component for fares in settings."
+    }
   },
   "breadcrumbs": {
     "details": "Details"
@@ -3359,7 +3396,9 @@
         "NO_RATE": "Statutory rate missing",
         "NET_CHANGE": "Large change in net pay",
         "LOAN_FINAL_INSTALMENT": "Final loan instalment",
-        "UNPAID_LEAVE": "Unpaid leave"
+        "UNPAID_LEAVE": "Unpaid leave",
+        "DAILY_PAY": "Paid by the day",
+        "INCOMPLETE_DAYS": "Incomplete days"
       },
       "components": "By component",
       "statutory": "Statutory",
@@ -3679,5 +3718,16 @@
       "profile_change": "Change of details",
       "days": "{{days}} days"
     }
+  },
+  "locations": {
+    "region": "Region",
+    "district": "District",
+    "ward": "Ward",
+    "home": "Home location",
+    "home_help": "The ward of your home. Leave fares are paid from your work location to here.",
+    "none": "Not set",
+    "pick_ward": "Pick the ward.",
+    "saved": "Home location saved.",
+    "missing": "Add your home location so leave fares can be worked out."
   }
 }

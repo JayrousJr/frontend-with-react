@@ -105,6 +105,8 @@ export type LeaveType = {
   statutory: boolean
   description: string | null
   isActive: boolean
+  /** Approved leave pays the return fare home */
+  paysFare: boolean
   policies: LeavePolicy[]
 }
 
@@ -114,7 +116,7 @@ const POLICY_FIELDS = `uniqueId effectiveFrom jurisdiction employmentTypes gende
   carryForwardDays allowNegative documentAfterDays maxDaysPerRequest encashable
   note updatedAt`
 
-const TYPE_FIELDS = `uniqueId code name category statutory description isActive
+const TYPE_FIELDS = `uniqueId code name category statutory description isActive paysFare
   policies { ${POLICY_FIELDS} }`
 
 export async function fetchLeaveTypes(
@@ -135,6 +137,7 @@ export const createLeaveType = (input: {
   name: string
   category: LeaveCategory
   description: string | null
+  paysFare?: boolean
   policy: LeavePolicyInput
 }) =>
   run(
@@ -150,6 +153,7 @@ export const updateLeaveType = (input: {
   name?: string
   description?: string | null
   isActive?: boolean
+  paysFare?: boolean
 }) =>
   run(
     `mutation UpdateLeaveType($input: UpdateLeaveTypeInput!) {
@@ -249,18 +253,26 @@ export type LeaveRequest = {
   decidedBy: string | null
   decidedAt: string | null
   decisionNote: string | null
+  /** Return fare, worked out on approval */
+  fareAmount: string | null
+  fareOutcome: FareOutcome | null
+  /** "Ilala → Mbeya" */
+  fareRoute: string | null
   canEdit: boolean
   canDecide: boolean
   canCancel: boolean
   history: LeaveEvent[]
 }
 
+export type FareOutcome =
+  "PAID" | "NO_HOME_WARD" | "NO_WORK_LOCATION" | "NO_FARE" | "NO_COMPONENT"
+
 const REQUEST_FIELDS = `uniqueId number employee { uniqueId employeeNumber fullName }
   unitName positionTitle leaveType { uniqueId code name category }
   startDate endDate startHalf endHalf days reason status payPercent reducedFrom
   reducedPercent document { filename mimeType size verifiedBy verifiedAt }
   documentRequired preparedBy createdAt decidedBy decidedAt decisionNote
-  canEdit canDecide canCancel`
+  fareAmount fareOutcome fareRoute canEdit canDecide canCancel`
 
 export type LeaveFilter = {
   search?: string
@@ -561,4 +573,56 @@ export const deleteLeaveAdjustment = (uniqueId: string) =>
     }`,
     "deleteLeaveAdjustment",
     { uniqueId }
+  )
+
+// Leave fares: one way between two districts; the return fare is paid.
+
+export type LeaveFare = {
+  uniqueId: string
+  fromDistrictUniqueId: string
+  /** "Ilala (Dar es Salaam)" */
+  fromDistrict: string
+  toDistrictUniqueId: string
+  toDistrict: string
+  amount: string
+  source: string | null
+  updatedAt: string
+}
+
+export type LeaveFareInput = {
+  fromDistrictUniqueId: string
+  toDistrictUniqueId: string
+  amount: string
+  source: string | null
+}
+
+export async function fetchLeaveFares(): Promise<LeaveFare[]> {
+  const data = await gql<{ getLeaveFares: LeaveFare[] }>(
+    `query { getLeaveFares { uniqueId fromDistrictUniqueId fromDistrict
+      toDistrictUniqueId toDistrict amount source updatedAt } }`
+  )
+  return data.getLeaveFares
+}
+
+export const createLeaveFare = (input: LeaveFareInput) =>
+  run(
+    `mutation($input: LeaveFareInput!) { createLeaveFare(input: $input) { message } }`,
+    "createLeaveFare",
+    { input }
+  )
+
+export const updateLeaveFare = (uniqueId: string, input: LeaveFareInput) =>
+  run(
+    `mutation($id: String!, $input: LeaveFareInput!) {
+      updateLeaveFare(uniqueId: $id, input: $input) { message }
+    }`,
+    "updateLeaveFare",
+    { id: uniqueId, input }
+  )
+
+export const deleteLeaveFare = (uniqueId: string) =>
+  run(
+    `mutation($id: String!) { deleteLeaveFare(uniqueId: $id) { message } }`,
+    "deleteLeaveFare",
+    { id: uniqueId }
   )

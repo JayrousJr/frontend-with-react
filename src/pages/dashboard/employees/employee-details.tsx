@@ -94,6 +94,8 @@ import {
   WorkStatusPanel,
   type RecordActions,
 } from "./records-tabs"
+import { HomeWard } from "@/components/home-ward"
+import { setEmployeeHomeWard } from "@/services/locations"
 import { EmployeeContractsPanel } from "../contracts/employee-contracts"
 import { EmployeeExitsPanel } from "../exits/employee-exits"
 import { EmployeeLeavePanel } from "../leave/employee-leave"
@@ -659,6 +661,17 @@ const EmployeeDetailsPage = () => {
                   {
                     label: t("employees.fields.residentialAddress"),
                     value: e.residentialAddress,
+                  },
+                  {
+                    label: t("locations.home"),
+                    value: (
+                      <HomeWard
+                        ward={e.homeWard ?? null}
+                        canEdit={canManage}
+                        save={(w) => setEmployeeHomeWard(e.uniqueId, w)}
+                        onSaved={() => void revalidator.revalidate()}
+                      />
+                    ),
                   },
                 ]}
               />

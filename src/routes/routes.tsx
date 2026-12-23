@@ -47,6 +47,7 @@ import type { ExitData } from "@/pages/dashboard/exits/loader"
 import {
   leaveBalancesLoader,
   leaveCalendarLoader,
+  leaveFaresLoader,
   leaveRequestLoader,
   leaveRequestsLoader,
   leaveTypeLoader,
@@ -556,6 +557,13 @@ export const routes = createBrowserRouter([
                 loader: withSession(leaveTypesLoader),
                 lazy: () =>
                   lazyPage(() => import("@/pages/dashboard/leave/leave-types")),
+              },
+              {
+                path: ROUTES.LEAVE_FARES,
+                handle: { title: () => i18n.t("leave.fares.title") },
+                loader: withSession(leaveFaresLoader),
+                lazy: () =>
+                  lazyPage(() => import("@/pages/dashboard/leave/leave-fares")),
               },
               {
                 path: ROUTES.LEAVE_TYPE,

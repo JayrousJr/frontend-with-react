@@ -356,6 +356,8 @@ const ContractFormPage = () => {
   const payBasis = useWatch({ control, name: "payBasis" })
   const gradeId = useWatch({ control, name: "salaryGradeUniqueId" })
   const step = useWatch({ control, name: "salaryStep" })
+  const frequency = useWatch({ control, name: "payFrequency" })
+  const daily = payBasis !== "GRADED" && frequency === "DAILY"
   const graded = payBasis === "GRADED"
   const grade = graded ? grades.find((g) => g.uniqueId === gradeId) : undefined
   const stepAmount =
@@ -574,10 +576,19 @@ const ContractFormPage = () => {
             <TextField
               control={control}
               name="basicSalary"
-              label={t("contracts.fields.basicSalary")}
+              label={t(
+                daily
+                  ? "contracts.form.daily_rate"
+                  : "contracts.fields.basicSalary"
+              )}
               inputMode="decimal"
-              placeholder="1250000"
+              placeholder={daily ? "15000" : "1250000"}
             />
+            {daily && (
+              <FieldDescription>
+                {t("contracts.form.daily_rate_hint")}
+              </FieldDescription>
+            )}
             {grade?.kind === "BANDED" && (
               <FieldDescription>
                 {t("contracts.form.band_hint", {
