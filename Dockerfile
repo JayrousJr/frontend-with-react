@@ -37,12 +37,7 @@ RUN pnpm build
 FROM nginx:alpine AS runner
 # nginx fills in ${API_UPSTREAM} when the container starts, so one image
 # works wherever the API runs.
-ENV API_UPSTREAM=http://api:3005 \
-    HTTPS_PORT=443 \
-    TLS_SAN=IP:127.0.0.1,DNS:localhost
-# openssl makes the private certificate on first start (tls-certificate.sh).
-RUN apk add --no-cache openssl
-COPY --chmod=755 tls-certificate.sh /docker-entrypoint.d/05-tls-certificate.sh
+ENV API_UPSTREAM=http://api:3005
 COPY nginx.conf /etc/nginx/templates/default.conf.template
 COPY --from=build /app/dist /usr/share/nginx/html
-EXPOSE 80 443
+EXPOSE 80
